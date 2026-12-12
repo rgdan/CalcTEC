@@ -69,6 +69,7 @@ src/
     ├── CourseBrowser.tsx       Búsqueda de cursos y operaciones
     ├── GuidePage.tsx           Recorrido, pantalla y teclas de cada paso
     ├── Calculator.tsx          SVG y contenido de la pantalla
+    ├── calculator-screen.ts   Plantillas, campos y resultados de la pantalla
     ├── Calculator3D.tsx        Ciclo de vida y alternativa sin WebGL
     └── calculator3d/
         ├── scene.ts           Cámara, interacción y renderizado
