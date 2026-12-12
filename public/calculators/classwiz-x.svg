@@ -11,13 +11,13 @@
 <text x="50" y="115" font-size="7" fill="#42584b" text-anchor="start">D   Math</text>
 <g id="display-content" fill="#263e34" font-family="monospace"><text x="49" y="148" font-size="15" text-anchor="start">123 + 456</text><text x="251" y="181" font-size="22" text-anchor="end">579</text></g>
 <g id="key-shift" data-key="key-shift"><title>SHIFT</title>
-<rect class="key-cap" x="31" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M37 235H55" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="46.0" y="245.95" font-size="7" fill="#fff">SHIFT</text></g>
+<rect class="key-cap" x="31" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M37 235H55" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="46.0" y="245.95" font-size="7" fill="#222e36">SHIFT</text></g>
 <g id="key-alpha" data-key="key-alpha"><title>ALPHA</title>
-<rect class="key-cap" x="70" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M76 235H94" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="85.0" y="245.95" font-size="7" fill="#fff">ALPHA</text></g>
+<rect class="key-cap" x="70" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M76 235H94" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="85.0" y="245.95" font-size="7" fill="#222e36">ALPHA</text></g>
 <g id="key-menu" data-key="key-menu"><title>MENU</title>
-<rect class="key-cap" x="196" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M202 235H220" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="211.0" y="245.95" font-size="7" fill="#fff">MENU</text></g>
+<rect class="key-cap" x="196" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M202 235H220" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="211.0" y="245.95" font-size="7" fill="#222e36">MENU</text></g>
 <g id="key-on" data-key="key-on"><title>ON</title>
-<rect class="key-cap" x="238" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M244 235H262" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="253.0" y="245.95" font-size="7" fill="#fff">ON</text></g>
+<rect class="key-cap" x="238" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M244 235H262" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="253.0" y="245.95" font-size="7" fill="#222e36">ON</text></g>
 <circle cx="150" cy="260" r="34" fill="#555c5b" stroke="#27282d" stroke-width="2"/>
 <g id="key-up" data-key="key-up"><title>▴</title>
 <rect class="key-cap" x="138" y="230" width="24" height="18" rx="9.0" fill="#555c5b" stroke="#171a1b" stroke-width="1"/><path d="M144 232H156" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="243.55" font-size="13" fill="#fff">▴</text></g>

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" fill="none"><title>Casio fx-991LA PLUS</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" fill="none" data-family="es-plus"><title>Casio fx-991LA PLUS</title>
+<style>[data-family="es-plus"] text[fill="#715922"]{fill:#44330f}[data-family="es-plus"] text[fill="#18715f"]{fill:#145142}</style>
 <defs><linearGradient id="case-shade" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
 <path d="M44 9Q150 0 256 9Q287 12 288 48L281 583Q279 626 247 630Q150 647 53 630Q21 626 19 583L12 48Q13 12 44 9Z" fill="#555078" stroke="#202328" stroke-width="2"/>
 <path d="M44 16Q150 8 256 16Q280 19 280 49L273 581Q271 618 245 622Q150 638 55 622Q29 618 27 581L20 49Q20 19 44 16Z" fill="#c7c9ca"/>
@@ -104,10 +105,10 @@
 <rect class="key-cap" x="129" y="452" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M135 454H165" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="472.25" font-size="15" fill="#242628">9</text></g>
 <g id="key-del" data-key="key-del"><title>DEL</title>
 <text x="199.0" y="448" font-size="7" fill="#715922">INS</text>
-<rect class="key-cap" x="178" y="452" width="42" height="30" rx="5" fill="#ff9955" stroke="#171a1b" stroke-width="1"/><path d="M184 454H214" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.0" y="472.25" font-size="15" fill="#fff">DEL</text></g>
+<rect class="key-cap" x="178" y="452" width="42" height="30" rx="5" fill="#ff9955" stroke="#171a1b" stroke-width="1"/><path d="M184 454H214" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.0" y="472.25" font-size="15" fill="#222e36">DEL</text></g>
 <g id="key-ac" data-key="key-ac"><title>AC</title>
 <text x="248.0" y="448" font-size="7" fill="#715922">APAG</text>
-<rect class="key-cap" x="227" y="452" width="42" height="30" rx="5" fill="#ff9955" stroke="#171a1b" stroke-width="1"/><path d="M233 454H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.0" y="472.25" font-size="15" fill="#fff">AC</text></g>
+<rect class="key-cap" x="227" y="452" width="42" height="30" rx="5" fill="#ff9955" stroke="#171a1b" stroke-width="1"/><path d="M233 454H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.0" y="472.25" font-size="15" fill="#222e36">AC</text></g>
 <g id="key-4" data-key="key-4"><title>4</title>
 <text x="52.0" y="491" font-size="7" fill="#715922">MATRIX</text>
 <rect class="key-cap" x="31" y="495" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M37 497H67" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="52.0" y="515.25" font-size="15" fill="#242628">4</text></g>
