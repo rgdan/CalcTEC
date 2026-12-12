@@ -19,14 +19,12 @@ export const courses: Course[] = [
   { id: 'calculo-superior', code: 'MA2104', name: 'Cálculo superior', source: `${catalogue}MA2104/one-community-type` },
   { id: 'probabilidades', code: 'MA2404', name: 'Probabilidades', source: `${catalogue}MA2404/one-community-type` },
   { id: 'estadistica', code: 'MA3405', name: 'Estadística', source: `${catalogue}MA3405/one-community-type` },
-  { id: 'probabilidad-estadistica', code: 'MA4210', name: 'Probabilidad y estadística', source: `${catalogue}MA4210/one-community-type` },
 ];
 
 export const topics: Record<string, string> = {
-  matrices: 'Matrices', ecuaciones: 'Sistemas de ecuaciones', complejos: 'Números complejos',
+  matrices: 'Matrices', ecuaciones: 'Ecuaciones', complejos: 'Números complejos',
   vectores: 'Vectores', coordenadas: 'Coordenadas', probabilidad: 'Probabilidad y distribuciones',
   estadistica: 'Estadística descriptiva', calculo: 'Cálculo numérico', bases: 'Sistemas de numeración',
-  operaciones: 'Operaciones generales',
 };
 
 const es = 'https://support.casio.com/global/es/calc/manual/fx-570LAPLUS_991LAPLUS_es/';
@@ -35,8 +33,8 @@ const ex = 'https://www.casio.com/content/dam/casio/global/support/manuals/calcu
 const laX = 'https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-es/f/fx-570_991LA_X_ES.pdf';
 const linear = ['calculo-algebra-lineal'];
 const vectors = ['calculo-algebra-lineal', 'calculo-superior'];
-const probability = ['probabilidades', 'probabilidad-estadistica'];
-const statistics = ['estadistica', 'probabilidad-estadistica'];
+const probability = ['probabilidades'];
+const statistics = ['estadistica'];
 const calculus = ['calculo-diferencial-integral'];
 const step = (text: string, keys?: string[], screen?: string): GuideStep => ({ text, keys, screen });
 const proc = (steps: GuideStep[], note?: string): Procedure => ({ supported: true, steps, note });
@@ -196,7 +194,7 @@ export const guides: Guide[] = [
     },
     modelOverrides: { 'fx-570LA-X': laPolarProcedure, 'fx-991LA-X': laPolarProcedure },
     references: refs('function_calculations/coordinate_conversion.html', 'advanced_calculations/angle_unit.html', 17, 17),
-    limitations: ['El ángulo depende de la unidad angular seleccionada. El origen no determina un ángulo único.'], related: ['angle-unit', 'complex-modulus'],
+    limitations: ['El ángulo depende de la unidad angular seleccionada. El origen no determina un ángulo único.'], related: ['complex-modulus'],
   },
   {
     id: 'vector-magnitude', title: 'Calcular la magnitud de un vector', topic: 'vectores', courses: vectors,
@@ -274,7 +272,7 @@ export const guides: Guide[] = [
       'classwiz-x': proc([step('MENU → Calcular. SHIFT y la tecla ∫ abre d/dx.', ['key-menu', 'key-shift', 'key-integral']), step('Completá con x³ y el punto 2. Pulsá =.', ['key-equals'], '12')], regional),
       'classwiz-cw': proc([step('HOME → Calcular. CATALOG → Análisis Func → Derivada(d/dx).', ['key-home', 'key-catalog']), step('Completá la plantilla con x³ y el punto 2. EXE.', ['key-exe'], '12')], regional),
     }, references: refs('function_calculations/differential_calculations.html', 'advanced_calculations/function_analysis.html', 16, 17),
-    limitations: ['Es un cálculo numérico. Cerca de discontinuidades o puntos no derivables puede fallar. Para funciones trigonométricas, seleccioná radianes.'], related: ['numerical-integral', 'angle-unit'],
+    limitations: ['Es un cálculo numérico. Cerca de discontinuidades o puntos no derivables puede fallar. Para funciones trigonométricas, seleccioná radianes.'], related: ['numerical-integral', 'numerical-solve'],
   },
   {
     id: 'numerical-integral', title: 'Evaluar una integral definida', topic: 'calculo', courses: calculus,
@@ -310,14 +308,40 @@ export const guides: Guide[] = [
     limitations: ['Usá enteros 0 ≤ r ≤ n. Si el orden importa, corresponde nPr. Los valores grandes pueden superar el rango de cálculo.'], related: ['binomial-probability'],
   },
   {
-    id: 'angle-unit', title: 'Elegir grados o radianes', topic: 'operaciones', courses: ['matematica-general', ...calculus, 'calculo-superior'],
-    keywords: ['grados', 'radianes', 'DEG', 'RAD', 'seno', 'trigonometria'], description: 'Revisá la unidad angular antes de calcular funciones trigonométricas.',
-    expression: '\\sin(30^\\circ)=\\sin(\\pi/6)', result: '\\frac12',
+    id: 'numerical-solve', title: 'Resolver una ecuación con SOLVE', topic: 'ecuaciones', courses: ['matematica-general', ...calculus],
+    keywords: ['solve', 'solver', 'resolver', 'ecuacion', 'raiz', 'Newton'], description: 'Encontrá una solución numérica de una ecuación a partir de un valor inicial.',
+    expression: 'x^2-2=0,\\qquad x_0=1', result: 'x\\approx1.414213562',
     procedures: {
-      'es-plus': proc([step('SHIFT → MODE (CONFIG) → Deg para grados o Rad para radianes.', ['key-shift', 'key-mode']), step('En Deg evaluá sin(30). En Rad evaluá sin(π÷6). Cerrá el paréntesis y pulsá =.', ['key-sin', 'key-equals'], '0.5')], regional),
-      'classwiz-x': proc([step('SHIFT → MENU (SETUP) → Unidad angular → Grados o Radianes.', ['key-shift', 'key-menu']), step('En grados calculá sin(30); en radianes, sin(π÷6). Pulsá =.', ['key-sin', 'key-equals'], '0.5')], regional),
-      'classwiz-cw': proc([step('CONFIG → Ajustes cálculo → Unidad angular → Grado sexag (D) o Radián.', ['key-config']), step('En grados calculá sen(30); en radianes, sen(π÷6). EXE.', ['key-sin', 'key-exe'], '0.5')], regional),
-    }, references: refs('calculation_calculator/configuring_calculator.html', 'calculator_apps_and_menus/using_the_settings_menu.html', 7, 8),
-    limitations: ['Cambiar el ajuste no convierte un número que ya escribiste. 30 radianes no equivale a 30 grados.'], related: ['rectangular-polar', 'numerical-derivative'],
+      'es-plus': proc([
+        step('MODO (MODE) → COMP.', ['key-mode', 'key-1']),
+        step('Ingresá X² − 2, sin pulsar =. Para X, usá ALPHA y la tecla ) que tiene la letra X arriba. Una expresión sin signo igual se interpreta como igual a cero.', ['key-alpha', 'key-right-paren', 'key-square', 'key-subtract', 'key-2'], 'X² − 2'),
+        step('SHIFT → CALC (SOLVE). Cuando pida el valor inicial de X, ingresá 1 y pulsá =.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'X = 1.414213562'),
+        step('Revisá que L−R sea cercano a cero: es el residuo al sustituir la solución. AC sale de SOLVE.', ['key-ac'], 'L−R ≈ 0'),
+      ], 'SOLVE está disponible en COMP y usa el método de Newton. ' + regional),
+      'classwiz-x': proc([
+        step('MENU → Calcular (Calculate).', ['key-menu']),
+        step('Ingresá x² − 2 con la tecla x. No pulsés = todavía: SOLVE interpreta la expresión como x² − 2 = 0.', ['key-x', 'key-square', 'key-subtract', 'key-2'], 'x² − 2'),
+        step('SHIFT → CALC (SOLVE). En el valor inicial de x, ingresá 1 y pulsá = para calcular.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1.414213562'),
+        step('Comprobá que L−R sea cercano a cero. AC vuelve al cálculo habitual.', ['key-ac'], 'L−R ≈ 0'),
+      ], regional),
+      'classwiz-cw': proc([
+        step('HOME → Ecuación → OK. Seleccioná Resolver (Solver en inglés) y confirmá con OK.', ['key-home', 'key-ok']),
+        step('Ingresá x² − 2 con la tecla x y pulsá EXE. La expresión se interpreta como igual a cero.', ['key-x', 'key-square', 'key-subtract', 'key-2', 'key-exe'], 'x² − 2'),
+        step('En Resolver Para, elegí x y pulsá OK. Ingresá 1 como valor inicial y EXE.', ['key-ok', 'key-1', 'key-exe'], 'x = 1'),
+        step('Con Ejecutar seleccionado, pulsá EXE. Leé x y el residuo L−R.', ['key-exe'], 'x = 1.414213562\nL−R ≈ 0'),
+      ], 'En CW la función está en Ecuación → Resolver, no en Calcular. ' + regional),
+    }, references: [
+      { title: 'CASIO · LA PLUS: uso de SOLVE', url: es + 'function_calculations/using_SOLVE.html' },
+      { title: 'CASIO · LA X: manual oficial, función SOLVE', url: laX },
+      { title: 'CASIO · EX: manual oficial, función SOLVE', url: ex },
+      { title: 'CASIO · CW: uso de Resolver', url: cw + 'using_calculator_apps/equation_calculations.html' },
+    ],
+    modelOverrides: Object.fromEntries(['fx-570LA-X', 'fx-991LA-X'].map(id => [id, proc([
+      step('MENU → Calcular. Ingresá x² − 2, sin pulsar =.', ['key-menu', 'key-x', 'key-square', 'key-subtract', 'key-2'], 'x² − 2'),
+      step('SHIFT → CALC (SOLVE). En la fila de x ingresá 1 y confirmá con =.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1'),
+      step('Dejá resaltada la fila x, que es la variable por resolver, y pulsá = para calcular.', ['key-equals'], 'x = 1.414213562'),
+      step('Comprobá el residuo L−R. AC sale de SOLVE.', ['key-ac'], 'L−R ≈ 0'),
+    ], 'El editor de SOLVE en LA X permite elegir la variable resaltando su fila. Usá el valor inicial 1 para encontrar la raíz positiva.')])),
+    limitations: ['Es una aproximación numérica, no un despeje simbólico. Newton devuelve una solución, aunque existan varias.', 'El valor inicial importa. En este ejemplo también existe −√2: probá −1 para buscar esa raíz. Evitá 0 porque la derivada se anula allí.', 'Un mensaje de error no demuestra que la ecuación no tenga solución. Revisá la entrada y probá otro valor inicial cercano a la raíz esperada.'], related: ['linear-system', 'numerical-derivative'],
   },
 ];
