@@ -7,7 +7,6 @@
 
 <rect x="29" y="94" width="242" height="112" rx="10" fill="#1e2425"/>
 <rect id="display" x="36" y="101" width="228" height="94" rx="5" fill="#d5e1cf" stroke="#9fae9f" stroke-width="2"/>
-<text x="50" y="115" font-size="7" fill="#42584b" text-anchor="start">D   Math</text>
 <g id="display-content" fill="#263e34" font-family="monospace"><text x="49" y="148" font-size="15" text-anchor="start">123 + 456</text><text x="251" y="181" font-size="22" text-anchor="end">579</text></g>
 <text x="222" y="219" font-size="9" letter-spacing="2" fill="#ddd">CLASSWIZ</text>
 <g id="key-on" data-key="key-on"><title>ON</title>

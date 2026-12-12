@@ -18,7 +18,6 @@
 <path d="M28 93H272V205H28Z" fill="#101211" stroke="#484c49" stroke-width="2"/>
 <path d="M28 93L37 102H263L272 93M28 205L37 195H263L272 205" stroke="#656a64" stroke-width="4"/>
 <rect id="display" x="37" y="102" width="226" height="93" rx="2" fill="#dce5dc" stroke="#a7b3ad"/>
-<text x="249" y="114" font-size="6" fill="#35484a" text-anchor="end">Math  D</text>
 <g id="display-content" fill="#263e34" font-family="monospace"><text x="49" y="142" font-size="17" text-anchor="start">x² − 2</text><text x="251" y="180" font-size="20" text-anchor="end">1.414213562</text></g>
 <path data-part="navigation-base" d="M102 254L124 230Q150 212 176 230L198 254L176 279Q150 298 124 279Z" fill="#101211" stroke="#090a09" stroke-width="2"/><path d="M106 254L126 233Q150 216 174 233L194 254L174 276Q150 293 126 276Z" fill="none" stroke="#717570" stroke-width="2"/>
 <g id="key-shift" data-key="key-shift"><title>SHIFT</title>
@@ -57,6 +56,7 @@
 </g>
 <g id="key-calc" data-key="key-calc"><title>CALC</title>
 <text x="88.5" y="287" font-size="6.4" fill="#b19b55" >SOLVE</text>
+<text x="102" y="287" font-size="6.4" fill="#b2677a">=</text>
 <rect class="key-cap" x="72" y="291" width="33" height="20" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
 <text x="88.5" y="304.57" font-size="10.5" fill="#f0f0eb" class="key-label">CALC</text>
 </g>

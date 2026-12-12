@@ -19,7 +19,6 @@
 <path d="M28 93H272V205H28Z" fill="#a8a9b0" stroke="#ededed" stroke-width="2"/>
 <path d="M28 93L37 102H263L272 93M28 205L37 195H263L272 205" stroke="#c0c1c6" stroke-width="4"/>
 <rect id="display" x="37" y="102" width="226" height="93" rx="2" fill="#dbe3e4" stroke="#a7b3ad"/>
-<text x="249" y="114" font-size="6" fill="#35484a" text-anchor="end">Math  D</text>
 <g id="display-content" fill="#243856" font-family="Times New Roman, serif"><text x="49" y="158" font-size="42" text-anchor="start">∫</text><text x="65" y="124" font-size="11">1</text><text x="54" y="172" font-size="11">0</text><text x="83" y="148" font-size="25" text-anchor="start">x² dx</text><text x="246" y="180" font-size="22" text-anchor="end">1/3</text></g>
 <circle data-part="navigation-base" cx="150" cy="260" r="38" fill="url(#replay)" stroke="#5a5672" stroke-width="1.4"/><circle cx="150" cy="260" r="33" stroke="#b8b3cc" stroke-opacity=".7"/>
 <text x="150" y="263" font-size="7" fill="#605a78" font-style="italic">REPLAY</text>
@@ -54,6 +53,7 @@
 </g>
 <g id="key-calc" data-key="key-calc" transform="translate(0 10)"><title>CALC</title>
 <text x="48.5" y="273" font-size="6.4" fill="#8c762d" >SOLVE</text>
+<text x="62" y="273" font-size="6.4" fill="#a44755">=</text>
 <rect class="key-cap" x="32" y="277" width="33" height="20" rx="6" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
 <text x="48.5" y="290.57" font-size="10.5" fill="#f0f0eb" class="key-label">CALC</text>
 </g>

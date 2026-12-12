@@ -3,6 +3,7 @@ import esPlus from "../../public/calculators/es-plus.svg?raw";
 import classwizX from "../../public/calculators/classwiz-x.svg?raw";
 import classwizCW from "../../public/calculators/classwiz-cw.svg?raw";
 import { getKeyLabel, type ScreenMath } from "../data/calculators";
+import { screenMarkup } from "./calculator-screen";
 
 export type CalculatorFamily = "es-plus" | "classwiz-x" | "classwiz-cw";
 
@@ -21,18 +22,6 @@ const artwork = {
   "classwiz-x": classwizX,
   "classwiz-cw": classwizCW,
 };
-const escapeXml = (text: string) =>
-  text.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&apos;",
-      })[character]!,
-  );
 
 export function calculatorArtwork(
   { family, highlighted = [], screen, screenMath }: CalculatorProps,
@@ -47,32 +36,10 @@ export function calculatorArtwork(
     (match, key: string) =>
       `${match}${active.has(key) ? ' class="highlighted-key"' : ""}`,
   );
-  if (screen !== undefined) {
-    const lines = screen
-      .split("\n")
-      .flatMap((line) => line.match(/.{1,28}/g) ?? [" "]);
-    const numericResult =
-      lines.length === 1 && /^[−-]?\d+(?:\.\d+)?$/.test(lines[0]);
+  if (screen !== undefined || screenMath) {
     svg = svg.replace(
       /<g id="display-content"[\s\S]*?<\/g>/,
-      `<g id="display-content" fill="#263e34" font-family="monospace">${lines
-        .slice(0, 5)
-        .map(
-          (line, index) =>
-            `<text x="${numericResult ? 251 : 49}" y="${numericResult ? 176 : 120 + index * 16}" font-size="${numericResult ? 19 : line.length > 22 ? 10 : 14}" text-anchor="${numericResult ? "end" : "start"}">${escapeXml(line)}</text>`,
-        )
-        .join("")}</g>`,
-    );
-  }
-  if (screenMath) {
-    const expression = escapeXml(screenMath.expression);
-    const content =
-      screenMath.kind === "integral"
-        ? `<text x="64" y="167" font-size="48">∫</text><text x="86" y="120" font-size="12">${escapeXml(screenMath.upper)}</text><text x="85" y="184" font-size="12">${escapeXml(screenMath.lower)}</text><text x="105" y="153" font-size="20">${expression} dx</text>`
-        : `<text x="54" y="132" font-size="15">d</text><path d="M48 138h28" stroke="#263e34"/><text x="48" y="157" font-size="15">dx</text><text x="83" y="145" font-size="19">(${expression})</text><path d="M182 117v43" stroke="#263e34"/><text x="184" y="173" font-size="12">x=${escapeXml(screenMath.point)}</text>`;
-    svg = svg.replace(
-      /<g id="display-content"[\s\S]*?<\/g>/,
-      `<g id="display-content" fill="#263e34" font-family="monospace">${content}</g>`,
+      screenMarkup(screen, screenMath, family),
     );
   }
 

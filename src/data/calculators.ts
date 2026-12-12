@@ -115,6 +115,33 @@ export function getKeyLabel(key: string, modelId: string): string {
   return regional[id] ?? keyLabels[id] ?? key;
 }
 
+export type ScreenResult = string | { numerator: string; denominator: string };
+
 export type ScreenMath =
-  | { kind: "integral"; expression: string; lower: string; upper: string }
-  | { kind: "derivative"; expression: string; point: string };
+  | { kind: "blank" }
+  | { kind: "expression"; expression: string; result?: ScreenResult }
+  | {
+      kind: "integral";
+      expression: string;
+      lower: string;
+      upper: string;
+      result?: ScreenResult;
+    }
+  | {
+      kind: "derivative";
+      expression: string;
+      point: string;
+      result?: ScreenResult;
+    }
+  | {
+      kind: "solve-prompt";
+      expression: string;
+      value: string;
+      confirmed?: boolean;
+    }
+  | {
+      kind: "solve-result";
+      expression: string;
+      value: string;
+      residual: string;
+    };
