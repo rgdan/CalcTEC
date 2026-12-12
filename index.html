@@ -3,18 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Guías paso a paso para usar tu calculadora Casio en los cursos de matemática del TEC." />
+    <meta
+      name="description"
+      content="Guías paso a paso para usar tu calculadora Casio en los cursos de matemática del TEC."
+    />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <link
+      rel="preload"
+      href="./fonts/instrument-sans-400_700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://rgdan.github.io/CalcTEC/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:title" content="CalcTEC | Matemática, tecla por tecla" />
+    <meta
+      property="og:description"
+      content="Elegí tu Casio y encontrá cómo resolver los ejercicios de matemática del TEC."
+    />
+    <meta property="og:url" content="https://rgdan.github.io/CalcTEC/" />
+    <meta
+      property="og:image"
+      content="https://rgdan.github.io/CalcTEC/og.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CalcTEC",
+        "url": "https://rgdan.github.io/CalcTEC/",
+        "inLanguage": "es-CR"
+      }
+    </script>
     <title>CalcTEC | Guías de calculadora</title>
     <script>
       try {
-        const theme = localStorage.getItem('calctec-theme');
-        if (theme === 'light' || theme === 'dark') document.querySelector('meta[name="color-scheme"]').content = theme;
+        const theme = localStorage.getItem("calctec-theme");
+        if (theme === "light" || theme === "dark")
+          document.querySelector('meta[name="color-scheme"]').content = theme;
       } catch {}
     </script>
   </head>
   <body>
-    <noscript>Activá JavaScript para seleccionar tu calculadora y consultar las guías de CalcTEC.</noscript>
+    <noscript
+      ><main>
+        <h1>CalcTEC: matemática, tecla por tecla</h1>
+        <p>
+          Guías prácticas para las calculadoras Casio ES PLUS, ClassWiz X y
+          ClassWiz CW en los cursos de matemática del TEC. Activá JavaScript
+          para elegir tu modelo, buscar una operación y consultar sus
+          instrucciones.
+        </p>
+        <p>
+          Si no podés activarlo, consultá los
+          <a href="https://support.casio.com/">manuales oficiales de Casio</a>.
+          Confirmá con tu docente cuáles funciones podés usar durante una
+          evaluación.
+        </p>
+      </main></noscript
+    >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

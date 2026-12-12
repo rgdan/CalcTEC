@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rgdan.github.io/CalcTEC/sitemap.xml
