@@ -162,101 +162,101 @@
 <rect class="key-cap" x="232" y="387" width="33" height="22" rx="6" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
 <text x="248.5" y="401.57" font-size="10.5" fill="#f0f0eb" class="key-label">M+</text>
 </g>
-<g id="key-7" data-key="key-7" transform="translate(0 10)"><title>7</title>
+<g id="key-7" data-key="key-7" transform="translate(15 10) scale(.9 1)"><title>7</title>
 <text x="52" y="424" font-size="6.4" fill="#8c762d" >CONST</text>
 <path class="key-cap" d="M40 428Q31 428 31 440.6Q31 458 52 458Q73 458 73 440.6Q73 428 64 428Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="52" y="450.14" font-size="21" fill="#25272a" class="key-label">7</text>
 </g>
-<g id="key-8" data-key="key-8" transform="translate(0 10)"><title>8</title>
+<g id="key-8" data-key="key-8" transform="translate(15 10) scale(.9 1)"><title>8</title>
 <text x="101" y="424" font-size="6.4" fill="#8c762d" >CONV</text>
 <path class="key-cap" d="M89 428Q80 428 80 440.6Q80 458 101 458Q122 458 122 440.6Q122 428 113 428Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="101" y="450.14" font-size="21" fill="#25272a" class="key-label">8</text>
 </g>
-<g id="key-9" data-key="key-9" transform="translate(0 10)"><title>9</title>
+<g id="key-9" data-key="key-9" transform="translate(15 10) scale(.9 1)"><title>9</title>
 <text x="150" y="424" font-size="6.4" fill="#8c762d" >CLR</text>
 <path class="key-cap" d="M138 428Q129 428 129 440.6Q129 458 150 458Q171 458 171 440.6Q171 428 162 428Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="150" y="450.14" font-size="21" fill="#25272a" class="key-label">9</text>
 </g>
-<g id="key-del" data-key="key-del" transform="translate(0 10)"><title>DEL</title>
+<g id="key-del" data-key="key-del" transform="translate(15 10) scale(.9 1)"><title>DEL</title>
 <text x="199" y="424" font-size="6.4" fill="#8c762d" >INS</text>
 <path class="key-cap" d="M187 428Q178 428 178 440.6Q178 458 199 458Q220 458 220 440.6Q220 428 211 428Z" fill="#ed9a4a" stroke="#8b8c8a" stroke-width="1"/>
 <text x="199" y="447.76" font-size="14" fill="#25272a" class="key-label">DEL</text>
 </g>
-<g id="key-ac" data-key="key-ac" transform="translate(0 10)"><title>AC</title>
+<g id="key-ac" data-key="key-ac" transform="translate(15 10) scale(.9 1)"><title>AC</title>
 <text x="248" y="424" font-size="6.4" fill="#8c762d" >OFF</text>
 <path class="key-cap" d="M236 428Q227 428 227 440.6Q227 458 248 458Q269 458 269 440.6Q269 428 260 428Z" fill="#ed9a4a" stroke="#8b8c8a" stroke-width="1"/>
 <text x="248" y="450.14" font-size="21" fill="#25272a" class="key-label">AC</text>
 </g>
-<g id="key-4" data-key="key-4" transform="translate(0 10)"><title>4</title>
+<g id="key-4" data-key="key-4" transform="translate(15 10) scale(.9 1)"><title>4</title>
 <text x="52" y="467" font-size="6.4" fill="#8c762d" >MATRIX</text>
 <path class="key-cap" d="M40 471Q31 471 31 483.6Q31 501 52 501Q73 501 73 483.6Q73 471 64 471Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="52" y="493.14" font-size="21" fill="#25272a" class="key-label">4</text>
 </g>
-<g id="key-5" data-key="key-5" transform="translate(0 10)"><title>5</title>
+<g id="key-5" data-key="key-5" transform="translate(15 10) scale(.9 1)"><title>5</title>
 <text x="101" y="467" font-size="6.4" fill="#8c762d" >VECTOR</text>
 <path class="key-cap" d="M89 471Q80 471 80 483.6Q80 501 101 501Q122 501 122 483.6Q122 471 113 471Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="101" y="493.14" font-size="21" fill="#25272a" class="key-label">5</text>
 </g>
-<g id="key-6" data-key="key-6" transform="translate(0 10)"><title>6</title>
+<g id="key-6" data-key="key-6" transform="translate(15 10) scale(.9 1)"><title>6</title>
 <path class="key-cap" d="M138 471Q129 471 129 483.6Q129 501 150 501Q171 501 171 483.6Q171 471 162 471Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="150" y="493.14" font-size="21" fill="#25272a" class="key-label">6</text>
 </g>
-<g id="key-multiply" data-key="key-multiply" transform="translate(0 10)"><title>×</title>
+<g id="key-multiply" data-key="key-multiply" transform="translate(15 10) scale(.9 1)"><title>×</title>
 <text x="199" y="467" font-size="6.4" fill="#8c762d" >nPr</text>
 <path class="key-cap" d="M187 471Q178 471 178 483.6Q178 501 199 501Q220 501 220 483.6Q220 471 211 471Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="199" y="493.14" font-size="21" fill="#25272a" class="key-label">×</text>
 </g>
-<g id="key-divide" data-key="key-divide" transform="translate(0 10)"><title>÷</title>
+<g id="key-divide" data-key="key-divide" transform="translate(15 10) scale(.9 1)"><title>÷</title>
 <text x="248" y="467" font-size="6.4" fill="#8c762d" >nCr</text>
 <path class="key-cap" d="M236 471Q227 471 227 483.6Q227 501 248 501Q269 501 269 483.6Q269 471 260 471Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="248" y="493.14" font-size="21" fill="#25272a" class="key-label">÷</text>
 </g>
-<g id="key-1" data-key="key-1" transform="translate(0 10)"><title>1</title>
+<g id="key-1" data-key="key-1" transform="translate(15 10) scale(.9 1)"><title>1</title>
 <text x="52" y="510" font-size="6.4" fill="#8c762d" >STAT</text>
 <path class="key-cap" d="M40 514Q31 514 31 526.6Q31 544 52 544Q73 544 73 526.6Q73 514 64 514Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="52" y="536.14" font-size="21" fill="#25272a" class="key-label">1</text>
 </g>
-<g id="key-2" data-key="key-2" transform="translate(0 10)"><title>2</title>
+<g id="key-2" data-key="key-2" transform="translate(15 10) scale(.9 1)"><title>2</title>
 <text x="101" y="510" font-size="6.4" fill="#8c762d" >CMPLX</text>
 <path class="key-cap" d="M89 514Q80 514 80 526.6Q80 544 101 544Q122 544 122 526.6Q122 514 113 514Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="101" y="536.14" font-size="21" fill="#25272a" class="key-label">2</text>
 </g>
-<g id="key-3" data-key="key-3" transform="translate(0 10)"><title>3</title>
+<g id="key-3" data-key="key-3" transform="translate(15 10) scale(.9 1)"><title>3</title>
 <text x="150" y="510" font-size="6.4" fill="#8c762d" >BASE</text>
 <path class="key-cap" d="M138 514Q129 514 129 526.6Q129 544 150 544Q171 544 171 526.6Q171 514 162 514Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="150" y="536.14" font-size="21" fill="#25272a" class="key-label">3</text>
 </g>
-<g id="key-add" data-key="key-add" transform="translate(0 10)"><title>+</title>
+<g id="key-add" data-key="key-add" transform="translate(15 10) scale(.9 1)"><title>+</title>
 <text x="199" y="510" font-size="6.4" fill="#8c762d" >Pol</text>
 <path class="key-cap" d="M187 514Q178 514 178 526.6Q178 544 199 544Q220 544 220 526.6Q220 514 211 514Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="199" y="536.14" font-size="21" fill="#25272a" class="key-label">+</text>
 </g>
-<g id="key-subtract" data-key="key-subtract" transform="translate(0 10)"><title>−</title>
+<g id="key-subtract" data-key="key-subtract" transform="translate(15 10) scale(.9 1)"><title>−</title>
 <text x="248" y="510" font-size="6.4" fill="#8c762d" >Rec</text>
 <path class="key-cap" d="M236 514Q227 514 227 526.6Q227 544 248 544Q269 544 269 526.6Q269 514 260 514Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="248" y="536.14" font-size="21" fill="#25272a" class="key-label">−</text>
 </g>
-<g id="key-0" data-key="key-0" transform="translate(0 10)"><title>0</title>
+<g id="key-0" data-key="key-0" transform="translate(15 10) scale(.9 1)"><title>0</title>
 <text x="52" y="553" font-size="6.4" fill="#8c762d" >Rnd</text>
 <path class="key-cap" d="M40 557Q31 557 31 569.6Q31 587 52 587Q73 587 73 569.6Q73 557 64 557Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="52" y="579.14" font-size="21" fill="#25272a" class="key-label">0</text>
 </g>
-<g id="key-decimal" data-key="key-decimal" transform="translate(0 10)"><title>.</title>
+<g id="key-decimal" data-key="key-decimal" transform="translate(15 10) scale(.9 1)"><title>.</title>
 <text x="101" y="553" font-size="6.4" fill="#8c762d" >Ran#</text>
 <path class="key-cap" d="M89 557Q80 557 80 569.6Q80 587 101 587Q122 587 122 569.6Q122 557 113 557Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="101" y="579.14" font-size="21" fill="#25272a" class="key-label">.</text>
 </g>
-<g id="key-exp" data-key="key-exp" transform="translate(0 10)"><title>×10ˣ</title>
+<g id="key-exp" data-key="key-exp" transform="translate(15 10) scale(.9 1)"><title>×10ˣ</title>
 <text x="150" y="553" font-size="6.4" fill="#8c762d" >π</text>
 <path class="key-cap" d="M138 557Q129 557 129 569.6Q129 587 150 587Q171 587 171 569.6Q171 557 162 557Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="150" y="576.76" font-size="14" fill="#25272a" class="key-label">×10ˣ</text>
 </g>
-<g id="key-ans" data-key="key-ans" transform="translate(0 10)"><title>Ans</title>
+<g id="key-ans" data-key="key-ans" transform="translate(15 10) scale(.9 1)"><title>Ans</title>
 <text x="199" y="553" font-size="6.4" fill="#8c762d" >DRG▶</text>
 <path class="key-cap" d="M187 557Q178 557 178 569.6Q178 587 199 587Q220 587 220 569.6Q220 557 211 557Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="199" y="576.76" font-size="14" fill="#25272a" class="key-label">Ans</text>
 </g>
-<g id="key-equals" data-key="key-equals" transform="translate(0 10)"><title>=</title>
+<g id="key-equals" data-key="key-equals" transform="translate(15 10) scale(.9 1)"><title>=</title>
 <path class="key-cap" d="M236 557Q227 557 227 569.6Q227 587 248 587Q269 587 269 569.6Q269 557 260 557Z" fill="#f3f3f0" stroke="#8b8c8a" stroke-width="1"/>
 <text x="248" y="579.14" font-size="21" fill="#25272a" class="key-label">=</text>
 </g>
