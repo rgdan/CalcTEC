@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import * as THREE from "three";
+import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 import { gsap } from "gsap";
 import {
   Calculator,
@@ -24,17 +25,26 @@ function roundedShape(width: number, height: number, radius: number) {
   return shape;
 }
 
-function textureFace(shape: THREE.Shape, centerX = 0, centerY = 0) {
+function textureFace(shape: THREE.Shape) {
   const geometry = new THREE.ShapeGeometry(shape, 12);
   const position = geometry.getAttribute("position");
   const uv = geometry.getAttribute("uv");
   for (let i = 0; i < position.count; i++)
     uv.setXY(
       i,
-      (position.getX(i) + centerX + 1.5) / 3,
-      (position.getY(i) + centerY + 3.2) / 6.4,
+      (position.getX(i) + 1.5) / 3,
+      (position.getY(i) + 3.2) / 6.4,
     );
   return geometry;
+}
+
+function instrumentShape(shape: THREE.Shape) {
+  const points = shape
+    .getPoints(12)
+    .map(
+      (point) => new THREE.Vector2(point.x / 100 - 1.5, 3.2 - point.y / 100),
+    );
+  return new THREE.Shape(points.reverse());
 }
 
 export default function Calculator3D(props: CalculatorProps) {
@@ -45,7 +55,7 @@ export default function Calculator3D(props: CalculatorProps) {
   const [reduced, setReduced] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const { family, modelLabel, solar, screen, highlighted = [] } = props;
+  const { family, modelLabel, screen, highlighted = [] } = props;
   const keySignature = highlighted.join("|");
 
   useEffect(() => {
@@ -203,23 +213,44 @@ export default function Calculator3D(props: CalculatorProps) {
     renderer.domElement.addEventListener("webglcontextlost", contextLost);
 
     const source = calculatorArtwork(props, `texture${id}`);
-    const svg = new DOMParser().parseFromString(source, "image/svg+xml");
-    const keys = Array.from(svg.querySelectorAll("g[data-key]")).map(
-      (group) => {
-        const rect = group.querySelector("rect.key-cap")!;
-        const value = (name: string) => Number(rect.getAttribute(name));
-        return {
-          x: (value("x") + value("width") / 2) / 100 - 1.5,
-          y: 3.2 - (value("y") + value("height") / 2) / 100,
-          width: value("width") / 100,
-          height: value("height") / 100,
-          radius: value("rx") / 100,
-          color: highlighted.includes(group.getAttribute("data-key")!)
-            ? "#f2c14b"
-            : rect.getAttribute("fill")!,
-        };
-      },
+    const paths = new SVGLoader()
+      .parse(source)
+      .paths.map((path) => ({ path, node: path.userData!.node as Element }));
+    const outlinePath = paths.find(
+      ({ node }) => node.getAttribute("data-case") === "outline",
     );
+    const outline = outlinePath
+      ? instrumentShape(outlinePath.path.toShapes()[0])
+      : roundedShape(2.8, 6.24, 0.35);
+    const displayPath = paths.find(({ node }) => node.id.endsWith("-display"));
+    const displayShape = displayPath
+      ? instrumentShape(displayPath.path.toShapes()[0])
+      : undefined;
+    const keys = paths
+      .filter(
+        ({ node }) =>
+          node.classList.contains("key-cap") ||
+          node.getAttribute("data-part") === "navigation-base",
+      )
+      .flatMap(({ path, node }) => {
+        const key = node.closest("[data-key]")?.getAttribute("data-key");
+        const fill = node.getAttribute("fill") ?? "#303437";
+        return path.toShapes().map((shape) => ({
+          shape: instrumentShape(shape),
+          depth:
+            node.getAttribute("data-part") === "navigation-base"
+              ? 0.025
+              : 0.055,
+          color:
+            key && highlighted.includes(key)
+              ? "#f2c14b"
+              : fill.startsWith("url")
+                ? family === "es-plus"
+                  ? "#8b85a6"
+                  : "#a5aaa5"
+                : fill,
+        }));
+      });
     const image = new Image();
     let objectUrl: string | null = URL.createObjectURL(
       new Blob([source], { type: "image/svg+xml" }),
@@ -247,12 +278,16 @@ export default function Calculator3D(props: CalculatorProps) {
         toneMapped: false,
       });
       const bodyMaterial = new THREE.MeshStandardMaterial({
-        color: family === "es-plus" ? "#424266" : "#25272e",
+        color:
+          family === "es-plus"
+            ? "#4a4569"
+            : family === "classwiz-x"
+              ? "#c6c8c9"
+              : "#25272e",
         roughness: 0.4,
         metalness: 0.15,
       });
       materials.push(faceMaterial, bodyMaterial);
-      const outline = roundedShape(2.8, 6.24, 0.35);
       const bodyGeometry = new THREE.ExtrudeGeometry(outline, {
         depth: 0.3,
         bevelEnabled: true,
@@ -265,21 +300,24 @@ export default function Calculator3D(props: CalculatorProps) {
       const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
       body.position.z = -0.3;
       model.add(body);
-      const faceGeometry = textureFace(outline);
+      const front = outline.clone();
+      if (displayShape)
+        front.holes.push(new THREE.Path(displayShape.getPoints()));
+      const faceGeometry = textureFace(front);
       geometries.push(faceGeometry);
       const face = new THREE.Mesh(faceGeometry, faceMaterial);
       face.position.z = 0.065;
       model.add(face);
-      const displayShape = roundedShape(2.28, 0.94, 0.05);
-      const displayGeometry = textureFace(displayShape, 0, 1.72);
-      geometries.push(displayGeometry);
-      const display = new THREE.Mesh(displayGeometry, faceMaterial);
-      display.position.set(0, 1.72, 0.08);
-      model.add(display);
+      if (displayShape) {
+        const displayGeometry = textureFace(displayShape);
+        geometries.push(displayGeometry);
+        const display = new THREE.Mesh(displayGeometry, faceMaterial);
+        display.position.z = 0.06;
+        model.add(display);
+      }
       for (const key of keys) {
-        const shape = roundedShape(key.width, key.height, key.radius);
-        const sideGeometry = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.065,
+        const sideGeometry = new THREE.ExtrudeGeometry(key.shape, {
+          depth: key.depth,
           bevelEnabled: true,
           bevelSize: 0.008,
           bevelThickness: 0.008,
@@ -290,13 +328,13 @@ export default function Calculator3D(props: CalculatorProps) {
           color: key.color,
           roughness: 0.5,
         });
-        const capGeometry = textureFace(shape, key.x, key.y);
+        const capGeometry = textureFace(key.shape);
         geometries.push(sideGeometry, capGeometry);
         materials.push(sideMaterial);
         const side = new THREE.Mesh(sideGeometry, sideMaterial);
-        side.position.set(key.x, key.y, 0.07);
+        side.position.z = 0.07;
         const cap = new THREE.Mesh(capGeometry, faceMaterial);
-        cap.position.set(key.x, key.y, 0.145);
+        cap.position.z = 0.07 + key.depth + 0.01;
         model.add(side, cap);
       }
       // A baked studio shadow grounds the instrument without a continuous shadow-map render.
@@ -361,7 +399,7 @@ export default function Calculator3D(props: CalculatorProps) {
       delete host.dataset.ready;
       if (fallbackRef.current) fallbackRef.current.style.visibility = "visible";
     };
-  }, [family, modelLabel, solar, screen, keySignature, reduced, activated]);
+  }, [family, modelLabel, screen, keySignature, reduced, activated]);
 
   return (
     <div

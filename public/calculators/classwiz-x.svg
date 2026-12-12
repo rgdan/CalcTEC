@@ -1,154 +1,258 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" fill="none"><title>Casio fx-991LA X</title>
-<defs><linearGradient id="case-shade" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
-<path d="M44 9Q150 0 256 9Q287 12 288 48L281 583Q279 626 247 630Q150 647 53 630Q21 626 19 583L12 48Q13 12 44 9Z" fill="#212425" stroke="#202328" stroke-width="2"/>
-<path d="M44 16Q150 8 256 16Q280 19 280 49L273 581Q271 618 245 622Q150 638 55 622Q29 618 27 581L20 49Q20 19 44 16Z" fill="#2d3031"/>
-<path d="M44 16Q150 8 256 16Q280 19 280 49L273 581Q271 618 245 622Q150 638 55 622Q29 618 27 581L20 49Q20 19 44 16Z" fill="url(#case-shade)"/>
-<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#f5f5ed"><text x="62" y="44" font-size="17" font-weight="800">CASIO</text><text x="88" y="66" font-size="10">fx-991LA X</text>
-<g id="solar-panel"><rect x="153" y="28" width="108" height="42" rx="5" fill="#44332e" stroke="#8e9290" stroke-width="2"/><path d="M180 30V68M207 30V68M234 30V68" stroke="#241f1c"/></g>
-<text x="88" y="83" font-size="8" font-weight="700" fill="#c88d9a">CLASSWIZ</text>
-<rect x="29" y="94" width="242" height="112" rx="10" fill="#1e2425"/>
-<rect id="display" x="36" y="101" width="228" height="94" rx="5" fill="#d5e1cf" stroke="#9fae9f" stroke-width="2"/>
-<text x="50" y="115" font-size="7" fill="#42584b" text-anchor="start">D   Math</text>
-<g id="display-content" fill="#263e34" font-family="monospace"><text x="49" y="148" font-size="15" text-anchor="start">123 + 456</text><text x="251" y="181" font-size="22" text-anchor="end">579</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" fill="none" data-family="classwiz-x"><title>Casio fx-570EX</title>
+<defs>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#dfdfe2"/><stop offset=".18" stop-color="#a1a2a5"/><stop offset=".5" stop-color="#f4f4f5"/><stop offset=".85" stop-color="#c6c7c9"/><stop offset="1" stop-color="#7f8083"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#292b2a"/><stop offset=".5" stop-color="#202221"/><stop offset="1" stop-color="#171918"/></linearGradient>
+ <radialGradient id="metal" cx=".3" cy=".2" r=".8"><stop stop-color="#f1f1ef"/><stop offset=".4" stop-color="#b5b6b3"/><stop offset=".7" stop-color="#6d706e"/><stop offset="1" stop-color="#d0d1ce"/></radialGradient>
+ <linearGradient id="solar" x2="0" y2="1"><stop stop-color="#382a25"/><stop offset="1" stop-color="#65463b"/></linearGradient>
+ <linearGradient id="replay" x2=".8" y2="1"><stop stop-color="#a5a0bf"/><stop offset="1" stop-color="#767194"/></linearGradient>
+ <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5L2.5 0 5 2.5 2.5 5Z" stroke="#a7a9a7" stroke-opacity=".09" stroke-width=".7"/></pattern>
+ </defs>
+<g transform="translate(-4.5 0) scale(1.03 1)">
+<path id="case-outline" data-case="outline" d="M51 6Q150 -2 249 6Q286 10 289 48L289 578Q287 618 257 630Q150 646 43 630Q13 618 11 578L11 48Q14 10 51 6Z" fill="url(#rim)" stroke="#989a9b" stroke-width="1.4"/>
+<path d="M50 15Q150 7 250 15Q281 18 281 49L279 578Q277 603 254 610Q150 628 46 610Q23 603 21 578L19 49Q19 18 50 15Z" fill="url(#face)"/>
+<path d="M50 15Q150 7 250 15Q281 18 281 49L279 578Q277 603 254 610Q150 628 46 610Q23 603 21 578L19 49Q19 18 50 15Z" fill="url(#weave)"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<text x="39" y="40" font-size="17" fill="#e0e1dc" font-weight="700" text-anchor="start">CASIO</text>
+<text x="263" y="38" font-size="9" fill="#d5d7d2" text-anchor="end">fx-570EX</text>
+<text x="150" y="70" font-size="13" fill="#c23f65" letter-spacing="3">CLASSWIZ</text>
+<path d="M28 93H272V205H28Z" fill="#101211" stroke="#484c49" stroke-width="2"/>
+<path d="M28 93L37 102H263L272 93M28 205L37 195H263L272 205" stroke="#656a64" stroke-width="4"/>
+<rect id="display" x="37" y="102" width="226" height="93" rx="2" fill="#dce5dc" stroke="#a7b3ad"/>
+<text x="249" y="114" font-size="6" fill="#35484a" text-anchor="end">Math  D</text>
+<g id="display-content" fill="#263e34" font-family="monospace"><text x="49" y="142" font-size="17" text-anchor="start">x² − 2</text><text x="251" y="180" font-size="20" text-anchor="end">1.414213562</text></g>
+<path data-part="navigation-base" d="M102 254L124 230Q150 212 176 230L198 254L176 279Q150 298 124 279Z" fill="#101211" stroke="#090a09" stroke-width="2"/><path d="M106 254L126 233Q150 216 174 233L194 254L174 276Q150 293 126 276Z" fill="none" stroke="#717570" stroke-width="2"/>
 <g id="key-shift" data-key="key-shift"><title>SHIFT</title>
-<rect class="key-cap" x="31" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M37 235H55" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="46.0" y="245.95" font-size="7" fill="#222e36">SHIFT</text></g>
+<text x="46" y="222" font-size="7" fill="#977c22" >SHIFT</text>
+<circle class="key-cap" cx="46" cy="241" r="11.5" fill="url(#metal)" stroke="#121411" stroke-width="1"/>
+</g>
 <g id="key-alpha" data-key="key-alpha"><title>ALPHA</title>
-<rect class="key-cap" x="70" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M76 235H94" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="85.0" y="245.95" font-size="7" fill="#222e36">ALPHA</text></g>
+<text x="85" y="222" font-size="7" fill="#b55252" >ALPHA</text>
+<circle class="key-cap" cx="85" cy="241" r="11.5" fill="url(#metal)" stroke="#121411" stroke-width="1"/>
+</g>
 <g id="key-menu" data-key="key-menu"><title>MENU</title>
-<rect class="key-cap" x="196" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M202 235H220" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="211.0" y="245.95" font-size="7" fill="#222e36">MENU</text></g>
+<text x="211" y="222" font-size="7" fill="#b6b8ad" >MENU</text>
+<text x="224" y="222" font-size="4.5" fill="#b6b8ad" text-anchor="start">SETUP</text>
+<circle class="key-cap" cx="211" cy="241" r="11.5" fill="url(#metal)" stroke="#121411" stroke-width="1"/>
+</g>
 <g id="key-on" data-key="key-on"><title>ON</title>
-<rect class="key-cap" x="238" y="233" width="30" height="21" rx="10.5" fill="#9eaaa9" stroke="#171a1b" stroke-width="1"/><path d="M244 235H262" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="253.0" y="245.95" font-size="7" fill="#222e36">ON</text></g>
-<circle cx="150" cy="260" r="34" fill="#555c5b" stroke="#27282d" stroke-width="2"/>
+<text x="253" y="222" font-size="7" fill="#b6b8ad" >ON</text>
+<circle class="key-cap" cx="253" cy="241" r="11.5" fill="url(#metal)" stroke="#121411" stroke-width="1"/>
+</g>
 <g id="key-up" data-key="key-up"><title>▴</title>
-<rect class="key-cap" x="138" y="230" width="24" height="18" rx="9.0" fill="#555c5b" stroke="#171a1b" stroke-width="1"/><path d="M144 232H156" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="243.55" font-size="13" fill="#fff">▴</text></g>
+<path class="key-cap" d="M127 233Q150 219 173 233L160 247Q150 242 140 247Z" fill="url(#metal)" stroke="#050605" stroke-width=".8"/>
+</g>
 <g id="key-down" data-key="key-down"><title>▾</title>
-<rect class="key-cap" x="138" y="271" width="24" height="18" rx="9.0" fill="#555c5b" stroke="#171a1b" stroke-width="1"/><path d="M144 273H156" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="284.55" font-size="13" fill="#fff">▾</text></g>
+<path class="key-cap" d="M127 277Q150 291 173 277L160 263Q150 268 140 263Z" fill="url(#metal)" stroke="#050605" stroke-width=".8"/>
+</g>
 <g id="key-left" data-key="key-left"><title>‹</title>
-<rect class="key-cap" x="117" y="251" width="24" height="18" rx="9.0" fill="#555c5b" stroke="#171a1b" stroke-width="1"/><path d="M123 253H135" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="129.0" y="264.55" font-size="13" fill="#fff">‹</text></g>
+<path class="key-cap" d="M123 236L108 254L123 273L137 260Q133 254 137 249Z" fill="url(#metal)" stroke="#050605" stroke-width=".8"/>
+</g>
 <g id="key-right" data-key="key-right"><title>›</title>
-<rect class="key-cap" x="159" y="251" width="24" height="18" rx="9.0" fill="#555c5b" stroke="#171a1b" stroke-width="1"/><path d="M165 253H177" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="171.0" y="264.55" font-size="13" fill="#fff">›</text></g>
+<path class="key-cap" d="M177 236L192 254L177 273L163 260Q167 254 163 249Z" fill="url(#metal)" stroke="#050605" stroke-width=".8"/>
+</g>
 <g id="key-optn" data-key="key-optn"><title>OPTN</title>
-<text x="48.5" y="297" font-size="7" fill="#cab66f">QR</text>
-<rect class="key-cap" x="32" y="301" width="33" height="20" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M38 303H59" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="48.5" y="314.5" font-size="10" fill="#fff">OPTN</text></g>
+<text x="48.5" y="287" font-size="6.4" fill="#b19b55" >QR</text>
+<rect class="key-cap" x="32" y="291" width="33" height="20" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="48.5" y="304.57" font-size="10.5" fill="#f0f0eb" class="key-label">OPTN</text>
+</g>
 <g id="key-calc" data-key="key-calc"><title>CALC</title>
-<text x="88.5" y="297" font-size="7" fill="#cab66f">SOLVE</text>
-<rect class="key-cap" x="72" y="301" width="33" height="20" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M78 303H99" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="88.5" y="314.5" font-size="10" fill="#fff">CALC</text></g>
+<text x="88.5" y="287" font-size="6.4" fill="#b19b55" >SOLVE</text>
+<rect class="key-cap" x="72" y="291" width="33" height="20" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="88.5" y="304.57" font-size="10.5" fill="#f0f0eb" class="key-label">CALC</text>
+</g>
 <g id="key-integral" data-key="key-integral"><title>∫</title>
-<text x="210.5" y="297" font-size="7" fill="#cab66f">d/dx</text>
-<rect class="key-cap" x="194" y="301" width="33" height="20" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M200 303H221" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="210.5" y="314.5" font-size="10" fill="#fff">∫</text></g>
+<text x="210.5" y="287" font-size="6.4" fill="#b19b55" >d/dx</text>
+<rect class="key-cap" x="194" y="291" width="33" height="20" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="210.5" y="304.57" font-size="10.5" fill="#f0f0eb" class="key-label">∫</text>
+</g>
 <g id="key-x" data-key="key-x"><title>x</title>
-<text x="251.5" y="297" font-size="7" fill="#cab66f">Σ</text>
-<rect class="key-cap" x="235" y="301" width="33" height="20" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M241 303H262" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="251.5" y="314.5" font-size="10" fill="#fff">x</text></g>
+<text x="251.5" y="287" font-size="6.4" fill="#b19b55" >Σ</text>
+<rect class="key-cap" x="235" y="291" width="33" height="20" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="251.5" y="304.57" font-size="10.5" fill="#f0f0eb" class="key-label">x</text>
+</g>
 <g id="key-fraction" data-key="key-fraction"><title>▱/▱</title>
-<text x="48.5" y="335" font-size="7" fill="#cab66f">a b/c</text>
-<rect class="key-cap" x="32" y="339" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M38 341H59" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="48.5" y="353.85" font-size="11" fill="#fff">▱/▱</text></g>
+<text x="48.5" y="325" font-size="6.4" fill="#b19b55" >a b/c</text>
+<rect class="key-cap" x="32" y="329" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<g stroke="#f0f0eb" stroke-width="1.1"><rect x="46" y="333" width="5" height="4"/><path d="M42 340H55"/><rect x="46" y="343" width="5" height="4"/></g>
+</g>
 <g id="key-sqrt" data-key="key-sqrt"><title>√</title>
-<text x="88.5" y="335" font-size="7" fill="#cab66f">³√</text>
-<rect class="key-cap" x="72" y="339" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M78 341H99" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="88.5" y="353.85" font-size="11" fill="#fff">√</text></g>
+<text x="88.5" y="325" font-size="6.4" fill="#b19b55" >³√</text>
+<rect class="key-cap" x="72" y="329" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="88.5" y="343.57" font-size="10.5" fill="#f0f0eb" class="key-label">√</text>
+</g>
 <g id="key-square" data-key="key-square"><title>x²</title>
-<text x="128.5" y="335" font-size="7" fill="#cab66f">x³</text>
-<rect class="key-cap" x="112" y="339" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M118 341H139" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="128.5" y="353.85" font-size="11" fill="#fff">x²</text></g>
+<text x="128.5" y="325" font-size="6.4" fill="#b19b55" >x³</text>
+<rect class="key-cap" x="112" y="329" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="128.5" y="343.57" font-size="10.5" fill="#f0f0eb" class="key-label">x²</text>
+</g>
 <g id="key-power" data-key="key-power"><title>xⁿ</title>
-<text x="168.5" y="335" font-size="7" fill="#cab66f">ⁿ√</text>
-<rect class="key-cap" x="152" y="339" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M158 341H179" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="168.5" y="353.85" font-size="11" fill="#fff">xⁿ</text></g>
+<text x="168.5" y="325" font-size="6.4" fill="#b19b55" >ⁿ√</text>
+<rect class="key-cap" x="152" y="329" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="168.5" y="343.57" font-size="10.5" fill="#f0f0eb" class="key-label">xⁿ</text>
+</g>
 <g id="key-log" data-key="key-log"><title>logₐ□</title>
-<text x="208.5" y="335" font-size="7" fill="#cab66f">10ˣ</text>
-<rect class="key-cap" x="192" y="339" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M198 341H219" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="208.5" y="353.85" font-size="11" fill="#fff">logₐ□</text></g>
+<text x="208.5" y="325" font-size="6.4" fill="#b19b55" >10ˣ</text>
+<rect class="key-cap" x="192" y="329" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="208.5" y="343.57" font-size="10.5" fill="#f0f0eb" class="key-label">logₐ□</text>
+</g>
 <g id="key-ln" data-key="key-ln"><title>ln</title>
-<text x="248.5" y="335" font-size="7" fill="#cab66f">eˣ</text>
-<rect class="key-cap" x="232" y="339" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M238 341H259" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.5" y="353.85" font-size="11" fill="#fff">ln</text></g>
+<text x="248.5" y="325" font-size="6.4" fill="#b19b55" >eˣ</text>
+<rect class="key-cap" x="232" y="329" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="248.5" y="343.57" font-size="10.5" fill="#f0f0eb" class="key-label">ln</text>
+</g>
 <g id="key-negative" data-key="key-negative"><title>(−)</title>
-<text x="48.5" y="371" font-size="7" fill="#cab66f">log  A</text>
-<rect class="key-cap" x="32" y="375" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M38 377H59" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="48.5" y="389.85" font-size="11" fill="#fff">(−)</text></g>
+<text x="48.5" y="361" font-size="6.4" fill="#b19b55" >log  A</text>
+<rect class="key-cap" x="32" y="365" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="48.5" y="379.57" font-size="10.5" fill="#f0f0eb" class="key-label">(−)</text>
+</g>
 <g id="key-dms" data-key="key-dms"><title>° ′ ″</title>
-<text x="88.5" y="371" font-size="7" fill="#cab66f">FACT  B</text>
-<rect class="key-cap" x="72" y="375" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M78 377H99" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="88.5" y="389.85" font-size="11" fill="#fff">° ′ ″</text></g>
+<text x="88.5" y="361" font-size="6.4" fill="#b19b55" >FACT  B</text>
+<rect class="key-cap" x="72" y="365" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="88.5" y="379.57" font-size="10.5" fill="#f0f0eb" class="key-label">° ′ ″</text>
+</g>
 <g id="key-reciprocal" data-key="key-reciprocal"><title>x⁻¹</title>
-<text x="128.5" y="371" font-size="7" fill="#cab66f">x!  C</text>
-<rect class="key-cap" x="112" y="375" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M118 377H139" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="128.5" y="389.85" font-size="11" fill="#fff">x⁻¹</text></g>
+<text x="128.5" y="361" font-size="6.4" fill="#b19b55" >x!  C</text>
+<rect class="key-cap" x="112" y="365" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="128.5" y="379.57" font-size="10.5" fill="#f0f0eb" class="key-label">x⁻¹</text>
+</g>
 <g id="key-sin" data-key="key-sin"><title>sin</title>
-<text x="168.5" y="371" font-size="7" fill="#cab66f">sin⁻¹ D</text>
-<rect class="key-cap" x="152" y="375" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M158 377H179" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="168.5" y="389.85" font-size="11" fill="#fff">sin</text></g>
+<text x="168.5" y="361" font-size="6.4" fill="#b19b55" >sin⁻¹ D</text>
+<rect class="key-cap" x="152" y="365" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="168.5" y="379.57" font-size="10.5" fill="#f0f0eb" class="key-label">sin</text>
+</g>
 <g id="key-cos" data-key="key-cos"><title>cos</title>
-<text x="208.5" y="371" font-size="7" fill="#cab66f">cos⁻¹ E</text>
-<rect class="key-cap" x="192" y="375" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M198 377H219" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="208.5" y="389.85" font-size="11" fill="#fff">cos</text></g>
+<text x="208.5" y="361" font-size="6.4" fill="#b19b55" >cos⁻¹ E</text>
+<rect class="key-cap" x="192" y="365" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="208.5" y="379.57" font-size="10.5" fill="#f0f0eb" class="key-label">cos</text>
+</g>
 <g id="key-tan" data-key="key-tan"><title>tan</title>
-<text x="248.5" y="371" font-size="7" fill="#cab66f">tan⁻¹ F</text>
-<rect class="key-cap" x="232" y="375" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M238 377H259" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.5" y="389.85" font-size="11" fill="#fff">tan</text></g>
+<text x="248.5" y="361" font-size="6.4" fill="#b19b55" >tan⁻¹ F</text>
+<rect class="key-cap" x="232" y="365" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="248.5" y="379.57" font-size="10.5" fill="#f0f0eb" class="key-label">tan</text>
+</g>
 <g id="key-sto" data-key="key-sto"><title>STO</title>
-<text x="48.5" y="407" font-size="7" fill="#cab66f">RECALL</text>
-<rect class="key-cap" x="32" y="411" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M38 413H59" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="48.5" y="425.85" font-size="11" fill="#fff">STO</text></g>
+<text x="48.5" y="397" font-size="6.4" fill="#b19b55" >RECALL</text>
+<rect class="key-cap" x="32" y="401" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="48.5" y="415.57" font-size="10.5" fill="#f0f0eb" class="key-label">STO</text>
+</g>
 <g id="key-eng" data-key="key-eng"><title>ENG</title>
-<text x="88.5" y="407" font-size="7" fill="#cab66f">i</text>
-<rect class="key-cap" x="72" y="411" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M78 413H99" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="88.5" y="425.85" font-size="11" fill="#fff">ENG</text></g>
+<text x="88.5" y="397" font-size="6.4" fill="#b19b55" >i</text>
+<rect class="key-cap" x="72" y="401" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="88.5" y="415.57" font-size="10.5" fill="#f0f0eb" class="key-label">ENG</text>
+</g>
 <g id="key-left-paren" data-key="key-left-paren"><title>(</title>
-<text x="128.5" y="407" font-size="7" fill="#cab66f">Abs</text>
-<rect class="key-cap" x="112" y="411" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M118 413H139" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="128.5" y="425.85" font-size="11" fill="#fff">(</text></g>
+<text x="128.5" y="397" font-size="6.4" fill="#b19b55" >Abs</text>
+<rect class="key-cap" x="112" y="401" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="128.5" y="415.57" font-size="10.5" fill="#f0f0eb" class="key-label">(</text>
+</g>
 <g id="key-right-paren" data-key="key-right-paren"><title>)</title>
-<text x="168.5" y="407" font-size="7" fill="#cab66f">,  X</text>
-<rect class="key-cap" x="152" y="411" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M158 413H179" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="168.5" y="425.85" font-size="11" fill="#fff">)</text></g>
+<text x="168.5" y="397" font-size="6.4" fill="#b19b55" >,  X</text>
+<rect class="key-cap" x="152" y="401" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="168.5" y="415.57" font-size="10.5" fill="#f0f0eb" class="key-label">)</text>
+</g>
 <g id="key-sd" data-key="key-sd"><title>S⇔D</title>
-<text x="208.5" y="407" font-size="7" fill="#cab66f">a b/c  Y</text>
-<rect class="key-cap" x="192" y="411" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M198 413H219" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="208.5" y="425.85" font-size="11" fill="#fff">S⇔D</text></g>
+<text x="208.5" y="397" font-size="6.4" fill="#b19b55" >a b/c  Y</text>
+<rect class="key-cap" x="192" y="401" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="208.5" y="415.57" font-size="10.5" fill="#f0f0eb" class="key-label">S⇔D</text>
+</g>
 <g id="key-m-plus" data-key="key-m-plus"><title>M+</title>
-<text x="248.5" y="407" font-size="7" fill="#cab66f">M−  M</text>
-<rect class="key-cap" x="232" y="411" width="33" height="22" rx="5" fill="#303437" stroke="#171a1b" stroke-width="1"/><path d="M238 413H259" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.5" y="425.85" font-size="11" fill="#fff">M+</text></g>
+<text x="248.5" y="397" font-size="6.4" fill="#b19b55" >M−  M</text>
+<rect class="key-cap" x="232" y="401" width="33" height="22" rx="3" fill="#292c2c" stroke="#111311" stroke-width=".9"/>
+<text x="248.5" y="415.57" font-size="10.5" fill="#f0f0eb" class="key-label">M+</text>
+</g>
 <g id="key-7" data-key="key-7"><title>7</title>
-<text x="52.0" y="448" font-size="7" fill="#cab66f">CONST</text>
-<rect class="key-cap" x="31" y="452" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M37 454H67" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="52.0" y="472.25" font-size="15" fill="#242628">7</text></g>
+<text x="52" y="438" font-size="6.4" fill="#b19b55" >CONST</text>
+<rect class="key-cap" x="31" y="442" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="52" y="464.14" font-size="21" fill="#25272a" class="key-label">7</text>
+</g>
 <g id="key-8" data-key="key-8"><title>8</title>
-<text x="101.0" y="448" font-size="7" fill="#cab66f">CONV</text>
-<rect class="key-cap" x="80" y="452" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M86 454H116" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="101.0" y="472.25" font-size="15" fill="#242628">8</text></g>
+<text x="101" y="438" font-size="6.4" fill="#b19b55" >CONV</text>
+<rect class="key-cap" x="80" y="442" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="101" y="464.14" font-size="21" fill="#25272a" class="key-label">8</text>
+</g>
 <g id="key-9" data-key="key-9"><title>9</title>
-<text x="150.0" y="448" font-size="7" fill="#cab66f">RESET</text>
-<rect class="key-cap" x="129" y="452" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M135 454H165" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="472.25" font-size="15" fill="#242628">9</text></g>
+<text x="150" y="438" font-size="6.4" fill="#b19b55" >RESET</text>
+<rect class="key-cap" x="129" y="442" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="150" y="464.14" font-size="21" fill="#25272a" class="key-label">9</text>
+</g>
 <g id="key-del" data-key="key-del"><title>DEL</title>
-<text x="199.0" y="448" font-size="7" fill="#cab66f">INS</text>
-<rect class="key-cap" x="178" y="452" width="42" height="30" rx="5" fill="#2167b8" stroke="#171a1b" stroke-width="1"/><path d="M184 454H214" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.0" y="472.25" font-size="15" fill="#fff">DEL</text></g>
+<text x="199" y="438" font-size="6.4" fill="#b19b55" >INS</text>
+<rect class="key-cap" x="178" y="442" width="42" height="30" rx="3" fill="#254b9d" stroke="#656763" stroke-width=".9"/>
+<text x="199" y="461.76" font-size="14" fill="#f0f0eb" class="key-label">DEL</text>
+</g>
 <g id="key-ac" data-key="key-ac"><title>AC</title>
-<text x="248.0" y="448" font-size="7" fill="#cab66f">OFF</text>
-<rect class="key-cap" x="227" y="452" width="42" height="30" rx="5" fill="#2167b8" stroke="#171a1b" stroke-width="1"/><path d="M233 454H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.0" y="472.25" font-size="15" fill="#fff">AC</text></g>
+<text x="248" y="438" font-size="6.4" fill="#b19b55" >OFF</text>
+<rect class="key-cap" x="227" y="442" width="42" height="30" rx="3" fill="#254b9d" stroke="#656763" stroke-width=".9"/>
+<text x="248" y="464.14" font-size="21" fill="#f0f0eb" class="key-label">AC</text>
+</g>
 <g id="key-4" data-key="key-4"><title>4</title>
-
-<rect class="key-cap" x="31" y="495" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M37 497H67" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="52.0" y="515.25" font-size="15" fill="#242628">4</text></g>
+<rect class="key-cap" x="31" y="485" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="52" y="507.14" font-size="21" fill="#25272a" class="key-label">4</text>
+</g>
 <g id="key-5" data-key="key-5"><title>5</title>
-
-<rect class="key-cap" x="80" y="495" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M86 497H116" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="101.0" y="515.25" font-size="15" fill="#242628">5</text></g>
+<rect class="key-cap" x="80" y="485" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="101" y="507.14" font-size="21" fill="#25272a" class="key-label">5</text>
+</g>
 <g id="key-6" data-key="key-6"><title>6</title>
-
-<rect class="key-cap" x="129" y="495" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M135 497H165" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="515.25" font-size="15" fill="#242628">6</text></g>
+<rect class="key-cap" x="129" y="485" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="150" y="507.14" font-size="21" fill="#25272a" class="key-label">6</text>
+</g>
 <g id="key-multiply" data-key="key-multiply"><title>×</title>
-<text x="199.0" y="491" font-size="7" fill="#cab66f">nPr</text>
-<rect class="key-cap" x="178" y="495" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M184 497H214" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.0" y="515.25" font-size="15" fill="#242628">×</text></g>
+<text x="199" y="481" font-size="6.4" fill="#b19b55" >nPr</text>
+<rect class="key-cap" x="178" y="485" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="199" y="507.14" font-size="21" fill="#25272a" class="key-label">×</text>
+</g>
 <g id="key-divide" data-key="key-divide"><title>÷</title>
-<text x="248.0" y="491" font-size="7" fill="#cab66f">nCr</text>
-<rect class="key-cap" x="227" y="495" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M233 497H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.0" y="515.25" font-size="15" fill="#242628">÷</text></g>
+<text x="248" y="481" font-size="6.4" fill="#b19b55" >nCr</text>
+<rect class="key-cap" x="227" y="485" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="248" y="507.14" font-size="21" fill="#25272a" class="key-label">÷</text>
+</g>
 <g id="key-1" data-key="key-1"><title>1</title>
-
-<rect class="key-cap" x="31" y="538" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M37 540H67" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="52.0" y="558.25" font-size="15" fill="#242628">1</text></g>
+<rect class="key-cap" x="31" y="528" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="52" y="550.14" font-size="21" fill="#25272a" class="key-label">1</text>
+</g>
 <g id="key-2" data-key="key-2"><title>2</title>
-
-<rect class="key-cap" x="80" y="538" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M86 540H116" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="101.0" y="558.25" font-size="15" fill="#242628">2</text></g>
+<rect class="key-cap" x="80" y="528" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="101" y="550.14" font-size="21" fill="#25272a" class="key-label">2</text>
+</g>
 <g id="key-3" data-key="key-3"><title>3</title>
-
-<rect class="key-cap" x="129" y="538" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M135 540H165" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="558.25" font-size="15" fill="#242628">3</text></g>
+<rect class="key-cap" x="129" y="528" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="150" y="550.14" font-size="21" fill="#25272a" class="key-label">3</text>
+</g>
 <g id="key-add" data-key="key-add"><title>+</title>
-<text x="199.0" y="534" font-size="7" fill="#cab66f">Pol</text>
-<rect class="key-cap" x="178" y="538" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M184 540H214" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.0" y="558.25" font-size="15" fill="#242628">+</text></g>
+<text x="199" y="524" font-size="6.4" fill="#b19b55" >Pol</text>
+<rect class="key-cap" x="178" y="528" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="199" y="550.14" font-size="21" fill="#25272a" class="key-label">+</text>
+</g>
 <g id="key-subtract" data-key="key-subtract"><title>−</title>
-<text x="248.0" y="534" font-size="7" fill="#cab66f">Rec</text>
-<rect class="key-cap" x="227" y="538" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M233 540H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.0" y="558.25" font-size="15" fill="#242628">−</text></g>
+<text x="248" y="524" font-size="6.4" fill="#b19b55" >Rec</text>
+<rect class="key-cap" x="227" y="528" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="248" y="550.14" font-size="21" fill="#25272a" class="key-label">−</text>
+</g>
 <g id="key-0" data-key="key-0"><title>0</title>
-<text x="52.0" y="577" font-size="7" fill="#cab66f">Rnd</text>
-<rect class="key-cap" x="31" y="581" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M37 583H67" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="52.0" y="601.25" font-size="15" fill="#242628">0</text></g>
+<text x="52" y="567" font-size="6.4" fill="#b19b55" >Rnd</text>
+<rect class="key-cap" x="31" y="571" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="52" y="593.14" font-size="21" fill="#25272a" class="key-label">0</text>
+</g>
 <g id="key-decimal" data-key="key-decimal"><title>,</title>
-<text x="101.0" y="577" font-size="7" fill="#cab66f">Ran#</text>
-<rect class="key-cap" x="80" y="581" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M86 583H116" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="101.0" y="601.25" font-size="15" fill="#242628">,</text></g>
+<text x="101" y="567" font-size="6.4" fill="#b19b55" >Ran#</text>
+<rect class="key-cap" x="80" y="571" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="101" y="593.14" font-size="21" fill="#25272a" class="key-label">.</text>
+</g>
 <g id="key-exp" data-key="key-exp"><title>×10ˣ</title>
-<text x="150.0" y="577" font-size="7" fill="#cab66f">π</text>
-<rect class="key-cap" x="129" y="581" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M135 583H165" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="150.0" y="601.25" font-size="15" fill="#242628">×10ˣ</text></g>
-<g id="key-ans" data-key="key-ans"><title>Ans</title><text x="199" y="577" font-size="7" fill="#cab66f">e</text>
-<rect class="key-cap" x="178" y="581" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M184 583H214" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.0" y="601.25" font-size="15" fill="#242628">Ans</text></g>
-<g id="key-equals" data-key="key-equals"><title>=</title><text x="248" y="577" font-size="7" fill="#cab66f">≈</text>
-<rect class="key-cap" x="227" y="581" width="42" height="30" rx="5" fill="#f4f4ee" stroke="#171a1b" stroke-width="1"/><path d="M233 583H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="248.0" y="601.25" font-size="15" fill="#242628">=</text></g>
+<text x="150" y="567" font-size="6.4" fill="#b19b55" >π</text>
+<rect class="key-cap" x="129" y="571" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="150" y="590.76" font-size="14" fill="#25272a" class="key-label">×10ˣ</text>
+</g>
+<g id="key-ans" data-key="key-ans"><title>Ans</title>
+<text x="199" y="567" font-size="6.4" fill="#b19b55" >e</text>
+<rect class="key-cap" x="178" y="571" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="199" y="590.76" font-size="14" fill="#25272a" class="key-label">Ans</text>
+</g>
+<g id="key-equals" data-key="key-equals"><title>=</title>
+<text x="248" y="567" font-size="6.4" fill="#b19b55" >≈</text>
+<rect class="key-cap" x="227" y="571" width="42" height="30" rx="3" fill="#f3f3f0" stroke="#656763" stroke-width=".9"/>
+<text x="248" y="593.14" font-size="21" fill="#25272a" class="key-label">=</text>
+</g>
+</g>
 </g></svg>
