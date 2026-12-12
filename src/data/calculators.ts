@@ -114,3 +114,7 @@ export function getKeyLabel(key: string, modelId: string): string {
   };
   return regional[id] ?? keyLabels[id] ?? key;
 }
+
+export type ScreenMath =
+  | { kind: "integral"; expression: string; lower: string; upper: string }
+  | { kind: "derivative"; expression: string; point: string };
