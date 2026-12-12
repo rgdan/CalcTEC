@@ -30,7 +30,8 @@ export function Calculator({ family, highlighted = [], screen, compact = false, 
     if (family === 'classwiz-cw') svg = svg.replace(/>CONFIG</g, '>SETTINGS<').replace(/>Arc sen</g, '>sin⁻¹<').replace(/>Arc cos</g, '>cos⁻¹<').replace(/>Arc tan</g, '>tan⁻¹<').replace(/>PreAns</g, '><')
   }
   if (screen !== undefined) {
-    svg = svg.replace(/<g id="display-content"[\s\S]*?<\/g>/, `<g id="display-content" fill="#263e34" font-family="monospace">${screen.split('\n').slice(0, 3).map((line, index) => `<text x="49" y="${134 + index * 22}" font-size="${line.length > 22 ? 10 : 14}" text-anchor="start">${escapeXml(line)}</text>`).join('')}</g>`)
+    const lines = screen.split('\n').flatMap(line => line.match(/.{1,28}/g) ?? [])
+    svg = svg.replace(/<g id="display-content"[\s\S]*?<\/g>/, `<g id="display-content" fill="#263e34" font-family="monospace">${lines.slice(0, 3).map((line, index) => `<text x="49" y="${134 + index * 22}" font-size="${line.length > 22 ? 11 : 14}" text-anchor="start">${escapeXml(line)}${index === 2 && lines.length > 3 ? '…' : ''}</text>`).join('')}</g>`)
   }
   if (!solar) svg = svg.replace(/<g id="solar-panel">[\s\S]*?<\/g>/, '')
   if (solar && family === 'classwiz-cw') svg = svg.replace('<rect x="29" y="94"', '<g id="solar-panel"><rect x="163" y="29" width="94" height="40" rx="3" fill="#44332e" stroke="#777"/><path d="M186 30V68M210 30V68M234 30V68" stroke="#241f1c"/></g><rect x="29" y="94"')
@@ -38,5 +39,5 @@ export function Calculator({ family, highlighted = [], screen, compact = false, 
   svg = svg.replace(/id="([^"]+)"/g, (_, id: string) => `id="${instance}-${id}"`).replace(/url\(#([^)]*)\)/g, (_, id: string) => `url(#${instance}-${id})`)
   svg = svg.replace('<svg ', `<svg id="${instance}-calculator" aria-hidden="true" focusable="false" `)
   svg = svg.replace('</defs>', `</defs><style>#${instance}-calculator .highlighted-key .key-cap{fill:#f2c14b;stroke:#9a4d00;stroke-width:3}#${instance}-calculator .highlighted-key .key-label{fill:#171c22;font-weight:700}</style>`)
-  return <div className={`calculator-illustration${compact ? ' calculator-illustration--compact' : ''}`} role="img" aria-label={`${label}${highlighted.length ? `. Teclas resaltadas: ${highlighted.join(', ')}` : ''}${screen ? `. Pantalla: ${screen}` : ''}`} dangerouslySetInnerHTML={{ __html: svg }} />
+  return <div className={`calculator-illustration${compact ? ' calculator-illustration--compact' : ''}`} role="img" aria-label={`${label}${highlighted.length ? `. Teclas resaltadas: ${highlighted.map(key => getKeyLabel(key, label)).join(', ')}` : ''}${screen ? `. Pantalla: ${screen}` : ''}`} dangerouslySetInnerHTML={{ __html: svg }} />
 }
