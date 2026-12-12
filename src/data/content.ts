@@ -23,7 +23,7 @@ export const courses: Course[] = [
 export const topics: Record<string, string> = {
   matrices: 'Matrices', ecuaciones: 'Ecuaciones', complejos: 'Números complejos',
   vectores: 'Vectores', coordenadas: 'Coordenadas', probabilidad: 'Probabilidad y distribuciones',
-  estadistica: 'Estadística descriptiva', calculo: 'Cálculo numérico', bases: 'Sistemas de numeración',
+  estadistica: 'Estadística descriptiva', calculo: 'Cálculo numérico', residuos: 'Residuos',
 };
 
 const es = 'https://support.casio.com/global/es/calc/manual/fx-570LAPLUS_991LAPLUS_es/';
@@ -118,6 +118,58 @@ function distributionProcedures(type: string, fields: string, alternative?: stri
       step('Seleccioná Ejecutar y confirmá con OK.', ['key-ok']),
     ], 'La precisión documentada de las distribuciones es de hasta 6 cifras significativas. ' + regional),
   };
+}
+
+function calculusProcedures(kind: 'integral' | 'derivative'): Record<FamilyId, Procedure> {
+  return Object.fromEntries((['es-plus', 'classwiz-x', 'classwiz-cw'] as FamilyId[]).map(family => {
+    const cwModel = family === 'classwiz-cw';
+    const older = family === 'es-plus';
+    const integral = kind === 'integral';
+    const variable = older ? 'X' : 'x';
+    const expression = variable + (integral ? '²' : '³');
+    const template: ScreenMath = integral
+      ? { kind, expression: '□', lower: '□', upper: '□' }
+      : { kind, expression: '□', point: '□' };
+    const filled: ScreenMath = integral
+      ? { kind, expression, lower: '0', upper: '1' }
+      : { kind, expression, point: '2' };
+    const equation = integral ? `∫₀¹ ${expression} dx` : `d/dx(${expression}) en x=2`;
+    const open = cwModel
+      ? `HOME → Calcular. CATALOG → Análisis Func → ${integral ? 'Integración(∫)' : 'Derivada(d/dx)'}.`
+      : `${older ? 'MODE → COMP' : 'MENU → Calcular'}. ${integral ? 'Pulsá ∫.' : 'Pulsá SHIFT → ∫ para abrir d/dx.'}`;
+    const entryKeys = [...(older ? ['key-alpha', 'key-right-paren'] : ['key-x']), integral ? 'key-square' : 'key-power', ...(integral ? ['key-0', 'key-1'] : ['key-3', 'key-2'])];
+    const evaluated: ScreenMath = { ...filled, result: integral ? { numerator: '1', denominator: '3' } : '12' };
+    const steps = [
+      step(open, cwModel ? ['key-home', 'key-catalog'] : integral ? [older ? 'key-mode' : 'key-menu', 'key-integral'] : [older ? 'key-mode' : 'key-menu', 'key-shift', 'key-integral'], integral ? 'Plantilla de integral con tres campos vacíos.' : 'Plantilla de derivada con función y punto vacíos.', template),
+      step(integral ? `Completá ${expression}, el límite inferior 0 y el superior 1. Usá las flechas para moverte entre los tres campos.` : `Completá ${expression} y el punto ${variable} = 2. Usá las flechas para pasar de la función al punto.`, entryKeys, equation, filled),
+      step(`${cwModel ? 'EXE' : '='} calcula el resultado. La expresión queda arriba y ${integral ? 'la fracción 1/3' : 'el valor 12'} aparece abajo a la derecha.`, [cwModel ? 'key-exe' : 'key-equals'], `${equation}\n${integral ? '1/3' : '12'}`, evaluated),
+    ];
+    if (integral) steps.push(step(
+      `Opcional: ${cwModel ? 'FORMAT → Decimal' : 'S↔D'} muestra el resultado como decimal.`,
+      [cwModel ? 'key-format' : 'key-sd'],
+      `${equation}\n0.3333333333`,
+      { ...filled, result: '0.3333333333' },
+    ));
+    return [family, proc(steps, regional)];
+  })) as Record<FamilyId, Procedure>;
+}
+
+function solveProcedures(): Record<FamilyId, Procedure> {
+  return Object.fromEntries((['es-plus', 'classwiz-x', 'classwiz-cw'] as FamilyId[]).map(family => {
+    const older = family === 'es-plus';
+    const cwModel = family === 'classwiz-cw';
+    const variable = older ? 'X' : 'x';
+    const expression = `${variable}²=2`;
+    const xKeys = older ? ['key-alpha', 'key-right-paren'] : ['key-x'];
+    const steps = [
+      step(cwModel ? 'HOME → Ecuación → Resolver (Solver).' : older ? 'MODE → COMP.' : 'MENU → Calcular (Calculate).', [cwModel ? 'key-home' : older ? 'key-mode' : 'key-menu'], 'Pantalla de entrada vacía.', { kind: 'blank' }),
+      step(cwModel ? 'Escribí x² = 2. Usá CATALOG → Ecuación → = para insertar el signo igual dentro de la ecuación.' : `Escribí ${variable}² = 2. El signo = de la ecuación se inserta con ALPHA → CALC; la tecla = de abajo se usa después para confirmar.`, [...xKeys, 'key-square', ...(cwModel ? ['key-catalog'] : ['key-alpha', 'key-calc']), 'key-2'], expression, { kind: 'expression', expression }),
+      step(cwModel ? 'Pulsá EXE para registrar la ecuación. En Resolver Para, seleccioná x y OK. Se abre el valor inicial; el 0 de esta ilustración es un ejemplo y puede ser distinto en tu calculadora.' : 'Pulsá SHIFT → CALC (SOLVE). La fila x muestra el valor que ya estaba guardado. El 0 de esta ilustración es un ejemplo: en tu calculadora puede aparecer otro número.', cwModel ? ['key-exe', 'key-ok'] : ['key-shift', 'key-calc'], cwModel ? 'Ingresar Valor Inicial\nx = 0 (ejemplo de valor guardado)\nEjecutar' : `${expression}\nx = 0 (ejemplo de valor guardado)`, { kind: 'solve-prompt', expression, value: '0' }),
+      step(cwModel ? 'Reemplazá ese valor por 1 y confirmá con EXE. Esta es la estimación inicial; todavía falta Ejecutar.' : 'Reemplazá el valor guardado por 1. Todavía no pulsés =: este 1 es la estimación inicial, no la solución.', cwModel ? ['key-1', 'key-exe'] : ['key-1'], cwModel ? 'Ingresar Valor Inicial\nx = 1\nEjecutar seleccionado' : `${expression}\nx = 1 (estimación inicial)`, { kind: 'solve-prompt', expression, value: '1', confirmed: cwModel }),
+      step(cwModel ? 'Seleccioná Ejecutar y confirmá. Leé la solución y L−R, la diferencia entre ambos lados de la ecuación; aquí es 0.' : 'Ahora pulsá = para resolver. Leé x y L−R, la diferencia entre ambos lados de la ecuación; aquí es 0.', [cwModel ? 'key-exe' : 'key-equals'], `${expression}\nx = 1.414213562\nL−R = 0`, { kind: 'solve-result', expression, value: '1.414213562', residual: '0' }),
+    ];
+    return [family, proc(steps, (cwModel ? 'En CW, Resolver está en Ecuación.' : 'SOLVE está en Calcular/COMP y usa el método de Newton.') + ' ' + regional)];
+  })) as Record<FamilyId, Procedure>;
 }
 
 const guideData: Guide[] = [
@@ -294,37 +346,41 @@ const guideData: Guide[] = [
     id: 'numerical-derivative', title: 'Evaluar una derivada numérica', topic: 'calculo', courses: calculus,
     keywords: ['derivada', 'd/dx', 'diferenciacion', 'pendiente'], description: 'Aproximá el valor de la derivada en un punto; la calculadora no devuelve la función derivada.',
     expression: '\\left.\\frac{d}{dx}(x^3)\\right|_{x=2}', result: '\\approx12',
-    procedures: {
-      'es-plus': proc([step('MODE → COMP. SHIFT y la tecla ∫ abre d/dx.', ['key-mode', 'key-shift', 'key-integral']), step('Completá la plantilla con X³ y x = 2; movete con las flechas y pulsá =.', ['key-equals'], 'd/dx(X³)│x=2')], regional),
-      'classwiz-x': proc([step('MENU → Calcular. SHIFT y la tecla ∫ abre d/dx.', ['key-menu', 'key-shift', 'key-integral']), step('Completá con x³ y el punto 2. Pulsá =.', ['key-equals'], '12')], regional),
-      'classwiz-cw': proc([step('HOME → Calcular. CATALOG → Análisis Func → Derivada(d/dx).', ['key-home', 'key-catalog']), step('Completá la plantilla con x³ y el punto 2. EXE.', ['key-exe'], '12')], regional),
-    }, references: refs('function_calculations/differential_calculations.html', 'advanced_calculations/function_analysis.html', 16, 17),
+    procedures: calculusProcedures('derivative'), references: refs('function_calculations/differential_calculations.html', 'advanced_calculations/function_analysis.html', 16, 17),
     limitations: ['Es un cálculo numérico. Cerca de discontinuidades o puntos no derivables puede fallar. Para funciones trigonométricas, seleccioná radianes.'], related: ['numerical-integral', 'numerical-solve'],
   },
   {
     id: 'numerical-integral', title: 'Evaluar una integral definida', topic: 'calculo', courses: calculus,
     keywords: ['integral', 'integracion', 'definida', 'area'], description: 'Calculá numéricamente una integral entre dos límites finitos.',
-    expression: '\\int_0^1 x^2\\,dx', result: '\\approx0.3333333333',
-    procedures: {
-      'es-plus': proc([step('MODE → COMP. Pulsá la tecla ∫.', ['key-mode', 'key-integral']), step('Ingresá X², límite inferior 0 y superior 1 en la plantilla; usá las flechas para moverte. Pulsá =.', ['key-equals'], '∫₀¹ X² dx')], regional),
-      'classwiz-x': proc([step('MENU → Calcular. Pulsá ∫.', ['key-menu', 'key-integral']), step('Completá x², límite inferior 0 y superior 1. Pulsá =.', ['key-equals'], '0.3333333333')], regional),
-      'classwiz-cw': proc([step('HOME → Calcular. CATALOG → Análisis Func → Integración(∫).', ['key-home', 'key-catalog']), step('Completá x², límite inferior 0 y superior 1. EXE.', ['key-exe'], '0.3333333333')], regional),
-    }, references: refs('function_calculations/integration_calculations.html', 'advanced_calculations/function_analysis.html', 16, 17),
+    expression: '\\int_0^1 x^2\\,dx', result: '\\frac{1}{3}\\approx0.3333333333',
+    procedures: calculusProcedures('integral'), references: refs('function_calculations/integration_calculations.html', 'advanced_calculations/function_analysis.html', 16, 17),
     limitations: ['No obtiene primitivas simbólicas. Singularidades u oscilaciones pueden causar errores; dividí el intervalo cuando corresponda. Para funciones trigonométricas, usá radianes.'], related: ['numerical-derivative', 'normal-interval'],
   },
   {
-    id: 'base-conversion', title: 'Convertir decimal a binario y hexadecimal', topic: 'bases', courses: ['matematica-discreta'],
-    keywords: ['binario', 'decimal', 'hexadecimal', 'octal', 'base', 'Base-N'], description: 'Especificá primero la base de entrada y después elegí la base de salida.',
-    expression: '25_{10}', result: '11001_2=19_{16}=31_8',
+    id: 'integer-remainder', title: 'Calcular un residuo con Base-N', topic: 'residuos', courses: ['matematica-discreta'],
+    keywords: ['modulo', 'módulo', 'residuo', 'resto', 'cociente', 'Base-N', 'congruencias'], description: 'Obtené el cociente entero en Base-N y usalo para calcular el residuo.',
+    expression: '17\\bmod5=17-5\\times\\left\\lfloor17/5\\right\\rfloor', result: '17-5\\times3=2',
     procedures: {
-      'es-plus': proc([step('MODE → BASE-N. Pulsá la tecla marcada DEC.', ['key-mode']), step('Ingresá 25 y =. Pulsá BIN para binario, HEX para hexadecimal u OCT para octal.', ['key-2', 'key-5', 'key-equals'], 'BIN: 11001; HEX: 19; OCT: 31')], regional),
-      'classwiz-x': proc([step('MENU → Base-N. Elegí DEC con la tecla marcada para esa base.', ['key-menu']), step('Ingresá 25 y =; cambiá a BIN, HEX u OCT con sus teclas.', ['key-2', 'key-5', 'key-equals'], 'BIN: 11001; HEX: 19; OCT: 31')], regional),
-      'classwiz-cw': proc([step('HOME → Base-N. Pulsá FORMAT hasta que indique Decimal.', ['key-home']), step('Ingresá 25 y EXE. Pulsá FORMAT para recorrer Hexadecimal, Binario y Octal; leé el resultado en cada base.', ['key-2', 'key-5', 'key-exe', 'key-format'], 'BIN: 11001; HEX: 19; OCT: 31')], regional),
+      'es-plus': proc([
+        step('MODE → BASE-N. Seleccioná DEC para trabajar en decimal.', ['key-mode'], 'Base-N, decimal.', { kind: 'blank' }),
+        step('Calculá 17 ÷ 5 con =. Base-N descarta la parte fraccionaria: el cociente entero es 3.', ['key-1', 'key-7', 'key-divide', 'key-5', 'key-equals'], '17÷5\n3', { kind: 'expression', expression: '17÷5', result: '3' }),
+        step('Ahora calculá 17 − 5 × 3 con =. El resultado 2 es el residuo de dividir 17 entre 5.', ['key-1', 'key-7', 'key-subtract', 'key-5', 'key-multiply', 'key-3', 'key-equals'], '17−5×3\n2', { kind: 'expression', expression: '17−5×3', result: '2' }),
+      ], regional),
+      'classwiz-x': proc([
+        step('MENU → Base-N. Seleccioná DEC para trabajar en decimal.', ['key-menu'], 'Base-N, decimal.', { kind: 'blank' }),
+        step('Calculá 17 ÷ 5 con =. Base-N descarta la parte fraccionaria: el cociente entero es 3.', ['key-1', 'key-7', 'key-divide', 'key-5', 'key-equals'], '17÷5\n3', { kind: 'expression', expression: '17÷5', result: '3' }),
+        step('Ahora calculá 17 − 5 × 3 con =. El resultado 2 es el residuo de dividir 17 entre 5.', ['key-1', 'key-7', 'key-subtract', 'key-5', 'key-multiply', 'key-3', 'key-equals'], '17−5×3\n2', { kind: 'expression', expression: '17−5×3', result: '2' }),
+      ], regional),
+      'classwiz-cw': proc([
+        step('HOME → Base-N. Usá FORMAT para seleccionar Decimal.', ['key-home', 'key-format'], 'Base-N, decimal.', { kind: 'blank' }),
+        step('Calculá 17 ÷ 5 con EXE. Base-N descarta la parte fraccionaria: el cociente entero es 3.', ['key-1', 'key-7', 'key-divide', 'key-5', 'key-exe'], '17÷5\n3', { kind: 'expression', expression: '17÷5', result: '3' }),
+        step('Ahora calculá 17 − 5 × 3 con EXE. El resultado 2 es el residuo de dividir 17 entre 5.', ['key-1', 'key-7', 'key-subtract', 'key-5', 'key-multiply', 'key-3', 'key-exe'], '17−5×3\n2', { kind: 'expression', expression: '17−5×3', result: '2' }),
+      ], regional),
     }, references: refs('using_calculation_modes/base-n_calculations.html', 'using_calculator_apps/base-n_calculations.html', 24, 25),
-    limitations: ['Base-N trabaja con enteros y tiene rangos limitados. Los ceros iniciales no cambian el valor. Los negativos usan la representación de complemento indicada en el manual.'],
+    limitations: ['Para a ≥ 0 y b > 0 enteros, calculá primero q = a ÷ b en Base-N y después r = a − b × q. Debe cumplirse 0 ≤ r < b.', 'Hacé la división como un cálculo separado; este procedimiento usa el resultado entero que muestra la calculadora.', 'Mantené la base Decimal en ambos cálculos y respetá los rangos de Base-N. Este ejemplo no cubre dividendos negativos.'],
   },
   {
-    id: 'combinations', title: 'Calcular combinaciones', topic: 'probabilidad', courses: ['matematica-discreta', ...probability],
+    id: 'combinations', title: 'Calcular combinaciones', topic: 'probabilidad', courses: probability,
     keywords: ['combinacion', 'nCr', 'conteo', 'factorial'], description: 'Contá selecciones sin repetición cuando el orden no importa.',
     expression: '\\binom{10}{3}=\\frac{10!}{3!7!}', result: '120',
     procedures: {
@@ -337,27 +393,8 @@ const guideData: Guide[] = [
   {
     id: 'numerical-solve', title: 'Resolver una ecuación con SOLVE', topic: 'ecuaciones', courses: ['matematica-general', ...calculus],
     keywords: ['solve', 'solver', 'resolver', 'ecuacion', 'raiz', 'Newton'], description: 'Encontrá una solución numérica de una ecuación a partir de un valor inicial.',
-    expression: 'x^2-2=0,\\qquad x_0=1', result: 'x\\approx1.414213562',
-    procedures: {
-      'es-plus': proc([
-        step('MODO (MODE) → COMP.', ['key-mode', 'key-1']),
-        step('Ingresá X² − 2, sin pulsar =. Para X, usá ALPHA y la tecla ) que tiene la letra X arriba. Una expresión sin signo igual se interpreta como igual a cero.', ['key-alpha', 'key-right-paren', 'key-square', 'key-subtract', 'key-2'], 'X² − 2'),
-        step('SHIFT → CALC (SOLVE). Cuando pida el valor inicial de X, ingresá 1 y pulsá =.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'X = 1.414213562'),
-        step('Revisá que L−R sea cercano a cero: es el residuo al sustituir la solución. AC sale de SOLVE.', [], 'X = 1.414213562\nL−R = 0'),
-      ], 'SOLVE está disponible en COMP y usa el método de Newton. ' + regional),
-      'classwiz-x': proc([
-        step('MENU → Calcular (Calculate).', ['key-menu']),
-        step('Ingresá x² − 2 con la tecla x. No pulsés = todavía: SOLVE interpreta la expresión como x² − 2 = 0.', ['key-x', 'key-square', 'key-subtract', 'key-2'], 'x² − 2'),
-        step('SHIFT → CALC (SOLVE). En el valor inicial de x, ingresá 1 y pulsá = para calcular. Si aparece una tabla de variables, ingresá 1 en la fila x y confirmá con =; luego dejá esa fila resaltada y pulsá = para resolver.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1.414213562'),
-        step('Leé L−R en la pantalla de la solución: debe ser cercano a cero. En este ejemplo, L−R = 0.', [], 'X = 1.414213562\nL−R = 0'),
-      ], regional),
-      'classwiz-cw': proc([
-        step('HOME → Ecuación → OK. Seleccioná Resolver (Solver en inglés) y confirmá con OK.', ['key-home', 'key-ok']),
-        step('Ingresá x² − 2 con la tecla x y pulsá EXE. La expresión se interpreta como igual a cero.', ['key-x', 'key-square', 'key-subtract', 'key-2', 'key-exe'], 'x² − 2'),
-        step('En Resolver Para, elegí x y pulsá OK. Ingresá 1 como valor inicial y EXE.', ['key-ok', 'key-1', 'key-exe'], 'x = 1'),
-        step('Con Ejecutar seleccionado, pulsá EXE. Leé x y el residuo L−R.', ['key-exe'], 'x = 1.414213562\nL−R ≈ 0'),
-      ], 'En CW la función está en Ecuación → Resolver, no en Calcular. ' + regional),
-    }, references: [
+    expression: 'x^2=2,\\qquad x_0=1', result: 'x\\approx1.414213562',
+    procedures: solveProcedures(), references: [
       { title: 'CASIO · LA PLUS: uso de SOLVE', url: es + 'function_calculations/using_SOLVE.html' },
       { title: 'CASIO · LA X: manual oficial, función SOLVE', url: laX },
       { title: 'CASIO · EX: manual oficial, función SOLVE', url: ex },
@@ -394,15 +431,7 @@ const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
     'classwiz-x': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
     'classwiz-cw': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
   },
-  'numerical-derivative': { 'es-plus': ['d/dx(□)|x=□', '12'], 'classwiz-x': ['d/dx(□)|x=□', '12'], 'classwiz-cw': ['d/dx(□)|x=□', '12'] },
-  'numerical-integral': { 'es-plus': ['∫ₐᵇ □ dx', '0.3333333333'], 'classwiz-x': ['∫ₐᵇ □ dx', '0.3333333333'], 'classwiz-cw': ['∫ₐᵇ □ dx', '0.3333333333'] },
-  'base-conversion': { 'es-plus': ['BASE-N · DEC', 'OCT 31'], 'classwiz-x': ['Base-N · DEC', 'OCT 31'], 'classwiz-cw': ['Base-N · Decimal', 'OCT 31'] },
   'combinations': { 'es-plus': ['10', '120'], 'classwiz-x': ['10', '120'], 'classwiz-cw': ['10', '120'] },
-  'numerical-solve': {
-    'es-plus': ['▮', 'X²−2', 'X = 1.414213562', 'X = 1.414213562\nL−R = 0'],
-    'classwiz-x': ['▮', 'x²−2', 'x = 1.414213562', 'X = 1.414213562\nL−R = 0'],
-    'classwiz-cw': ['Equation · Solver', 'x²−2 = 0', 'x₀ = 1', 'x = 1.414213562\nL−R = 0'],
-  },
 };
 
 const finalScreens: Record<string, Partial<Record<FamilyId, string>>> = {
@@ -437,7 +466,7 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
   else if (id === 'linear-system') mode = paths.equation[family];
   else if (id.startsWith('complex-')) mode = paths.complex[family];
   else if (id === 'descriptive-statistics') mode = paths.statistics[family];
-  else if (id === 'base-conversion') mode = paths.base[family];
+  else if (id === 'integer-remainder') mode = paths.base[family];
   else if (id === 'numerical-solve' && cwModel) mode = 'HOME → Ecuación → Resolver (Solver)';
   else if (isDistribution) {
     const types: Record<string, [string, string]> = {
@@ -454,11 +483,11 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
       mode = cwModel ? `HOME → Distribución → ${types[id][1]}` : `MENU → Distribución → ${types[id][0]}`;
     }
   }
-  let input = older ? 'MthIO (Natural) o LineIO; ambos admitidos.' : cwModel ? 'MathI/DecimalO para resultado decimal.' : 'MthIO (Natural) o LineIO; ambos admitidos.';
-  let note: string | undefined = cwModel ? 'MathI/MathO también sirve; FORMAT → Decimal cambia el resultado.' : 'S↔D cambia a decimal cuando el resultado exacto lo permite.';
+  let input = older ? 'MthIO (Natural) o LineIO; ambos admitidos.' : cwModel ? 'MathI/MathO (E Mat/S Mat).' : 'MathI/MathO (E Mat/S Mat).';
+  let note: string | undefined;
   if (id === 'numerical-integral' || id === 'numerical-derivative') {
-    input = older ? 'SHIFT → MODE (SETUP) → MthIO (Natural).' : cwModel ? 'CONFIG (SETTINGS) → Ajustes de Calc → Entrada/Salida → E Mat/S Decimal (MathI/DecimalO).' : 'SHIFT → MENU (SETUP) → Entrada/Salida → E Mat/S Mat (MathI/MathO).';
-    note = 'Estos pasos usan la plantilla Natural. La función también admite entrada Lineal, con otra sintaxis. Si el resultado aparece como fracción, S↔D (ES/X) o FORMAT → Decimal (CW) muestra el decimal de referencia.';
+    input = older ? 'SHIFT → MODE (SETUP) → MthIO (Natural).' : cwModel ? 'CONFIG (SETTINGS) → Ajustes de Calc → Entrada/Salida → E Mat/S Mat (MathI/MathO).' : 'SHIFT → MENU (SETUP) → Entrada/Salida → E Mat/S Mat (MathI/MathO).';
+    note = 'Estos pasos usan entrada Natural y salida matemática. La función también admite entrada Lineal, con otra sintaxis.';
   } else if (id === 'numerical-solve') {
     input = cwModel ? 'Editor de Ecuación → Resolver (Solver).' : 'Ecuación con sintaxis lineal: cerrá los paréntesis.';
     note = 'En ES PLUS y EX, SOLVE usa procedimientos de entrada lineal; no hace falta cambiar la configuración general de pantalla.';
@@ -471,7 +500,7 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
     input = 'Unidad angular: Deg (grados).';
   } else if (id.startsWith('matrix-') || id.startsWith('vector-') || id === 'linear-system' || id === 'descriptive-statistics') {
     input = id === 'descriptive-statistics' ? 'Editor de datos 1-Variable.' : 'Editor de matriz, vector o coeficientes; MathI/LineI no aplica.';
-  } else if (id === 'base-conversion') {
+  } else if (id === 'integer-remainder') {
     input = 'Base de entrada: DEC (decimal).';
   }
   return { mode, input, note };
@@ -489,22 +518,6 @@ export const guides: Guide[] = guideData.map((guide) => ({
         ? finalScreen
         : explicit[index] || guideStep.screen || '',
     }));
-    if (guide.id === 'numerical-integral' || guide.id === 'numerical-derivative') {
-      const integral = guide.id === 'numerical-integral';
-      steps[0].screenMath = integral
-        ? { kind: 'integral', expression: '□', lower: '□', upper: '□' }
-        : { kind: 'derivative', expression: '□', point: '□' };
-      const screenMath: ScreenMath = integral
-        ? { kind: 'integral', expression: 'x²', lower: '0', upper: '1' }
-        : { kind: 'derivative', expression: 'x³', point: '2' };
-      steps.splice(1, 0, step(
-        integral ? 'Completá x², el límite inferior 0 y el superior 1. Movete entre los campos con las flechas. Todavía no pulsés = ni EXE.' : 'Completá x³ y el punto x = 2. Movete entre los campos con las flechas. Todavía no pulsés = ni EXE.',
-        [...(model === 'es-plus' ? ['key-alpha', 'key-right-paren'] : ['key-x']), integral ? 'key-square' : 'key-power', ...(integral ? ['key-0', 'key-1'] : ['key-3', 'key-2'])],
-        integral ? '∫₀¹ x² dx' : 'd/dx(x³) en x=2',
-        screenMath,
-      ));
-      steps[2].text = (model === 'classwiz-cw' ? 'Pulsá EXE para calcular.' : 'Pulsá = para calcular.') + ' Si aparece una fracción, cambiá a decimal con ' + (model === 'classwiz-cw' ? 'FORMAT → Decimal.' : 'S↔D.');
-    }
     if (steps.some(({ screen }) => !screen)) throw new Error(`Missing LCD state for ${guide.id} (${model})`);
     return [model, { ...procedure, setup: setupFor(guide.id, model), steps }];
   })) as Record<FamilyId, Procedure>,
