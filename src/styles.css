@@ -301,26 +301,6 @@ svg {
   font-size: 0.82rem;
   margin-top: 0.3rem;
 }
-.model-field {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 1rem;
-}
-.model-field label {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.model-field select {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0.6rem 0;
-  min-width: 0;
-  flex: 1;
-  font-size: 0.85rem;
-}
 .primary {
   display: flex;
   align-items: center;
@@ -1112,7 +1092,7 @@ figcaption {
     padding: 1.25rem 1rem 1.25rem 0.25rem;
   }
   .option-title {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
   }
   .option-title h2 {
     font-size: clamp(1.8rem, 1rem + 4vw, 2.5rem);
@@ -1120,18 +1100,6 @@ figcaption {
   .generation {
     font-size: 0.75rem;
     max-width: 18ch;
-  }
-  .model-field {
-    display: block;
-    margin-bottom: 0.75rem;
-  }
-  .model-field label {
-    display: block;
-    font-size: 0.7rem;
-  }
-  .model-field select {
-    width: 100%;
-    font-size: 1rem;
   }
   .calculator-option .primary {
     font-size: 0.8rem;

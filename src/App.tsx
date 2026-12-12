@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Calculator } from "./components/Calculator";
-import { families, models, getKeyLabel } from "./data/calculators";
+import { families, getKeyLabel } from "./data/calculators";
 import { courses, guides, topics, type Guide } from "./data/content";
 import { gsap } from "gsap";
 
@@ -76,7 +76,15 @@ function GuideLinks({ items }: { items: Guide[] }) {
 
 export default function App() {
   const [route, setRoute] = useState(location.hash || "#/cursos");
-  const [modelId, setModelId] = useState(() => readPreference("calctec-model"));
+  const [familyId, setFamilyId] = useState<string | undefined>(() => {
+    const saved =
+      readPreference("calctec-family") ?? readPreference("calctec-model");
+    return families.find(
+      (item) =>
+        item.id === saved ||
+        item.models.some((label) => label.replaceAll(" ", "-") === saved),
+    )?.id;
+  });
   const [changing, setChanging] = useState(false);
   const [query, setQuery] = useState("");
   const [step, setStep] = useState(0);
@@ -90,8 +98,14 @@ export default function App() {
   const [systemDark, setSystemDark] = useState(
     () => matchMedia("(prefers-color-scheme: dark)").matches,
   );
-  const model = models.find((item) => item.id === modelId);
-  const family = families.find((item) => item.id === model?.family);
+  const family = families.find((item) => item.id === familyId);
+  const model = family
+    ? {
+        id: family.representative.replaceAll(" ", "-"),
+        label: family.representative,
+        family: family.id,
+      }
+    : undefined;
   const selecting = !model || changing;
   const [, page = "cursos", id] = route.split("/");
   const course =
@@ -100,11 +114,11 @@ export default function App() {
     page === "guia" ? guides.find((item) => item.id === id) : undefined;
   const procedure =
     guide && model
-      ? (guide.modelOverrides?.[model.id] ?? guide.procedures[model.family])
+      ? guide.procedures[model.family]
       : undefined;
   const activeStep = procedure?.steps[step];
   const title = selecting
-    ? "¿Cuál es la tuya?"
+    ? "Elegí tu calculadora"
     : (guide?.title ??
       course?.name ??
       (page === "cursos" ? "Ahora, tu curso." : "Esta página no existe."));
@@ -185,8 +199,8 @@ export default function App() {
   }, [title, route]);
 
   function choose(selected: string) {
-    store("calctec-model", selected);
-    setModelId(selected);
+    store("calctec-family", selected);
+    setFamilyId(selected);
     setChanging(false);
     setStep(0);
   }
@@ -234,7 +248,9 @@ export default function App() {
             <div className="selected-calculator">
               <span>
                 {family?.name}{" "}
-                <span className="model-name">/ {model.label}</span>
+                <span className="model-name">
+                  / {family?.generation.replace("Casio ", "")}
+                </span>
               </span>
               <button
                 type="button"
@@ -307,9 +323,9 @@ export default function App() {
           <h1 id="contenido" ref={heading} tabIndex={-1}>
             {selecting ? (
               <>
-                ¿Cuál es
+                Elegí tu
                 <br />
-                <span>la tuya?</span>
+                <span>calculadora.</span>
               </>
             ) : (
               title
@@ -317,9 +333,8 @@ export default function App() {
           </h1>
           {selecting ? (
             <p>
-              Elegí tu calculadora para ver
-              <br />
-              las guías de tu modelo.
+              Buscá la que se parece
+              <br />a la que usás en clase.
             </p>
           ) : guide ? (
             <p>{guide.description}</p>
@@ -359,14 +374,14 @@ export default function App() {
               ))}
             </div>
             <p className="selection-help">
-              El modelo está escrito arriba de la pantalla. Elegí el tuyo antes
-              de continuar.
+              Las guías se organizan por familia. Algunos nombres de menú pueden
+              variar entre versiones.
             </p>
           </>
         ) : guide && procedure && model ? (
           <>
             <div className="guide-meta">
-              {model.label} · {family?.generation}
+              {family?.name} · {family?.generation}
             </div>
             <div className="guide-layout">
               <article>
@@ -398,7 +413,6 @@ export default function App() {
                         family={model.family}
                         highlighted={activeStep?.keys}
                         screen={activeStep?.screen}
-                        solar={model.solar}
                         modelLabel={model.label}
                       />
                       <figcaption>
@@ -511,7 +525,6 @@ export default function App() {
                     family={model.family}
                     highlighted={activeStep?.keys}
                     screen={activeStep?.screen}
-                    solar={model.solar}
                     modelLabel={model.label}
                   />
                   <figcaption>
@@ -551,19 +564,15 @@ export default function App() {
               <aside className="instrument-dock" aria-label="Tu calculadora">
                 <div className="dock-label">Tu calculadora</div>
                 <div className="dock-instrument">
-                  <Instrument
-                    family={model.family}
-                    modelLabel={model.label}
-                    solar={model.solar}
-                  />
+                  <Instrument family={model.family} modelLabel={model.label} />
                 </div>
                 <h2>{family?.name}</h2>
-                <p>{model.label}</p>
+                <p>{family?.generation.replace("Casio ", "")}</p>
                 <button
                   className="dock-change"
                   onClick={() => setChanging(true)}
                 >
-                  Cambiar modelo <Arrow />
+                  Cambiar calculadora <Arrow />
                 </button>
               </aside>
             )}
@@ -713,17 +722,10 @@ function CalculatorOption({
   family: (typeof families)[number];
   choose: (id: string) => void;
 }) {
-  const options = models.filter((item) => item.family === family.id);
-  const [selected, setSelected] = useState(options[0].id);
-  const model = options.find((item) => item.id === selected)!;
   return (
     <section className={`calculator-option ${family.id}`}>
       <div className="option-illustration">
-        <Instrument
-          family={family.id}
-          solar={model.solar}
-          modelLabel={model.label}
-        />
+        <Instrument family={family.id} modelLabel={family.representative} />
       </div>
       <div className="option-details">
         <div className="option-title">
@@ -732,26 +734,12 @@ function CalculatorOption({
             {family.generation.replace("Casio ", "")}
           </p>
         </div>
-        <div className="model-field">
-          <label htmlFor={`model-${family.id}`}>Modelo</label>
-          <select
-            id={`model-${family.id}`}
-            value={selected}
-            onChange={(event) => setSelected(event.target.value)}
-          >
-            {options.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </div>
         <button
           className="primary"
-          aria-label={`Esta es la mía: ${family.name}`}
-          onClick={() => choose(selected)}
+          aria-label={`Elegir ${family.name}`}
+          onClick={() => choose(family.id)}
         >
-          <span>Esta es la mía</span>
+          <span>Elegir</span>
           <Arrow />
         </button>
       </div>

@@ -6,7 +6,6 @@ export interface Guide {
   id: string; title: string; topic: string; courses: string[]; keywords: string[];
   description: string; expression: string; result: string; limitations?: string[];
   procedures: Record<FamilyId, Procedure>;
-  modelOverrides?: Record<string, Procedure>;
   references: { title: string; url: string }[]; related?: string[];
 }
 
@@ -48,10 +47,6 @@ const regional = 'Se indican las opciones por nombre, no por número. En LA los 
 const matrixRefs = refs('using_calculation_modes/matrix.html', 'using_calculator_apps/matrix_calculations.html', 26, 28);
 const vectorRefs = refs('using_calculation_modes/vector_calculations.html', 'using_calculator_apps/vector_calculations.html', 29, 30);
 const distributionRefs = refs('function_calculations/permutation.html', 'using_calculator_apps/distribution_calculations.html', 32, 34);
-const laPolarProcedure = proc([
-  step('MENU → Calcular. SHIFT → MENU (SETUP) → Unidad angular → Grado sexag (D).', ['key-shift', 'key-menu']),
-  step('SHIFT y la tecla con Pol. Ingresá Pol(3;4): el separador ; se introduce con SHIFT → ). Cerrá el paréntesis y pulsá =.', ['key-shift', 'key-right-paren'], 'r = 5; θ = 53.13010235'),
-], 'En LA X el separador de argumentos es ;. En EX con punto decimal se usa la coma. La unidad angular debe ser grados.');
 
 function matrixProcedures(operation: string, second = false): Record<FamilyId, Procedure> {
   return {
@@ -189,10 +184,9 @@ export const guides: Guide[] = [
     expression: '(x,y)=(3,4),\\quad r=\\sqrt{x^2+y^2}', result: 'r=5,\\quad \\theta\\approx53.13010235^\\circ',
     procedures: {
       'es-plus': proc([step('MODE → COMP. SHIFT → MODE (CONFIG) → Deg.', ['key-mode', 'key-shift']), step('SHIFT y la tecla con Pol. Ingresá Pol(3,4), cerrá y pulsá =. Leé r y θ.', ['key-shift', 'key-equals'], 'r = 5; θ = 53.13010235')], regional),
-      'classwiz-x': proc([step('MENU → Calcular. SHIFT → MENU (SETUP) → Unidad angular → Grados.', ['key-menu', 'key-shift']), step('SHIFT y la tecla con Pol. Ingresá Pol(3,4), cerrá y pulsá =.', ['key-shift', 'key-equals'], 'r = 5; θ = 53.13010235')], regional),
+      'classwiz-x': proc([step('MENU → Calcular. SHIFT → MENU (SETUP) → Unidad angular → Grados.', ['key-menu', 'key-shift']), step('SHIFT y la tecla con Pol. Ingresá Pol(3,4), cerrá y pulsá =. Si tu versión usa coma decimal, ingresá Pol(3;4): el separador ; se introduce con SHIFT → ).', ['key-shift', 'key-right-paren', 'key-equals'], 'r = 5; θ = 53.13010235')], regional),
       'classwiz-cw': proc([step('HOME → Calcular. CONFIG → Ajustes cálculo → Unidad angular → Grado sexag (D).', ['key-home', 'key-config']), step('CATALOG → Áng/Coord/Sexag → Rectang a Polar. Ingresá 3 y 4 separados por ; (SHIFT y la tecla con ;), cerrá y EXE.', ['key-catalog', 'key-shift', 'key-exe'], 'r = 5; θ = 53.13010235')], regional),
     },
-    modelOverrides: { 'fx-570LA-X': laPolarProcedure, 'fx-991LA-X': laPolarProcedure },
     references: refs('function_calculations/coordinate_conversion.html', 'advanced_calculations/angle_unit.html', 17, 17),
     limitations: ['El ángulo depende de la unidad angular seleccionada. El origen no determina un ángulo único.'], related: ['complex-modulus'],
   },
@@ -321,7 +315,7 @@ export const guides: Guide[] = [
       'classwiz-x': proc([
         step('MENU → Calcular (Calculate).', ['key-menu']),
         step('Ingresá x² − 2 con la tecla x. No pulsés = todavía: SOLVE interpreta la expresión como x² − 2 = 0.', ['key-x', 'key-square', 'key-subtract', 'key-2'], 'x² − 2'),
-        step('SHIFT → CALC (SOLVE). En el valor inicial de x, ingresá 1 y pulsá = para calcular.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1.414213562'),
+        step('SHIFT → CALC (SOLVE). En el valor inicial de x, ingresá 1 y pulsá = para calcular. Si aparece una tabla de variables, ingresá 1 en la fila x y confirmá con =; luego dejá esa fila resaltada y pulsá = para resolver.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1.414213562'),
         step('Comprobá que L−R sea cercano a cero. AC vuelve al cálculo habitual.', ['key-ac'], 'L−R ≈ 0'),
       ], regional),
       'classwiz-cw': proc([
@@ -336,12 +330,6 @@ export const guides: Guide[] = [
       { title: 'CASIO · EX: manual oficial, función SOLVE', url: ex },
       { title: 'CASIO · CW: uso de Resolver', url: cw + 'using_calculator_apps/equation_calculations.html' },
     ],
-    modelOverrides: Object.fromEntries(['fx-570LA-X', 'fx-991LA-X'].map(id => [id, proc([
-      step('MENU → Calcular. Ingresá x² − 2, sin pulsar =.', ['key-menu', 'key-x', 'key-square', 'key-subtract', 'key-2'], 'x² − 2'),
-      step('SHIFT → CALC (SOLVE). En la fila de x ingresá 1 y confirmá con =.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1'),
-      step('Dejá resaltada la fila x, que es la variable por resolver, y pulsá = para calcular.', ['key-equals'], 'x = 1.414213562'),
-      step('Comprobá el residuo L−R. AC sale de SOLVE.', ['key-ac'], 'L−R ≈ 0'),
-    ], 'El editor de SOLVE en LA X permite elegir la variable resaltando su fila. Usá el valor inicial 1 para encontrar la raíz positiva.')])),
     limitations: ['Es una aproximación numérica, no un despeje simbólico. Newton devuelve una solución, aunque existan varias.', 'El valor inicial importa. En este ejemplo también existe −√2: probá −1 para buscar esa raíz. Evitá 0 porque la derivada se anula allí.', 'Un mensaje de error no demuestra que la ecuación no tenga solución. Revisá la entrada y probá otro valor inicial cercano a la raíz esperada.'], related: ['linear-system', 'numerical-derivative'],
   },
 ];
