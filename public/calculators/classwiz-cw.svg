@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" fill="none"><title>Casio fx-570LA CW</title>
+<defs><linearGradient id="case-shade" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
+<path d="M44 9Q150 0 256 9Q287 12 288 48L281 583Q279 626 247 630Q150 647 53 630Q21 626 19 583L12 48Q13 12 44 9Z" fill="#212425" stroke="#202328" stroke-width="2"/>
+<path d="M44 16Q150 8 256 16Q280 19 280 49L273 581Q271 618 245 622Q150 638 55 622Q29 618 27 581L20 49Q20 19 44 16Z" fill="#2d3031"/>
+<path d="M44 16Q150 8 256 16Q280 19 280 49L273 581Q271 618 245 622Q150 638 55 622Q29 618 27 581L20 49Q20 19 44 16Z" fill="url(#case-shade)"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#f5f5ed"><text x="62" y="44" font-size="17" font-weight="800">CASIO</text><text x="88" y="66" font-size="10">fx-570LA CW</text>
+
+<rect x="29" y="94" width="242" height="112" rx="10" fill="#1e2425"/>
+<rect id="display" x="36" y="101" width="228" height="94" rx="5" fill="#d5e1cf" stroke="#9fae9f" stroke-width="2"/>
+<text x="50" y="115" font-size="7" fill="#42584b" text-anchor="start">D   Math</text>
+<g id="display-content" fill="#263e34" font-family="monospace"><text x="49" y="148" font-size="15" text-anchor="start">123 + 456</text><text x="251" y="181" font-size="22" text-anchor="end">579</text></g>
+<text x="222" y="219" font-size="9" letter-spacing="2" fill="#ddd">CLASSWIZ</text>
+<g id="key-on" data-key="key-on"><title>ON</title>
+<rect class="key-cap" x="20" y="242" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M26 244H43" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="260.7" font-size="12" fill="#fff">ON</text></g>
+<g id="key-home" data-key="key-home"><title>⌂</title>
+<text x="78.5" y="238" font-size="7" fill="#cab66f">HOME</text>
+<rect class="key-cap" x="64" y="242" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M70 244H87" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="78.5" y="260.7" font-size="12" fill="#fff">⌂</text></g>
+<g id="key-config" data-key="key-config"><title>☷</title>
+<text x="34.5" y="278" font-size="7" fill="#cab66f">CONFIG</text>
+<rect class="key-cap" x="20" y="282" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M26 284H43" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="300.7" font-size="12" fill="#fff">☷</text></g>
+<g id="key-back" data-key="key-back"><title>↶</title>
+<rect class="key-cap" x="64" y="282" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M70 284H87" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="78.5" y="300.7" font-size="12" fill="#fff">↶</text></g>
+<g id="key-shift" data-key="key-shift"><title>⇧</title>
+<text x="34.5" y="322" font-size="7" fill="#cab66f">SHIFT</text>
+<rect class="key-cap" x="20" y="326" width="29" height="29" rx="14.5" fill="#b8a970" stroke="#171a1b" stroke-width="1"/><path d="M26 328H43" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="344.7" font-size="12" fill="#222e36">⇧</text></g>
+<g id="key-variable" data-key="key-variable"><title>⇄x</title>
+<text x="78.5" y="322" font-size="7" fill="#cab66f">VARIABLE</text>
+<rect class="key-cap" x="64" y="326" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M70 328H87" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="78.5" y="344.7" font-size="12" fill="#fff">⇄x</text></g>
+<g id="key-function" data-key="key-function"><title>f(x)</title>
+<text x="122.5" y="322" font-size="7" fill="#cab66f">FUNCTION</text>
+<rect class="key-cap" x="108" y="326" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M114 328H131" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="122.5" y="344.7" font-size="12" fill="#fff">f(x)</text></g>
+<g id="key-catalog" data-key="key-catalog"><title>▱</title>
+<text x="210.5" y="322" font-size="7" fill="#cab66f">CATALOG</text>
+<rect class="key-cap" x="196" y="326" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M202 328H219" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="210.5" y="344.7" font-size="12" fill="#fff">▱</text></g>
+<g id="key-tools" data-key="key-tools"><title>•••</title>
+<text x="254.5" y="322" font-size="7" fill="#cab66f">TOOLS</text>
+<rect class="key-cap" x="240" y="326" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M246 328H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="344.7" font-size="12" fill="#fff">•••</text></g>
+<path d="M164 245V337M126 289H202" stroke="#373b3c" stroke-width="23"/>
+<g id="key-up" data-key="key-up"><title>⌃</title>
+<rect class="key-cap" x="152" y="242" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M158 244H175" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="166.5" y="260.7" font-size="12" fill="#fff">⌃</text></g>
+<g id="key-left" data-key="key-left"><title>‹</title>
+<rect class="key-cap" x="108" y="282" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M114 284H131" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="122.5" y="300.7" font-size="12" fill="#fff">‹</text></g>
+<g id="key-ok" data-key="key-ok"><title>OK</title>
+<rect class="key-cap" x="152" y="282" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M158 284H175" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="166.5" y="300.7" font-size="12" fill="#fff">OK</text></g>
+<g id="key-right" data-key="key-right"><title>›</title>
+<rect class="key-cap" x="196" y="282" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M202 284H219" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="210.5" y="300.7" font-size="12" fill="#fff">›</text></g>
+<g id="key-down" data-key="key-down"><title>⌄</title>
+<rect class="key-cap" x="152" y="326" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M158 328H175" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="166.5" y="344.7" font-size="12" fill="#fff">⌄</text></g>
+<g id="key-page-up" data-key="key-page-up"><title>⌃</title>
+<rect class="key-cap" x="240" y="242" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M246 244H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="260.7" font-size="12" fill="#fff">⌃</text></g>
+<g id="key-page-down" data-key="key-page-down"><title>⌄</title>
+<rect class="key-cap" x="240" y="282" width="29" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M246 284H263" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="300.7" font-size="12" fill="#fff">⌄</text></g>
+<g id="key-x" data-key="key-x"><title>x</title>
+<text x="35.0" y="365" font-size="7" fill="#cab66f">QR</text>
+<rect class="key-cap" x="20" y="369" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M26 371H44" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="35.0" y="387.7" font-size="12" fill="#fff">x</text></g>
+<g id="key-fraction" data-key="key-fraction"><title>▱/▱</title>
+<text x="79.0" y="365" font-size="7" fill="#cab66f">a b/c</text>
+<rect class="key-cap" x="64" y="369" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M70 371H88" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="79.0" y="387.7" font-size="12" fill="#fff">▱/▱</text></g>
+<g id="key-sqrt" data-key="key-sqrt"><title>√</title>
+<text x="123.0" y="365" font-size="7" fill="#cab66f">ⁿ√</text>
+<rect class="key-cap" x="108" y="369" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M114 371H132" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="123.0" y="387.7" font-size="12" fill="#fff">√</text></g>
+<g id="key-power" data-key="key-power"><title>□ⁿ</title>
+<text x="167.0" y="365" font-size="7" fill="#cab66f">x⁻¹</text>
+<rect class="key-cap" x="152" y="369" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M158 371H176" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="167.0" y="387.7" font-size="12" fill="#fff">□ⁿ</text></g>
+<g id="key-square" data-key="key-square"><title>□²</title>
+<text x="211.0" y="365" font-size="7" fill="#cab66f">log</text>
+<rect class="key-cap" x="196" y="369" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M202 371H220" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="211.0" y="387.7" font-size="12" fill="#fff">□²</text></g>
+<g id="key-log" data-key="key-log"><title>logₐ□</title>
+<text x="255.0" y="365" font-size="7" fill="#cab66f">ln</text>
+<rect class="key-cap" x="240" y="369" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M246 371H264" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="255.0" y="387.7" font-size="12" fill="#fff">logₐ□</text></g>
+<g id="key-ans" data-key="key-ans"><title>Ans</title>
+<text x="35.0" y="406" font-size="7" fill="#cab66f">PreAns</text>
+<rect class="key-cap" x="20" y="410" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M26 412H44" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="35.0" y="428.7" font-size="12" fill="#fff">Ans</text></g>
+<g id="key-sin" data-key="key-sin"><title>sen</title>
+<text x="79.0" y="406" font-size="7" fill="#cab66f">Arc sen</text>
+<rect class="key-cap" x="64" y="410" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M70 412H88" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="79.0" y="428.7" font-size="12" fill="#fff">sen</text></g>
+<g id="key-cos" data-key="key-cos"><title>cos</title>
+<text x="123.0" y="406" font-size="7" fill="#cab66f">Arc cos</text>
+<rect class="key-cap" x="108" y="410" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M114 412H132" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="123.0" y="428.7" font-size="12" fill="#fff">cos</text></g>
+<g id="key-tan" data-key="key-tan"><title>tan</title>
+<text x="167.0" y="406" font-size="7" fill="#cab66f">Arc tan</text>
+<rect class="key-cap" x="152" y="410" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M158 412H176" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="167.0" y="428.7" font-size="12" fill="#fff">tan</text></g>
+<g id="key-left-paren" data-key="key-left-paren"><title>(</title>
+<text x="211.0" y="406" font-size="7" fill="#cab66f">=</text>
+<rect class="key-cap" x="196" y="410" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M202 412H220" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="211.0" y="428.7" font-size="12" fill="#fff">(</text></g>
+<g id="key-right-paren" data-key="key-right-paren"><title>)</title>
+<text x="255.0" y="406" font-size="7" fill="#cab66f">;</text>
+<rect class="key-cap" x="240" y="410" width="30" height="29" rx="14.5" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M246 412H264" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="255.0" y="428.7" font-size="12" fill="#fff">)</text></g>
+<g id="key-7" data-key="key-7"><title>7</title>
+<text x="34.5" y="455" font-size="7" fill="#cab66f">π</text>
+<rect class="key-cap" x="13.5" y="459" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M19.5 461H49.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="479.25" font-size="15" fill="#fff">7</text></g>
+<g id="key-8" data-key="key-8"><title>8</title>
+<text x="89.5" y="455" font-size="7" fill="#cab66f">e</text>
+<rect class="key-cap" x="68.5" y="459" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M74.5 461H104.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="89.5" y="479.25" font-size="15" fill="#fff">8</text></g>
+<g id="key-9" data-key="key-9"><title>9</title>
+<text x="144.5" y="455" font-size="7" fill="#cab66f">i</text>
+<rect class="key-cap" x="123.5" y="459" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M129.5 461H159.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="144.5" y="479.25" font-size="15" fill="#fff">9</text></g>
+<g id="key-del" data-key="key-del"><title>⌫</title>
+<text x="199.5" y="455" font-size="7" fill="#cab66f">INS</text>
+<rect class="key-cap" x="178.5" y="459" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M184.5 461H214.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.5" y="479.25" font-size="15" fill="#fff">⌫</text></g>
+<g id="key-ac" data-key="key-ac"><title>AC</title>
+<text x="254.5" y="455" font-size="7" fill="#cab66f">OFF</text>
+<rect class="key-cap" x="233.5" y="459" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M239.5 461H269.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="479.25" font-size="15" fill="#fff">AC</text></g>
+<g id="key-4" data-key="key-4"><title>4</title>
+<text x="34.5" y="496" font-size="7" fill="#cab66f">A</text>
+<rect class="key-cap" x="13.5" y="500" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M19.5 502H49.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="520.25" font-size="15" fill="#fff">4</text></g>
+<g id="key-5" data-key="key-5"><title>5</title>
+<text x="89.5" y="496" font-size="7" fill="#cab66f">B</text>
+<rect class="key-cap" x="68.5" y="500" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M74.5 502H104.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="89.5" y="520.25" font-size="15" fill="#fff">5</text></g>
+<g id="key-6" data-key="key-6"><title>6</title>
+<text x="144.5" y="496" font-size="7" fill="#cab66f">C</text>
+<rect class="key-cap" x="123.5" y="500" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M129.5 502H159.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="144.5" y="520.25" font-size="15" fill="#fff">6</text></g>
+<g id="key-multiply" data-key="key-multiply"><title>×</title>
+<rect class="key-cap" x="178.5" y="500" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M184.5 502H214.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.5" y="520.25" font-size="15" fill="#fff">×</text></g>
+<g id="key-divide" data-key="key-divide"><title>÷</title>
+<rect class="key-cap" x="233.5" y="500" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M239.5 502H269.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="520.25" font-size="15" fill="#fff">÷</text></g>
+<g id="key-1" data-key="key-1"><title>1</title>
+<text x="34.5" y="537" font-size="7" fill="#cab66f">D</text>
+<rect class="key-cap" x="13.5" y="541" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M19.5 543H49.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="561.25" font-size="15" fill="#fff">1</text></g>
+<g id="key-2" data-key="key-2"><title>2</title>
+<text x="89.5" y="537" font-size="7" fill="#cab66f">E</text>
+<rect class="key-cap" x="68.5" y="541" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M74.5 543H104.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="89.5" y="561.25" font-size="15" fill="#fff">2</text></g>
+<g id="key-3" data-key="key-3"><title>3</title>
+<text x="144.5" y="537" font-size="7" fill="#cab66f">F</text>
+<rect class="key-cap" x="123.5" y="541" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M129.5 543H159.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="144.5" y="561.25" font-size="15" fill="#fff">3</text></g>
+<g id="key-add" data-key="key-add"><title>+</title>
+<text x="199.5" y="537" font-size="7" fill="#cab66f">° ′ ″</text>
+<rect class="key-cap" x="178.5" y="541" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M184.5 543H214.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.5" y="561.25" font-size="15" fill="#fff">+</text></g>
+<g id="key-subtract" data-key="key-subtract"><title>−</title>
+<text x="254.5" y="537" font-size="7" fill="#cab66f">(−)</text>
+<rect class="key-cap" x="233.5" y="541" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M239.5 543H269.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="561.25" font-size="15" fill="#fff">−</text></g>
+<g id="key-0" data-key="key-0"><title>0</title>
+<text x="34.5" y="578" font-size="7" fill="#cab66f">x</text>
+<rect class="key-cap" x="13.5" y="582" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M19.5 584H49.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="34.5" y="602.25" font-size="15" fill="#fff">0</text></g>
+<g id="key-decimal" data-key="key-decimal"><title>,</title>
+<text x="89.5" y="578" font-size="7" fill="#cab66f">y</text>
+<rect class="key-cap" x="68.5" y="582" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M74.5 584H104.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="89.5" y="602.25" font-size="15" fill="#fff">,</text></g>
+<g id="key-exp" data-key="key-exp"><title>×10ˣ</title>
+<text x="144.5" y="578" font-size="7" fill="#cab66f">z</text>
+<rect class="key-cap" x="123.5" y="582" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M129.5 584H159.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="144.5" y="602.25" font-size="15" fill="#fff">×10ˣ</text></g>
+<g id="key-format" data-key="key-format"><title>FORMAT</title>
+<rect class="key-cap" x="178.5" y="582" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M184.5 584H214.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="199.5" y="600.5" font-size="10" fill="#fff">FORMAT</text></g>
+<g id="key-exe" data-key="key-exe"><title>EXE</title>
+<text x="254.5" y="578" font-size="7" fill="#cab66f">≈</text>
+<rect class="key-cap" x="233.5" y="582" width="42" height="30" rx="15.0" fill="#4b4f50" stroke="#171a1b" stroke-width="1"/><path d="M239.5 584H269.5" stroke="#fff" stroke-opacity=".15"/><text class="key-label" x="254.5" y="602.25" font-size="15" fill="#fff">EXE</text></g>
+</g></svg>
