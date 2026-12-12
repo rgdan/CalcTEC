@@ -1,0 +1,344 @@
+@media (min-width: 700px) {
+  .site-header,
+  .page,
+  .site-footer {
+    width: min(1440px, calc(100% - 5rem));
+  }
+  .header-description {
+    display: block;
+    margin-right: auto;
+    margin-left: 2rem;
+  }
+  .calculator-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    background: var(--studio);
+  }
+  .calculator-option + .calculator-option {
+    border-left: 1px solid var(--soft-line);
+  }
+  .option-illustration {
+    height: 350px;
+  }
+  .option-title h2 {
+    font-size: 2.4rem;
+  }
+  .option-details {
+    padding: 0 1.2rem 1.5rem;
+  }
+  .generation {
+    min-height: 2.6em;
+  }
+  .page-heading {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+    gap: 3rem;
+    margin-block: 2.5rem 3rem;
+  }
+  .page-heading > p {
+    max-width: 27ch;
+    flex-shrink: 0;
+    margin-bottom: 0.2rem;
+  }
+  .selection-heading > p {
+    font-size: 1.05rem;
+  }
+  .course-list a {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    min-height: 100px;
+  }
+  .course-code {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .course-name {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .course-trailing {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .site-footer {
+    flex-direction: row;
+    align-items: start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+@media (min-width: 1050px) {
+  .site-header,
+  .page,
+  .site-footer {
+    width: min(1440px, calc(100% - 6rem));
+  }
+  .site-header {
+    min-height: 100px;
+  }
+  .wordmark {
+    font-size: 1.9rem;
+  }
+  .selected-calculator > span {
+    display: inline;
+  }
+  .page {
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+  }
+  .page-heading {
+    margin-block: 3rem 3.5rem;
+  }
+  .selection-heading {
+    margin-block: 1.5rem 3.5rem;
+  }
+  .option-illustration {
+    height: 410px;
+  }
+  .option-details {
+    padding: 0 2rem 2rem;
+  }
+  .option-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+  }
+  .option-title h2 {
+    font-size: 3.25rem;
+  }
+  .generation {
+    min-height: 0;
+    max-width: 14ch;
+    font-size: 0.75rem;
+    text-align: right;
+  }
+  .course-browser {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 5rem;
+  }
+  .instrument-dock {
+    display: block;
+    border-top: 1px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .dock-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .dock-instrument {
+    height: 290px;
+    background: var(--studio);
+    margin-block: 1rem 1.5rem;
+  }
+  .dock-instrument > .calculator-illustration {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .dock-instrument svg {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+  .instrument-dock h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+  .instrument-dock > p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .dock-change {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: none;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+    font-size: 0.85rem;
+    margin-top: 1.25rem;
+  }
+  .dock-change .arrow {
+    width: 18px;
+  }
+  .course-content .search-field {
+    margin-top: -0.3rem;
+  }
+  .course-list a {
+    column-gap: 1.5rem;
+  }
+  .course-count {
+    font-size: 0.8rem;
+  }
+  .page--guide .page-heading {
+    display: block;
+  }
+  .page--guide .page-heading > p {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+  }
+}
+@media (min-width: 1450px) {
+  .option-illustration {
+    height: 470px;
+  }
+  .course-browser {
+    gap: 7rem;
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .dock-instrument {
+    height: 320px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .primary:hover .arrow,
+  .dock-change:hover .arrow,
+  .course-list a:hover .arrow {
+    transform: translateX(5px);
+  }
+  .course-list a:hover {
+    background: var(--tint);
+  }
+  .guide-links a:hover {
+    background: var(--tint);
+  }
+  .course-list a:hover .course-name,
+  .guide-links a:hover > span:first-child {
+    transform: translateX(6px);
+  }
+  .theme-toggle:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .wordmark:hover {
+    color: var(--accent);
+  }
+  .site-footer a:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+  .selected-calculator button:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+.primary:focus-visible .arrow,
+.course-list a:focus-visible .arrow {
+  transform: translateX(5px);
+}
+.course-list a:active,
+.guide-links a:active {
+  background: var(--tint);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .arrow {
+    transform: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .primary {
+    border: 1px solid ButtonText;
+  }
+}
+.calculator-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+}
+.calculator-3d-fallback {
+  position: absolute;
+  inset: 5% 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.calculator-3d-fallback .calculator-illustration {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.calculator-3d-fallback svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+.selection-heading h1 {
+  word-spacing: 0.08em;
+  letter-spacing: -0.06em;
+}
+@media (max-width: 699px) {
+  .selection-heading {
+    margin-block: 0.75rem 2rem;
+    gap: 1.25rem;
+  }
+  .selection-heading h1 {
+    font-size: clamp(3.5rem, 1.5rem + 9vw, 5rem);
+  }
+  .selection-heading > p {
+    font-size: 0.95rem;
+  }
+  .calculator-options {
+    gap: 1rem;
+  }
+  .calculator-option {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    align-items: center;
+  }
+  .option-illustration {
+    height: 270px;
+  }
+  .option-details {
+    padding: 1.25rem 1rem 1.25rem 0.25rem;
+  }
+  .option-title {
+    margin-bottom: 1.5rem;
+  }
+  .option-title h2 {
+    font-size: clamp(1.8rem, 1rem + 4vw, 2.5rem);
+  }
+  .generation {
+    font-size: 0.75rem;
+    max-width: 18ch;
+  }
+  .calculator-option .primary {
+    font-size: 0.8rem;
+    min-height: 44px;
+    padding: 0.65rem 0.7rem;
+    gap: 0.5rem;
+  }
+  .calculator-option .primary .arrow {
+    width: 18px;
+    height: 18px;
+  }
+}
+.change-label-short {
+  display: none;
+}
+@media (max-width: 400px) {
+  .change-label-full {
+    display: none;
+  }
+  .change-label-short {
+    display: inline;
+  }
+}

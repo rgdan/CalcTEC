@@ -1,40 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Calculator } from "./components/Calculator";
-import { families, getKeyLabel } from "./data/calculators";
-import { courses, guides, topics, type Guide } from "./data/content";
+import { useEffect, useRef, useState } from "react";
+import { Arrow } from "./components/GuideUI";
+import { GuidePage } from "./components/GuidePage";
+import { CourseBrowser } from "./components/CourseBrowser";
+import { CalculatorOption } from "./components/CalculatorOption";
+import { families } from "./data/calculators";
+import { courses, guides, topics } from "./data/content";
 import { gsap } from "gsap";
-
-const MathContent = lazy(() => import("./components/MathContent"));
-const Calculator3D = lazy(() =>
-  import("./components/Calculator3D").catch(() => ({ default: Calculator })),
-);
-
-function Instrument(props: React.ComponentProps<typeof Calculator>) {
-  return (
-    <Suspense fallback={<Calculator {...props} />}>
-      <Calculator3D {...props} />
-    </Suspense>
-  );
-}
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return (
-    <svg
-      className="arrow"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d={diagonal ? "M5 19 19 5M5 5h14v14" : "M4 12h15m-6-6 6 6-6 6"}
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-    </svg>
-  );
-}
 
 function readPreference(key: string) {
   try {
@@ -42,36 +13,6 @@ function readPreference(key: string) {
   } catch {
     return null;
   }
-}
-
-function normalize(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
-
-function MathBlock({ expression }: { expression: string }) {
-  return (
-    <Suspense fallback={<p>Cargando notación matemática…</p>}>
-      <MathContent expression={expression} />
-    </Suspense>
-  );
-}
-
-function GuideLinks({ items }: { items: Guide[] }) {
-  return (
-    <ul className="guide-links" role="list">
-      {items.map((guide) => (
-        <li key={guide.id}>
-          <a href={`#/guia/${guide.id}`}>
-            <span>{guide.title}</span>
-            <span className="muted">{topics[guide.topic]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 export default function App() {
@@ -112,11 +53,7 @@ export default function App() {
     page === "curso" ? courses.find((item) => item.id === id) : undefined;
   const guide =
     page === "guia" ? guides.find((item) => item.id === id) : undefined;
-  const procedure =
-    guide && model
-      ? guide.procedures[model.family]
-      : undefined;
-  const activeStep = procedure?.steps[step];
+  const procedure = guide && model ? guide.procedures[model.family] : undefined;
   const title = selecting
     ? "Elegí tu calculadora"
     : (guide?.title ??
@@ -204,20 +141,6 @@ export default function App() {
     setChanging(false);
     setStep(0);
   }
-
-  const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
-  const matches = (text: string) =>
-    words.every((word) => normalize(text).includes(word));
-  const filteredCourses = courses.filter((item) =>
-    matches(`${item.code} ${item.name}`),
-  );
-  const filteredGuides = guides.filter(
-    (item) =>
-      (!course || item.courses.includes(course.id)) &&
-      matches(
-        `${item.title} ${item.description} ${topics[item.topic]} ${item.keywords.join(" ")}`,
-      ),
-  );
 
   return (
     <>
@@ -379,310 +302,22 @@ export default function App() {
             </p>
           </>
         ) : guide && procedure && model ? (
-          <>
-            <div className="guide-meta">
-              {family?.name} · {family?.generation}
-            </div>
-            <div className="guide-layout">
-              <article>
-                <section className="example">
-                  <h2>Ejemplo</h2>
-                  <MathBlock expression={guide.expression} />
-                </section>
-                {!procedure.supported && (
-                  <div className="notice">
-                    <h2>Sin función directa</h2>
-                    <p>{procedure.note}</p>
-                  </div>
-                )}
-                {procedure.supported && procedure.note && (
-                  <p className="notice">{procedure.note}</p>
-                )}
-                {procedure.steps.length > 0 && (
-                  <section className="instructions">
-                    <h2>
-                      {procedure.supported
-                        ? "Paso a paso"
-                        : "Método alternativo"}
-                    </h2>
-                    <p className="muted">
-                      Elegí un paso para ubicar sus teclas en la ilustración.
-                    </p>
-                    <figure className="mobile-calculator">
-                      <Instrument
-                        family={model.family}
-                        highlighted={activeStep?.keys}
-                        screen={activeStep?.screen}
-                        modelLabel={model.label}
-                      />
-                      <figcaption>
-                        Paso {step + 1} de {procedure.steps.length}. Teclas
-                        resaltadas; sin emulación.
-                      </figcaption>
-                    </figure>
-                    <ol className="steps" role="list">
-                      {procedure.steps.map((item, index) => (
-                        <li
-                          key={`${model.id}-${index}`}
-                          className={step === index ? "active-step" : ""}
-                        >
-                          <button
-                            className="step-selector"
-                            aria-pressed={step === index}
-                            onClick={() => setStep(index)}
-                            aria-label={`Ver paso ${index + 1} en la calculadora`}
-                          >
-                            {index + 1}
-                          </button>
-                          <div>
-                            <p>{item.text}</p>
-                            {!!item.keys?.length && (
-                              <div className="key-sequence">
-                                <span className="sr-only">
-                                  Teclas de este paso:{" "}
-                                </span>
-                                {item.keys.map((key, keyIndex) => (
-                                  <span key={`${key}-${keyIndex}`}>
-                                    {keyIndex > 0 && (
-                                      <span
-                                        className="sequence-next"
-                                        aria-hidden="true"
-                                      >
-                                        ·
-                                      </span>
-                                    )}
-                                    <kbd>{getKeyLabel(key, model.id)}</kbd>
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                            {item.screen && (
-                              <p className="screen-note">
-                                <span>Pantalla:</span> {item.screen}
-                              </p>
-                            )}
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                    <div className="step-navigation">
-                      <button
-                        disabled={step === 0}
-                        onClick={() => setStep(step - 1)}
-                      >
-                        Paso anterior
-                      </button>
-                      <span aria-live="polite">
-                        {step + 1} / {procedure.steps.length}
-                      </span>
-                      <button
-                        disabled={step === procedure.steps.length - 1}
-                        onClick={() => setStep(step + 1)}
-                      >
-                        Paso siguiente
-                      </button>
-                    </div>
-                  </section>
-                )}
-                <section className="result">
-                  <h2>Resultado esperado</h2>
-                  <MathBlock expression={guide.result} />
-                </section>
-                {!!guide.limitations?.length && (
-                  <section className="considerations">
-                    <h2>Tené en cuenta</h2>
-                    <ul>
-                      {guide.limitations.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-                <section className="references">
-                  <h2>Referencias oficiales</h2>
-                  <ul>
-                    {guide.references.map((ref) => (
-                      <li key={ref.url}>
-                        <a href={ref.url} target="_blank" rel="noreferrer">
-                          {ref.title}
-                          <span className="sr-only"> (abre otra pestaña)</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="muted">
-                    Procedimientos contrastados con documentación. No se han
-                    probado en una calculadora física.
-                  </p>
-                </section>
-              </article>
-              <aside
-                className="calculator-aside"
-                aria-label="Teclas del paso seleccionado"
-              >
-                <figure>
-                  <Instrument
-                    family={model.family}
-                    highlighted={activeStep?.keys}
-                    screen={activeStep?.screen}
-                    modelLabel={model.label}
-                  />
-                  <figcaption>
-                    {activeStep
-                      ? `Paso ${step + 1}: teclas resaltadas`
-                      : model.label}
-                    . Ilustración de referencia, sin emulación.
-                  </figcaption>
-                </figure>
-              </aside>
-            </div>
-            <section className="related">
-              <h2>Guías relacionadas</h2>
-              <GuideLinks
-                items={guides
-                  .filter(
-                    (item) =>
-                      item.id !== guide.id &&
-                      (guide.related?.includes(item.id) ||
-                        item.topic === guide.topic ||
-                        item.courses.some((course) =>
-                          guide.courses.includes(course),
-                        )),
-                  )
-                  .sort(
-                    (a, b) =>
-                      Number(guide.related?.includes(b.id) ?? false) -
-                      Number(guide.related?.includes(a.id) ?? false),
-                  )
-                  .slice(0, 4)}
-              />
-            </section>
-          </>
+          <GuidePage
+            guide={guide}
+            procedure={procedure}
+            family={family!}
+            model={model}
+            step={step}
+            setStep={setStep}
+          />
         ) : page === "cursos" || course ? (
-          <div className="course-browser">
-            {model && (
-              <aside className="instrument-dock" aria-label="Tu calculadora">
-                <div className="dock-label">Tu calculadora</div>
-                <div className="dock-instrument">
-                  <Instrument family={model.family} modelLabel={model.label} />
-                </div>
-                <h2>{family?.name}</h2>
-                <p>{family?.generation.replace("Casio ", "")}</p>
-                <button
-                  className="dock-change"
-                  onClick={() => setChanging(true)}
-                >
-                  Cambiar calculadora <Arrow />
-                </button>
-              </aside>
-            )}
-            <div className="course-content">
-              <div className="search-field">
-                <label htmlFor="search">
-                  Buscar{" "}
-                  {course ? "en este curso" : "cursos, temas u operaciones"}
-                </label>
-                <div className="search-input">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    fill="none"
-                  >
-                    <circle
-                      cx="10.5"
-                      cy="10.5"
-                      r="6.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    />
-                    <path
-                      d="m16 16 5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    />
-                  </svg>
-                  <input
-                    id="search"
-                    type="search"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Matrices, integral, SOLVE…"
-                  />
-                </div>
-              </div>
-              {!course && (
-                <section className="course-section">
-                  <div className="index-heading">
-                    <h2>
-                      {query ? "Cursos encontrados" : "Cursos de matemática"}
-                    </h2>
-                    <span>{filteredCourses.length} cursos</span>
-                  </div>
-                  <ul className="course-list" role="list">
-                    {filteredCourses.map((item) => {
-                      const count = guides.filter((guide) =>
-                        guide.courses.includes(item.id),
-                      ).length;
-                      return (
-                        <li key={item.id}>
-                          <a href={`#/curso/${item.id}`}>
-                            <span className="course-code">{item.code}</span>
-                            <span className="course-name">{item.name}</span>
-                            <span className="course-trailing">
-                              <span className="course-count">
-                                {count} {count === 1 ? "guía" : "guías"}
-                              </span>
-                              <Arrow />
-                            </span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-              )}
-              {course &&
-                !query &&
-                Object.entries(topics).map(([topicId, topicTitle]) => {
-                  const items = filteredGuides.filter(
-                    (item) => item.topic === topicId,
-                  );
-                  return items.length ? (
-                    <section className="topic-section" key={topicId}>
-                      <h2>{topicTitle}</h2>
-                      <GuideLinks items={items} />
-                    </section>
-                  ) : null;
-                })}
-              {query && (
-                <section className="search-results">
-                  <h2>Guías encontradas ({filteredGuides.length})</h2>
-                  <GuideLinks items={filteredGuides} />
-                </section>
-              )}
-              {((query &&
-                !filteredGuides.length &&
-                (!filteredCourses.length || course)) ||
-                (course && !filteredGuides.length)) && (
-                <div className="empty-state">
-                  <p>No encontramos resultados para «{query}».</p>
-                  <button onClick={() => setQuery("")}>Limpiar búsqueda</button>
-                </div>
-              )}
-              {course && (
-                <p className="catalogue-link">
-                  <a href={course.source} target="_blank" rel="noreferrer">
-                    Consultar el curso en el catálogo oficial del TEC
-                  </a>
-                  <br />
-                  Guías de apoyo por afinidad temática. Consultá el programa
-                  vigente para confirmar el alcance de tu curso.
-                </p>
-              )}
-            </div>
-          </div>
+          <CourseBrowser
+            model={model}
+            course={course}
+            query={query}
+            onQueryChange={setQuery}
+            onChangeCalculator={() => setChanging(true)}
+          />
         ) : (
           <p>
             <a className="primary" href="#/cursos">
@@ -700,8 +335,9 @@ export default function App() {
 
       <footer className="site-footer">
         <p>
-          CalcTEC es un recurso independiente. Confirmá con tu docente qué
-          calculadoras y funciones se permiten en cada evaluación.
+          CalcTEC no tiene asociación con el Tecnológico de Costa Rica (TEC).
+          Confirmá con tu docente qué calculadoras y funciones se permiten en
+          cada evaluación.
         </p>
         <a
           href="https://github.com/rgdan/CalcTEC"
@@ -712,37 +348,5 @@ export default function App() {
         </a>
       </footer>
     </>
-  );
-}
-
-function CalculatorOption({
-  family,
-  choose,
-}: {
-  family: (typeof families)[number];
-  choose: (id: string) => void;
-}) {
-  return (
-    <section className={`calculator-option ${family.id}`}>
-      <div className="option-illustration">
-        <Instrument family={family.id} modelLabel={family.representative} />
-      </div>
-      <div className="option-details">
-        <div className="option-title">
-          <h2>{family.name}</h2>
-          <p className="generation">
-            {family.generation.replace("Casio ", "")}
-          </p>
-        </div>
-        <button
-          className="primary"
-          aria-label={`Elegir ${family.name}`}
-          onClick={() => choose(family.id)}
-        >
-          <span>Elegir</span>
-          <Arrow />
-        </button>
-      </div>
-    </section>
   );
 }

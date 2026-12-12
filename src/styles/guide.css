@@ -1,0 +1,294 @@
+.page--guide .page-heading {
+  display: block;
+  max-width: 1050px;
+}
+.page--guide h1 {
+  font-size: clamp(2.5rem, 1rem + 4vw, 5.5rem);
+}
+.page--guide .page-heading > p {
+  margin-top: 1.5rem;
+  max-width: 60ch;
+}
+.guide-meta {
+  border-block: 1px solid var(--soft-line);
+  padding: 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+.example {
+  background: var(--studio);
+  padding: 1.5rem;
+}
+.example h2 {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.math {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  max-width: 100%;
+}
+.math .katex-display {
+  margin: 1.25rem 0;
+}
+.key-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+.key-sequence > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+kbd {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  display: inline-block;
+  font:
+    500 0.75rem "Instrument Sans",
+    Arial,
+    sans-serif;
+  padding: 0.2rem 0.45rem;
+}
+.sequence-next {
+  color: var(--muted);
+}
+.notice {
+  border: 1px solid var(--soft-line);
+  padding: 1.25rem;
+  margin-block: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.notice h2 {
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.result {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--soft-line);
+  padding-block: 1.5rem;
+}
+.result h2 {
+  color: var(--accent);
+}
+.considerations ul,
+.references ul {
+  padding-left: 1.25rem;
+}
+.considerations li,
+.references li {
+  margin-top: 0.65rem;
+}
+.references {
+  font-size: 0.85rem;
+}
+.references p {
+  margin-top: 1rem;
+}
+figcaption {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+}
+.related {
+  margin-top: 4rem;
+}
+.related h2 {
+  margin-bottom: 1.25rem;
+}
+.muted {
+  color: var(--muted);
+}
+.guide-setup {
+  margin-block: 2rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--soft-line);
+}
+.guide-setup h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.guide-setup dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+}
+.guide-setup dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.guide-setup dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.guide-setup > p {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 75ch;
+}
+.walkthrough {
+  margin-block: 3rem;
+}
+.walkthrough > h2 {
+  margin-bottom: 1.5rem;
+}
+.walkthrough-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.step-panel {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--studio);
+}
+.step-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.screen-preview {
+  margin: 1.5rem 0;
+}
+.screen-preview > :is(.calculator-3d, .calculator-illustration) {
+  height: auto;
+  aspect-ratio: 2.1;
+  max-height: 290px;
+}
+.screen-preview .calculator-illustration,
+.screen-preview svg {
+  width: 100%;
+  height: 100%;
+}
+.screen-preview figcaption {
+  padding-bottom: 0;
+}
+.step-copy {
+  min-height: 125px;
+}
+.current-instruction {
+  font-size: clamp(1rem, 0.85rem + 0.4vw, 1.2rem);
+  line-height: 1.65;
+}
+.walkthrough-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.walkthrough-controls button {
+  flex: 1 1 7rem;
+  width: auto;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+}
+.walkthrough-controls button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+.step-panel progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 1.5rem;
+  accent-color: var(--accent);
+}
+.step-instrument {
+  min-width: 0;
+  background: var(--studio);
+  display: flex;
+  flex-direction: column;
+}
+.step-instrument > .calculator-3d {
+  height: 360px;
+  flex: 1;
+  min-height: 360px;
+}
+.step-overview {
+  border-bottom: 1px solid var(--soft-line);
+  margin-top: 1.5rem;
+}
+.step-overview summary {
+  cursor: pointer;
+  padding: 1rem 0;
+}
+.step-overview ol {
+  padding-left: 1.5rem;
+  padding-bottom: 1rem;
+}
+.step-overview li {
+  padding: 0.35rem 0;
+}
+.step-overview button {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  font-weight: 400;
+  padding: 0.65rem;
+  line-height: 1.6;
+}
+.step-overview button[aria-current="step"] {
+  background: var(--tint);
+}
+.page--guide > .result,
+.page--guide > .considerations,
+.page--guide > .references {
+  margin-top: 2.5rem;
+}
+@media (min-width: 800px) {
+  .walkthrough-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+  }
+  .step-instrument > .calculator-3d {
+    min-height: 510px;
+  }
+}
+
+.screen-preview > :is(.calculator-3d, .calculator-illustration) {
+  min-height: 0;
+}
+.screen-preview .calculator-3d-fallback {
+  inset: 0;
+}
+
+.step-instrument > .calculator-illustration {
+  height: 360px;
+  display: flex;
+  justify-content: center;
+}
+.step-instrument > .calculator-illustration svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+@media (min-width: 800px) {
+  .step-instrument > .calculator-illustration {
+    height: 510px;
+  }
+}
+
+.considerations li {
+  overflow-wrap: anywhere;
+}
+.walkthrough-controls button[aria-disabled="true"]:active {
+  transform: none;
+}
