@@ -6,7 +6,7 @@
 
 Guías de calculadora para los cursos de matemática del TEC, en español costarricense.
 
-[Abrir CalcTEC](https://rgdan.github.io/CalcTEC/) · [Ver SOLVE](https://rgdan.github.io/CalcTEC/#/guia/numerical-solve) · [Aportar una guía](#aportar-contenido)
+[Abrir CalcTEC](https://rgdan.github.io/CalcTEC/) · [Aportar una guía](#aportar-contenido)
 
 [![Tres generaciones de calculadoras Casio en CalcTEC](public/og.png)](https://rgdan.github.io/CalcTEC/)
 
@@ -14,13 +14,13 @@ Guías de calculadora para los cursos de matemática del TEC, en español costar
 
 ## Elegí la calculadora, después el curso
 
-Buscá una operación y seguí sus pasos. La ilustración resalta las teclas del paso seleccionado y muestra qué debería aparecer en pantalla.
+Buscá una operación y avanzá con **Anterior / Siguiente**. Cada paso muestra una vista ampliada de la pantalla y resalta las teclas en la calculadora. El modo y el formato de entrada aparecen antes de empezar.
 
-| Calculadora | Familia |
-| :--- | :--- |
-| **Azulita** | ES PLUS, primera edición |
-| **Blanquita** | ClassWiz X / EX |
-| **Negrita** | ClassWiz CW |
+| Calculadora   | Familia                  |
+| :------------ | :----------------------- |
+| **Azulita**   | ES PLUS, primera edición |
+| **Blanquita** | ClassWiz X / EX          |
+| **Negrita**   | ClassWiz CW              |
 
 La elección es por familia: no hace falta seleccionar un submodelo. Las carcasas, teclados y controles 3D de Azulita y Blanquita siguen las referencias de la fx-991ES PLUS y la fx-570EX. Las etiquetas y algunos menús pueden variar entre versiones regionales.
 
@@ -44,14 +44,14 @@ El build comprueba TypeScript, prepara las expresiones con KaTeX y genera `dist/
 
 ## Qué hay debajo
 
-| Parte | Implementación |
-| :--- | :--- |
-| Interfaz | React, TypeScript y CSS |
-| Compilación | Vite; sitio estático con rutas hash |
+| Parte        | Implementación                                                |
+| :----------- | :------------------------------------------------------------ |
+| Interfaz     | React, TypeScript y CSS                                       |
+| Compilación  | Vite; sitio estático con rutas hash                           |
 | Calculadoras | Three.js; carcasas y teclas extruidas desde los contornos SVG |
-| Movimiento | GSAP; renderizado bajo demanda, sin giro continuo |
-| Fórmulas | HTML y MathML generados con KaTeX durante el build |
-| Tipografía | Instrument Sans, alojada localmente con licencia OFL |
+| Movimiento   | GSAP; renderizado bajo demanda, sin giro continuo             |
+| Fórmulas     | HTML y MathML generados con KaTeX durante el build            |
+| Tipografía   | Instrument Sans, alojada localmente con licencia OFL          |
 
 **Sin WebGL o con movimiento reducido**, se muestran los SVG con las mismas teclas resaltadas. La navegación no usa servicios externos. La familia y el tema se guardan en el navegador; con almacenamiento bloqueado, siguen funcionando durante la visita.
 
@@ -59,14 +59,20 @@ El build comprueba TypeScript, prepara las expresiones con KaTeX y genera `dist/
 
 ```text
 src/
-├── App.tsx                     Selección, cursos, búsqueda y guías
-├── styles.css                  Diseño y temas
+├── App.tsx                     Rutas, preferencias y selección
+├── styles.css                  Entrada a las hojas de estilo
+├── styles/                     Base, catálogo, guías y adaptación móvil
 ├── data/
-│   ├── calculators.ts           Familias, etiquetas y preferencias anteriores
-│   └── content.ts               Cursos y procedimientos
+│   ├── calculators.ts          Familias y etiquetas de teclas
+│   └── content.ts              Cursos, modos, pasos y pantallas
 └── components/
-    ├── Calculator.tsx          SVG, pantalla y resaltado
-    └── Calculator3D.tsx        Geometría, materiales e interacción
+    ├── CourseBrowser.tsx       Búsqueda de cursos y operaciones
+    ├── GuidePage.tsx           Recorrido, pantalla y teclas de cada paso
+    ├── Calculator.tsx          SVG y contenido de la pantalla
+    ├── Calculator3D.tsx        Ciclo de vida y alternativa sin WebGL
+    └── calculator3d/
+        ├── scene.ts           Cámara, interacción y renderizado
+        └── mesh.ts            Geometría, materiales y texturas
 
 public/
 ├── calculators/                Teclados y contornos compartidos por SVG y 3D
@@ -88,7 +94,7 @@ Las asociaciones son de apoyo temático y no sustituyen el programa vigente.
 <details>
 <summary><strong>Escribir o corregir una guía</strong></summary>
 
-Cada guía incluye ejemplo, resultado en LaTeX, pasos para las tres familias, referencias oficiales y limitaciones. Reutilizá su identificador para asociarla a varios cursos.
+Cada guía incluye ejemplo, resultado en LaTeX, modo y formato de entrada, pantalla después de cada paso, procedimientos para las tres familias, referencias oficiales y limitaciones. Reutilizá su identificador para asociarla a varios cursos.
 
 Verificá los pasos en los manuales de Casio y comprobá el ejemplo por un método independiente. Incluí las diferencias regionales en los pasos o en la nota de la familia correspondiente, para que se puedan consultar sin elegir un submodelo. No publiques pasos pendientes de verificar.
 
@@ -123,4 +129,4 @@ En un repositorio nuevo, configurá **Settings → Pages → Build and deploymen
 
 ---
 
-CalcTEC es un recurso independiente del TEC y de Casio. Las calculadoras son ilustraciones de referencia, no emuladores. Los procedimientos se contrastan con documentación oficial; no se han probado en equipos físicos. Confirmá con tu docente qué funciones y calculadoras se permiten en cada evaluación.
+CalcTEC no tiene asociación con el Tecnológico de Costa Rica (TEC) ni con Casio. Las calculadoras son ilustraciones de referencia, no emuladores. Los procedimientos se contrastan con documentación oficial; no se han probado en equipos físicos. Confirmá con tu docente qué funciones y calculadoras se permiten en cada evaluación.
