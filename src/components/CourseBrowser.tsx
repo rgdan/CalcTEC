@@ -144,16 +144,6 @@ export function CourseBrowser({
             <button onClick={() => onQueryChange("")}>Limpiar búsqueda</button>
           </div>
         )}
-        {course && (
-          <p className="catalogue-link">
-            <a href={course.source} target="_blank" rel="noreferrer">
-              Consultar el curso en el catálogo oficial del TEC
-            </a>
-            <br />
-            Guías de apoyo por afinidad temática. Consultá el programa vigente
-            para confirmar el alcance de tu curso.
-          </p>
-        )}
       </div>
     </div>
   );

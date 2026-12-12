@@ -225,9 +225,3 @@ input::placeholder {
 .empty-state button {
   margin-top: 1rem;
 }
-.catalogue-link {
-  font-size: 0.78rem;
-  margin-top: 2.5rem;
-  line-height: 1.8;
-  color: var(--muted);
-}
