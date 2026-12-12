@@ -1,7 +1,8 @@
+import type { ScreenMath } from "./calculators";
 export type FamilyId = 'es-plus' | 'classwiz-x' | 'classwiz-cw';
 export interface Course { id: string; code: string; name: string; source: string }
-export interface GuideStep { text: string; keys?: string[]; screen?: string }
-export interface Procedure { supported: boolean; note?: string; steps: GuideStep[] }
+export interface GuideStep { text: string; keys?: string[]; screen: string; screenMath?: ScreenMath }
+export interface Procedure { supported: boolean; note?: string; setup: { mode: string; input: string; note?: string }; steps: GuideStep[] }
 export interface Guide {
   id: string; title: string; topic: string; courses: string[]; keywords: string[];
   description: string; expression: string; result: string; limitations?: string[];
@@ -19,7 +20,6 @@ export const courses: Course[] = [
   { id: 'probabilidades', code: 'MA2404', name: 'Probabilidades', source: `${catalogue}MA2404/one-community-type` },
   { id: 'estadistica', code: 'MA3405', name: 'Estadística', source: `${catalogue}MA3405/one-community-type` },
 ];
-
 export const topics: Record<string, string> = {
   matrices: 'Matrices', ecuaciones: 'Ecuaciones', complejos: 'Números complejos',
   vectores: 'Vectores', coordenadas: 'Coordenadas', probabilidad: 'Probabilidad y distribuciones',
@@ -35,8 +35,8 @@ const vectors = ['calculo-algebra-lineal', 'calculo-superior'];
 const probability = ['probabilidades'];
 const statistics = ['estadistica'];
 const calculus = ['calculo-diferencial-integral'];
-const step = (text: string, keys?: string[], screen?: string): GuideStep => ({ text, keys, screen });
-const proc = (steps: GuideStep[], note?: string): Procedure => ({ supported: true, steps, note });
+const step = (text: string, keys: string[] = [], screen = '', screenMath?: ScreenMath): GuideStep => ({ text, keys, screen, screenMath });
+const proc = (steps: GuideStep[], note?: string): Procedure => ({ supported: true, steps, note, setup: { mode: '', input: '' } });
 const refs = (esPath: string, cwPath: string, page: number, laPage?: number): Guide['references'] => [
   { title: 'CASIO · ES PLUS / LA PLUS', url: es + esPath },
   { title: 'CASIO · ClassWiz CW latinoamericana', url: cw + cwPath },
@@ -51,22 +51,22 @@ const distributionRefs = refs('function_calculations/permutation.html', 'using_c
 function matrixProcedures(operation: string, second = false): Record<FamilyId, Procedure> {
   return {
     'es-plus': proc([
-      step('MODE → MATRIX. Elegí MatA y dimensión 2×2.', ['key-mode']),
-      step('Ingresá 1, 2, 3, 4 por filas; confirmá cada elemento con =.', ['key-1', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-4', 'key-equals'], 'MatA: 2×2'),
-      ...(second ? [step('SHIFT → 4 (MATRIX) → Dim → MatB → 2×2. Ingresá 2, 0, 1, 2.', ['key-shift', 'key-4', 'key-equals'])] : []),
+      step('MODE → MATRIX. Elegí MatA y dimensión 2×2.', ['key-mode'], 'MatA\n0  0\n0  0'),
+      step('Ingresá 1, 2, 3, 4 por filas; confirmá cada elemento con =.', ['key-1', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-4', 'key-equals'], 'MatA\n1  2\n3  4'),
+      ...(second ? [step('SHIFT → 4 (MATRIX) → Dim → MatB → 2×2. Ingresá 2, 0, 1, 2.', ['key-shift', 'key-4', 'key-equals'], 'MatB\n2  0\n1  2')] : []),
       step(`AC. ${operation === 'det(MatA)' ? 'SHIFT → 4 → det; SHIFT → 4 → MatA; cerrá el paréntesis.' : operation === 'Trn(MatA)' ? 'SHIFT → 4 → Trn; SHIFT → 4 → MatA; cerrá el paréntesis.' : operation === 'MatA⁻¹' ? 'SHIFT → 4 → MatA; pulsá x⁻¹.' : 'SHIFT → 4 → MatA; ×; SHIFT → 4 → MatB.'} Pulsá =.`, operation === 'MatA⁻¹' ? ['key-reciprocal', 'key-equals'] : ['key-equals'], operation),
     ], 'Máximo 3×3; MatA, MatB y MatC. ' + regional),
     'classwiz-x': proc([
-      step('MENU → Matriz (Matrix) → MatA → 2 filas → 2 columnas.', ['key-menu', 'key-equals']),
-      step('Ingresá 1, 2, 3, 4 por filas, con = después de cada elemento.', ['key-1', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-4', 'key-equals']),
-      ...(second ? [step('OPTN → Definir matriz → MatB → 2 filas → 2 columnas. Ingresá 2, 0, 1, 2.', ['key-optn', 'key-equals'])] : []),
+      step('MENU → Matriz (Matrix) → MatA → 2 filas → 2 columnas.', ['key-menu', 'key-equals'], 'MatA\n0  0\n0  0'),
+      step('Ingresá 1, 2, 3, 4 por filas, con = después de cada elemento.', ['key-1', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-4', 'key-equals'], 'MatA\n1  2\n3  4'),
+      ...(second ? [step('OPTN → Definir matriz → MatB → 2 filas → 2 columnas. Ingresá 2, 0, 1, 2.', ['key-optn', 'key-equals'], 'MatB\n2  0\n1  2')] : []),
       step(`AC. ${operation === 'det(MatA)' ? 'OPTN → Determinante; OPTN → MatA; cerrá el paréntesis.' : operation === 'Trn(MatA)' ? 'OPTN → Transpuesta; OPTN → MatA; cerrá el paréntesis.' : operation === 'MatA⁻¹' ? 'OPTN → MatA; pulsá x⁻¹.' : 'OPTN → MatA; ×; OPTN → MatB.'} Pulsá =.`, operation === 'MatA⁻¹' ? ['key-reciprocal', 'key-equals'] : ['key-equals'], operation),
     ], 'Máximo 4×4; cuatro variables matriciales. ' + regional),
     'classwiz-cw': proc([
-      step('HOME → Matriz → OK. TOOLS → MatA; definí 2 filas y 2 columnas, y Confirmar.', ['key-home', 'key-tools']),
-      step('Ingresá 1, 2, 3, 4 por filas con EXE. AC vuelve al cálculo.', ['key-1', 'key-exe', 'key-2', 'key-exe', 'key-3', 'key-exe', 'key-4', 'key-exe', 'key-ac']),
-      ...(second ? [step('TOOLS → MatB → 2×2 → Confirmar. Ingresá 2, 0, 1, 2 con EXE y volvé con AC.', ['key-tools', 'key-exe', 'key-ac'])] : []),
-      step(`${operation === 'det(MatA)' ? 'CATALOG → Matriz → Calc de Matriz → Determinante. CATALOG → Matriz → MatA; cerrá el paréntesis.' : operation === 'Trn(MatA)' ? 'CATALOG → Matriz → Calc de Matriz → Transpuesta. CATALOG → Matriz → MatA; cerrá el paréntesis.' : operation === 'MatA⁻¹' ? 'CATALOG → Matriz → MatA. CATALOG → Matriz → Calc de Matriz → Inversa de Matriz.' : 'CATALOG → Matriz → MatA; ×; CATALOG → Matriz → MatB.'} Pulsá EXE.`, ['key-exe'], operation),
+      step('HOME → Matriz → OK. TOOLS → MatA; definí 2 filas y 2 columnas, y Confirmar.', ['key-home', 'key-tools'], 'MatA\n0  0\n0  0'),
+      step('Ingresá 1, 2, 3, 4 por filas con EXE.', ['key-1', 'key-exe', 'key-2', 'key-exe', 'key-3', 'key-exe', 'key-4', 'key-exe'], 'MatA\n1  2\n3  4'),
+      ...(second ? [step('TOOLS → MatB → 2×2 → Confirmar. Ingresá 2, 0, 1, 2 con EXE.', ['key-tools', 'key-exe'], 'MatB\n2  0\n1  2')] : []),
+      step(`AC. ${operation === 'det(MatA)' ? 'CATALOG → Matriz → Calc de Matriz → Determinante. CATALOG → Matriz → MatA; cerrá el paréntesis.' : operation === 'Trn(MatA)' ? 'CATALOG → Matriz → Calc de Matriz → Transpuesta. CATALOG → Matriz → MatA; cerrá el paréntesis.' : operation === 'MatA⁻¹' ? 'CATALOG → Matriz → MatA. CATALOG → Matriz → Calc de Matriz → Inversa de Matriz.' : 'CATALOG → Matriz → MatA; ×; CATALOG → Matriz → MatB.'} Pulsá EXE.`, ['key-exe'], operation),
     ], 'Máximo 4×4; cuatro variables matriciales. ' + regional),
   };
 }
@@ -74,19 +74,19 @@ function matrixProcedures(operation: string, second = false): Record<FamilyId, P
 function vectorProcedures(operation: string, both = false): Record<FamilyId, Procedure> {
   return {
     'es-plus': proc([
-      step('MODE → VECTOR → VctA → 3 dimensiones. Ingresá 1, 2, 3 con =.', ['key-mode', 'key-equals']),
-      ...(both ? [step('SHIFT → 5 (VECTOR) → Dim → VctB → 3 dimensiones. Ingresá 4, 5, 6 con =.', ['key-shift', 'key-5', 'key-equals'])] : []),
+      step('MODE → VECTOR → VctA → 3 dimensiones. Ingresá 1, 2, 3 con =.', ['key-mode', 'key-equals'], 'VECTOR\nVctA: (1, 2, 3)'),
+      ...(both ? [step('SHIFT → 5 (VECTOR) → Dim → VctB → 3 dimensiones. Ingresá 4, 5, 6 con =.', ['key-shift', 'key-5', 'key-equals'], 'VctB: (4, 5, 6)')] : []),
       step(`AC. Insertá vectores desde SHIFT → 5. ${operation === 'VctA × VctB' ? 'Usá × para el producto cruz.' : operation === 'VctA · VctB' ? 'Elegí P Esc (Dot) entre ambos vectores.' : 'Abrí Abs con SHIFT y la tecla que lleva Abs; insertá VctA y cerrá el paréntesis.'} Pulsá =.`, ['key-ac', 'key-shift', 'key-5', 'key-equals'], operation),
     ], regional),
     'classwiz-x': proc([
-      step('MENU → Vector → VctA → 3 dimensiones. Ingresá 1, 2, 3 con =.', ['key-menu', 'key-equals']),
-      ...(both ? [step('OPTN → Definir vector → VctB → 3 dimensiones. Ingresá 4, 5, 6 con =.', ['key-optn', 'key-equals'])] : []),
+      step('MENU → Vector → VctA → 3 dimensiones. Ingresá 1, 2, 3 con =.', ['key-menu', 'key-equals'], 'Vector\nVctA: (1, 2, 3)'),
+      ...(both ? [step('OPTN → Definir vector → VctB → 3 dimensiones. Ingresá 4, 5, 6 con =.', ['key-optn', 'key-equals'], 'VctB: (4, 5, 6)')] : []),
       step(`AC. Insertá VctA y VctB desde OPTN. ${operation === 'VctA × VctB' ? 'Usá × entre los vectores.' : operation === 'VctA · VctB' ? 'Elegí Prod escalar (Dot Product) en OPTN entre los vectores.' : 'Aplicá Abs a VctA (SHIFT y la tecla con Abs).'} Pulsá =.`, ['key-ac', 'key-optn', 'key-equals'], operation),
     ], regional),
     'classwiz-cw': proc([
-      step('HOME → Vector. TOOLS → VctA → 3 dimensiones → Confirmar. Ingresá 1, 2, 3 con EXE; AC.', ['key-home', 'key-tools', 'key-exe', 'key-ac']),
-      ...(both ? [step('TOOLS → VctB → 3 dimensiones → Confirmar. Ingresá 4, 5, 6 con EXE; AC.', ['key-tools', 'key-exe', 'key-ac'])] : []),
-      step(operation === 'Abs(VctA)' ? 'CATALOG → Cálculo Numérico → Valor Absoluto. Insertá VctA desde CATALOG → Vector, cerrá el paréntesis y EXE.' : `CATALOG → Vector → VctA. CATALOG → Vector → Calc Vector → ${operation.includes('·') ? 'Prod escalar' : 'Producto Cruz'}. Insertá VctB y EXE.`, ['key-catalog', 'key-exe'], operation),
+      step('HOME → Vector. TOOLS → VctA → 3 dimensiones → Confirmar. Ingresá 1, 2, 3 con EXE.', ['key-home', 'key-tools', 'key-exe'], 'Vector\nVctA: (1, 2, 3)'),
+      ...(both ? [step('TOOLS → VctB → 3 dimensiones → Confirmar. Ingresá 4, 5, 6 con EXE.', ['key-tools', 'key-exe'], 'VctB: (4, 5, 6)')] : []),
+      step(operation === 'Abs(VctA)' ? 'AC. CATALOG → Cálculo Numérico → Valor Absoluto. Insertá VctA desde CATALOG → Vector, cerrá el paréntesis y EXE.' : `AC. CATALOG → Vector → VctA. CATALOG → Vector → Calc Vector → ${operation.includes('·') ? 'Prod escalar' : 'Producto Cruz'}. Insertá VctB y EXE.`, ['key-catalog', 'key-exe'], operation),
     ], regional),
   };
 }
@@ -101,6 +101,7 @@ function distributionProcedures(type: string, fields: string, alternative?: stri
   return {
     'es-plus': {
       supported: false,
+      setup: { mode: '', input: '' },
       note: `No hay una aplicación de distribuciones ni una función directa ${type}. ${alternative ? 'La siguiente alternativa evalúa la fórmula del ejemplo.' : 'No se publica una secuencia directa para esta operación.'}`,
       steps: alternative ? [step('MODE → COMP.', ['key-mode']), step(`Ingresá ${alternative}. Usá nCr o ! mediante SHIFT y su leyenda cuando corresponda; cerrá los paréntesis y pulsá =.`, ['key-shift', 'key-equals'], alternative)] : [],
     },
@@ -114,12 +115,12 @@ function distributionProcedures(type: string, fields: string, alternative?: stri
       step(`HOME → Distribución → ${selection}.`, ['key-home']),
       ...(!type.includes('Normal') ? [step('Elegí Variable.', ['key-exe'])] : []),
       step(`Completá los campos por nombre: ${parameters}. Confirmá cada dato con EXE.`, ['key-exe'], fields),
-      step('Seleccioná Ejecutar y confirmá con OK.', ['key-exe']),
+      step('Seleccioná Ejecutar y confirmá con OK.', ['key-ok']),
     ], 'La precisión documentada de las distribuciones es de hasta 6 cifras significativas. ' + regional),
   };
 }
 
-export const guides: Guide[] = [
+const guideData: Guide[] = [
   {
     id: 'matrix-determinant', title: 'Calcular un determinante', topic: 'matrices', courses: linear,
     keywords: ['det', 'determinante', 'matriz'], description: 'Obtené el determinante de una matriz cuadrada.',
@@ -225,12 +226,44 @@ export const guides: Guide[] = [
   {
     id: 'normal-interval', title: 'Calcular una probabilidad normal entre límites', topic: 'probabilidad', courses: [...probability, 'estadistica'],
     keywords: ['normal', 'campana', 'CD', 'intervalo', 'estandar'], description: 'Calculá el área bajo la curva normal entre dos límites; la densidad Normal PD no es esa probabilidad.',
-    expression: 'Z\\sim N(0,1),\\quad P(-1\\le Z\\le1)', result: '\\approx0.682689492',
+    expression: 'Z\\sim N(0,1),\\quad P(-1\\le Z\\le1)', result: '\\approx0.6826894921',
     procedures: {
       ...distributionProcedures('Normal CD', 'Lower = −1; Upper = 1; σ = 1; μ = 0'),
-      'es-plus': proc([step('MODE → COMP.', ['key-mode']), step('Usá la plantilla ∫. Ingresá e^(−X²÷2)÷√(2π), límite inferior −1 y superior 1. Pulsá =.', ['key-integral', 'key-equals'], '0.682689492…')], 'Alternativa numérica: integra la densidad normal estándar. ES/LA PLUS no tiene la aplicación Distribution de ClassWiz. Los manuales actuales también documentan P/Q/R en STAT; su disponibilidad debe cotejarse con la edición de tu unidad.'),
-    }, references: refs('function_calculations/integration_calculations.html', 'using_calculator_apps/distribution_calculations.html', 32, 34),
-    limitations: ['σ es la desviación estándar, no la varianza. La alternativa por integral devuelve una aproximación numérica.'], related: ['inverse-normal', 'numerical-integral'],
+      'es-plus': proc([
+        step('MODE → STAT → 1-VAR para usar las funciones P/Q/R de la normal estándar.', ['key-mode'], 'STAT\n1-VAR'),
+        step('AC → SHIFT → 1 (STAT) → Distr. Elegí P( y calculá P(1); repetí con −1.', ['key-ac', 'key-shift', 'key-1', 'key-equals'], 'P(1) = 0.841344746\nP(−1) = 0.158655254'),
+        step('Sin salir de STAT, ingresá P(1)−P(−1) usando Distr para insertar cada P(. Cerrá los paréntesis y pulsá =.', ['key-shift', 'key-1', 'key-subtract', 'key-equals'], '0.6826894921'),
+      ], 'En ES/LA PLUS, P(t) da el área a la izquierda para la normal estándar. No hay una aplicación ClassWiz Normal CD.'),
+    }, references: refs('using_calculation_modes/stat.html', 'using_calculator_apps/distribution_calculations.html', 32, 34),
+    limitations: ['σ es la desviación estándar, no la varianza. P/Q/R de ES PLUS son para la normal estándar; convertí cada límite a z=(x−μ)/σ.'], related: ['inverse-normal', 'numerical-integral'],
+  },
+  {
+    id: 'normal-right-tail', title: 'Calcular una cola derecha normal', topic: 'probabilidad', courses: [...probability, 'estadistica'],
+    keywords: ['normal', 'cola derecha', 'mayor que', '999', 'R(t)', 'Normal CD'], description: 'Calculá la probabilidad de que una variable normal supere un valor.',
+    expression: 'X\\sim N(2,1.5^2),\\quad P(X>5)', result: '\\approx0.02275013195',
+    procedures: {
+      'es-plus': proc([
+        step('MODE → STAT → 1-VAR para abrir las funciones de normal estándar.', ['key-mode'], 'STAT\n1-VAR'),
+        step('AC. Calculá (5−2)÷1.5 y pulsá = para estandarizar el límite. El resultado es z = 2.', ['key-ac', 'key-5', 'key-subtract', 'key-2', 'key-divide', 'key-1', 'key-decimal', 'key-5', 'key-equals'], '2'),
+        step('SHIFT → 1 (STAT) → Distr → R(. Ingresá 2, cerrá el paréntesis y pulsá =: es el área a la derecha de z = 2.', ['key-shift', 'key-1', 'key-2', 'key-equals'], 'R(2) = 0.02275013195'),
+      ], 'P(X>5)=R((5−μ)/σ)=R(2). ES/LA PLUS dispone de P/Q/R en STAT para la normal estándar.'),
+      'classwiz-x': proc([
+        step('MENU → Distribución → Normal CD.', ['key-menu'], 'Normal CD\nLower: □\nUpper: □\nσ: □\nμ: □'),
+        step('Ingresá Lower=5, Upper=999, σ=1.5 y μ=2 por nombre.', ['key-equals'], 'Lower: 5\nUpper: 999\nσ: 1.5\nμ: 2'),
+        step('Pulsá = para obtener P(X>5).', ['key-equals'], 'P = 0.02275013195'),
+      ], '999 aproxima +∞ en este ejemplo porque queda a muchísimas desviaciones estándar de μ. Podés usar Upper=μ+100σ si queda por encima de Lower. El límite debe estar muy por encima de μ respecto a σ; Casio usa 100 para la normal estándar.'),
+      'classwiz-cw': proc([
+        step('HOME → Distribución → DA Normal (Normal CD).', ['key-home'], 'DA Normal\nInf: □\nSup: □\nμ: □\nσ: □'),
+        step('Ingresá Lower=5, Upper=999, σ=1.5 y μ=2 por nombre.', ['key-exe'], 'Lower: 5\nUpper: 999\nσ: 1.5\nμ: 2'),
+        step('Seleccioná Ejecutar y confirmá con OK.', ['key-ok'], 'P = 0.02275013195'),
+      ], '999 aproxima +∞ en este ejemplo porque queda a muchísimas desviaciones estándar de μ. Podés usar Upper=μ+100σ si queda por encima de Lower. El límite debe estar muy por encima de μ respecto a σ; Casio usa 100 para la normal estándar.'),
+    },
+    references: [
+      { title: 'CASIO · LA PLUS: cálculos de distribución normal', url: es + 'using_calculation_modes/stat.html' },
+      { title: 'CASIO · ClassWiz CW: cálculo de distribuciones', url: cw + 'using_calculator_apps/distribution_calculations.html' },
+      { title: 'CASIO · ClassWiz: límite finito para +∞', url: 'https://www.casio.com/content/dam/casio/global/calculator/scientific-calculators/essential-materials/download/files/Real_Life_Problems_with_fx-991CW.pdf#page=169' },
+    ],
+    limitations: ['Comprobación independiente: 1−P(X≤5)=1−P(Z≤2)=1−0.9772498681=0.0227501319. σ es la desviación estándar.'], related: ['normal-interval', 'inverse-normal'],
   },
   {
     id: 'inverse-normal', title: 'Encontrar un cuantil de la normal', topic: 'probabilidad', courses: [...probability, 'estadistica'],
@@ -242,7 +275,7 @@ export const guides: Guide[] = [
   {
     id: 'poisson-probability', title: 'Calcular una probabilidad de Poisson', topic: 'probabilidad', courses: probability,
     keywords: ['poisson', 'lambda', 'PD', 'eventos'], description: 'Calculá la probabilidad de observar exactamente dos eventos si la media del intervalo es tres.',
-    expression: 'X\\sim\\operatorname{Pois}(3),\\quad P(X=2)=\\frac{e^{-3}3^2}{2!}', result: '\\approx0.224041808',
+    expression: 'X\\sim\\operatorname{Pois}(3),\\quad P(X=2)=\\frac{e^{-3}3^2}{2!}', result: '\\approx0.2240418077',
     procedures: distributionProcedures('Poisson PD', 'x = 2; λ = 3', 'e^(−3) × 3^2 ÷ 2!'), references: distributionRefs,
     limitations: ['λ es la media para el mismo intervalo que se está contando. x debe ser un entero no negativo. Para la acumulada, ClassWiz ofrece Poisson CD.'], related: ['binomial-probability'],
   },
@@ -251,9 +284,9 @@ export const guides: Guide[] = [
     keywords: ['media', 'promedio', 'desviacion', 'varianza', 'muestra', 'poblacion', 'frecuencia'], description: 'Ingresá los datos una sola vez y distinguí las medidas poblacionales de las muestrales.',
     expression: '\\{2,4,6\\}', result: '\\bar x=4,\\quad \\sigma_x=\\sqrt{8/3}\\approx1.632993162,\\quad s_x=2',
     procedures: {
-      'es-plus': proc([step('MODE → STAT → 1-VAR.', ['key-mode']), step('Ingresá 2, 4, 6 en X con =. Si aparece FREQ, usá frecuencia 1 para cada dato.', ['key-2', 'key-4', 'key-6', 'key-equals']), step('AC → SHIFT → 1 (STAT) → Var. Elegí x̄, σx o sx y pulsá = para cada medida.', ['key-ac', 'key-shift', 'key-1', 'key-equals'], 'x̄ = 4; σx ≈ 1.632993162; sx = 2')], regional),
+      'es-plus': proc([step('MODE → STAT → 1-VAR.', ['key-mode']), step('Ingresá 2, 4, 6 en X con =. Si aparece FREQ, usá frecuencia 1 para cada dato.', ['key-2', 'key-4', 'key-6', 'key-equals']), step('AC → SHIFT → 1 (STAT) → Var. Calculá x̄ con = para obtener 4; repetí con σx para obtener 1.632993162 y, por último, con sx para obtener 2.', ['key-ac', 'key-shift', 'key-1', 'key-equals'], 'x̄ = 4; σx ≈ 1.632993162; sx = 2')], regional),
       'classwiz-x': proc([step('MENU → Estadística → 1-Variable. Ingresá 2, 4, 6 con =; si hay Freq, dejá 1 en cada fila.', ['key-menu', 'key-equals']), step('OPTN → Cálc 1-variable (1-Variable Calc). Recorré la lista de resultados.', ['key-optn'], 'x̄ = 4; σx ≈ 1.632993162; sx = 2')], regional),
-      'classwiz-cw': proc([step('HOME → Estadística → 1-Variable. Ingresá 2, 4, 6 con EXE; si hay Frec, usá 1 por fila.', ['key-home', 'key-exe']), step('OK → Resultados 1-Var. Recorré la lista de resultados.', ['key-exe'], 'x̄ = 4; σx ≈ 1.632993162; sx = 2')], regional),
+      'classwiz-cw': proc([step('HOME → Estadística → 1-Variable. Ingresá 2, 4, 6 con EXE; si hay Frec, usá 1 por fila.', ['key-home', 'key-exe']), step('OK → Resultados 1-Var. Recorré la lista de resultados.', ['key-ok'], 'x̄ = 4; σx ≈ 1.632993162; sx = 2')], regional),
     }, references: refs('using_calculation_modes/stat.html', 'using_calculator_apps/statistical_calculations.html', 22, 23),
     limitations: ['σx divide entre n; sx divide entre n−1 y requiere n ≥ 2. Las varianzas son sus cuadrados: σx² = 8/3 y sx² = 4. Revisá datos y frecuencias antes de calcular.'], related: ['normal-interval'],
   },
@@ -310,13 +343,13 @@ export const guides: Guide[] = [
         step('MODO (MODE) → COMP.', ['key-mode', 'key-1']),
         step('Ingresá X² − 2, sin pulsar =. Para X, usá ALPHA y la tecla ) que tiene la letra X arriba. Una expresión sin signo igual se interpreta como igual a cero.', ['key-alpha', 'key-right-paren', 'key-square', 'key-subtract', 'key-2'], 'X² − 2'),
         step('SHIFT → CALC (SOLVE). Cuando pida el valor inicial de X, ingresá 1 y pulsá =.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'X = 1.414213562'),
-        step('Revisá que L−R sea cercano a cero: es el residuo al sustituir la solución. AC sale de SOLVE.', ['key-ac'], 'L−R ≈ 0'),
+        step('Revisá que L−R sea cercano a cero: es el residuo al sustituir la solución. AC sale de SOLVE.', [], 'X = 1.414213562\nL−R = 0'),
       ], 'SOLVE está disponible en COMP y usa el método de Newton. ' + regional),
       'classwiz-x': proc([
         step('MENU → Calcular (Calculate).', ['key-menu']),
         step('Ingresá x² − 2 con la tecla x. No pulsés = todavía: SOLVE interpreta la expresión como x² − 2 = 0.', ['key-x', 'key-square', 'key-subtract', 'key-2'], 'x² − 2'),
         step('SHIFT → CALC (SOLVE). En el valor inicial de x, ingresá 1 y pulsá = para calcular. Si aparece una tabla de variables, ingresá 1 en la fila x y confirmá con =; luego dejá esa fila resaltada y pulsá = para resolver.', ['key-shift', 'key-calc', 'key-1', 'key-equals'], 'x = 1.414213562'),
-        step('Comprobá que L−R sea cercano a cero. AC vuelve al cálculo habitual.', ['key-ac'], 'L−R ≈ 0'),
+        step('Leé L−R en la pantalla de la solución: debe ser cercano a cero. En este ejemplo, L−R = 0.', [], 'X = 1.414213562\nL−R = 0'),
       ], regional),
       'classwiz-cw': proc([
         step('HOME → Ecuación → OK. Seleccioná Resolver (Solver en inglés) y confirmá con OK.', ['key-home', 'key-ok']),
@@ -333,3 +366,146 @@ export const guides: Guide[] = [
     limitations: ['Es una aproximación numérica, no un despeje simbólico. Newton devuelve una solución, aunque existan varias.', 'El valor inicial importa. En este ejemplo también existe −√2: probá −1 para buscar esa raíz. Evitá 0 porque la derivada se anula allí.', 'Un mensaje de error no demuestra que la ecuación no tenga solución. Revisá la entrada y probá otro valor inicial cercano a la raíz esperada.'], related: ['linear-system', 'numerical-derivative'],
   },
 ];
+
+const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
+  'linear-system': {
+    'es-plus': ['EQN\n2×2: aX+bY=c', '1  2  3\n2  3  4', 'Y = 2'],
+    'classwiz-x': ['Equation/Func\nSimultaneous', '1  2  3\n2  3  4', 'x = −1\ny = 2'],
+    'classwiz-cw': ['Ecuación\nSistema 2×2', '1  2  3\n2  3  4', 'x = −1\ny = 2'],
+  },
+  'complex-arithmetic': { 'es-plus': ['▮', '8 − i'], 'classwiz-x': ['▮', '8 − i'], 'classwiz-cw': ['▮', '8 − i'] },
+  'complex-modulus': { 'es-plus': ['▮', '5'], 'classwiz-x': ['▮', '5'], 'classwiz-cw': ['▮', '5'] },
+  'rectangular-polar': { 'es-plus': ['COMP · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-x': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-cw': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'] },
+  'binomial-probability': {
+    'es-plus': ['▮', '0.3125'],
+    'classwiz-x': ['Distribution\nBinomial PD', 'x data: Variable', 'x=2  N=5\np=0.5', 'P = 0.3125'],
+    'classwiz-cw': ['Distribución\nDP Binomial', 'x: Variable', 'x=2  N=5\np=0.5', 'P = 0.3125'],
+  },
+  'binomial-cumulative': {
+    'es-plus': ['▮', '0.5'],
+    'classwiz-x': ['Distribution\nBinomial CD', 'x data: Variable', 'x=2  N=5\np=0.5', 'P = 0.5'],
+    'classwiz-cw': ['Distribución\nDA Binomial', 'x: Variable', 'x=2  N=5\np=0.5', 'P = 0.5'],
+  },
+  'normal-interval': { 'es-plus': ['X\n1\n2\n3', 'P(−1) = 0.158655254', '0.6826894921'], 'classwiz-x': ['Normal CD\nLower: □\nUpper: □\nσ: □\nμ: □', 'Lower=−1 Upper=1\nσ=1  μ=0', 'P = 0.6826894921'], 'classwiz-cw': ['DA Normal\nInf: □\nSup: □\nμ: □\nσ: □', 'Lower=−1 Upper=1\nσ=1  μ=0', 'P = 0.6826894921'] },
+  'inverse-normal': { 'es-plus': [], 'classwiz-x': ['Distribution\nInverse Normal', 'Area=.975 σ=1\nμ=0', 'xInv = 1.959963985'], 'classwiz-cw': ['Distribución\nNormal Inversa', 'Área=.975 σ=1\nμ=0', 'xInv = 1.959963985'] },
+  'poisson-probability': { 'es-plus': ['▮', '0.2240418077'], 'classwiz-x': ['Distribution\nPoisson PD', 'x data: Variable', 'x=2  λ=3', 'P = 0.2240418077'], 'classwiz-cw': ['Distribución\nDP Poisson', 'x: Variable', 'x=2  λ=3', 'P = 0.2240418077'] },
+  'descriptive-statistics': {
+    'es-plus': ['X\n1\n2\n3', 'X: 2, 4, 6', 'sx = 2'],
+    'classwiz-x': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
+    'classwiz-cw': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
+  },
+  'numerical-derivative': { 'es-plus': ['d/dx(□)|x=□', '12'], 'classwiz-x': ['d/dx(□)|x=□', '12'], 'classwiz-cw': ['d/dx(□)|x=□', '12'] },
+  'numerical-integral': { 'es-plus': ['∫ₐᵇ □ dx', '0.3333333333'], 'classwiz-x': ['∫ₐᵇ □ dx', '0.3333333333'], 'classwiz-cw': ['∫ₐᵇ □ dx', '0.3333333333'] },
+  'base-conversion': { 'es-plus': ['BASE-N · DEC', 'OCT 31'], 'classwiz-x': ['Base-N · DEC', 'OCT 31'], 'classwiz-cw': ['Base-N · Decimal', 'OCT 31'] },
+  'combinations': { 'es-plus': ['10', '120'], 'classwiz-x': ['10', '120'], 'classwiz-cw': ['10', '120'] },
+  'numerical-solve': {
+    'es-plus': ['▮', 'X²−2', 'X = 1.414213562', 'X = 1.414213562\nL−R = 0'],
+    'classwiz-x': ['▮', 'x²−2', 'x = 1.414213562', 'X = 1.414213562\nL−R = 0'],
+    'classwiz-cw': ['Equation · Solver', 'x²−2 = 0', 'x₀ = 1', 'x = 1.414213562\nL−R = 0'],
+  },
+};
+
+const finalScreens: Record<string, Partial<Record<FamilyId, string>>> = {
+  'matrix-determinant': { 'es-plus': '−2', 'classwiz-x': '−2', 'classwiz-cw': '−2' },
+  'matrix-inverse': { 'es-plus': '−2   1\n1.5 −0.5', 'classwiz-x': '−2   1\n1.5 −0.5', 'classwiz-cw': '−2   1\n1.5 −0.5' },
+  'matrix-product': { 'es-plus': '4  4\n10  8', 'classwiz-x': '4  4\n10  8', 'classwiz-cw': '4  4\n10  8' },
+  'matrix-transpose': { 'es-plus': '1  3\n2  4', 'classwiz-x': '1  3\n2  4', 'classwiz-cw': '1  3\n2  4' },
+  'vector-magnitude': { 'es-plus': '√14 ≈ 3.741657387', 'classwiz-x': '√14 ≈ 3.741657387', 'classwiz-cw': '√14 ≈ 3.741657387' },
+  'vector-dot': { 'es-plus': '32', 'classwiz-x': '32', 'classwiz-cw': '32' },
+  'vector-cross': { 'es-plus': '−3, 6, −3', 'classwiz-x': '−3, 6, −3', 'classwiz-cw': '−3, 6, −3' },
+  'normal-interval': { 'es-plus': '0.6826894921', 'classwiz-x': 'P = 0.6826894921', 'classwiz-cw': 'P = 0.6826894921' },
+  'normal-right-tail': { 'es-plus': '0.02275013195', 'classwiz-x': '0.02275013195', 'classwiz-cw': '0.02275013195' },
+};
+
+const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
+  const older = family === 'es-plus';
+  const cwModel = family === 'classwiz-cw';
+  const isDistribution = id === 'normal-interval' || id === 'normal-right-tail' || id === 'inverse-normal' || id.startsWith('binomial-') || id === 'poisson-probability';
+  const oldNormal = id === 'normal-interval' || id === 'normal-right-tail';
+  const paths: Record<string, Record<FamilyId, string>> = {
+    calculate: { 'es-plus': 'MODE → COMP', 'classwiz-x': 'MENU → Calcular', 'classwiz-cw': 'HOME → Calcular' },
+    matrix: { 'es-plus': 'MODE → MATRIX', 'classwiz-x': 'MENU → Matriz', 'classwiz-cw': 'HOME → Matriz' },
+    vector: { 'es-plus': 'MODE → VECTOR', 'classwiz-x': 'MENU → Vector', 'classwiz-cw': 'HOME → Vector' },
+    equation: { 'es-plus': 'MODE → EQN', 'classwiz-x': 'MENU → Ecuación/Func', 'classwiz-cw': 'HOME → Ecuación' },
+    complex: { 'es-plus': 'MODE → CMPLX', 'classwiz-x': 'MENU → Complejos', 'classwiz-cw': 'HOME → Complejos' },
+    statistics: { 'es-plus': 'MODE → STAT → 1-VAR', 'classwiz-x': 'MENU → Estadística → 1-Variable', 'classwiz-cw': 'HOME → Estadística → 1-Variable' },
+    base: { 'es-plus': 'MODE → BASE-N → DEC', 'classwiz-x': 'MENU → Base-N → DEC', 'classwiz-cw': 'HOME → Base-N → Decimal' },
+  };
+  let mode = paths.calculate[family];
+  if (id.startsWith('matrix-')) mode = paths.matrix[family];
+  else if (id.startsWith('vector-')) mode = paths.vector[family];
+  else if (id === 'linear-system') mode = paths.equation[family];
+  else if (id.startsWith('complex-')) mode = paths.complex[family];
+  else if (id === 'descriptive-statistics') mode = paths.statistics[family];
+  else if (id === 'base-conversion') mode = paths.base[family];
+  else if (id === 'numerical-solve' && cwModel) mode = 'HOME → Ecuación → Resolver (Solver)';
+  else if (isDistribution) {
+    const types: Record<string, [string, string]> = {
+      'normal-interval': ['Normal CD', 'DA Normal'],
+      'normal-right-tail': ['Normal CD', 'DA Normal'],
+      'inverse-normal': ['Inverse Normal', 'Normal Inversa'],
+      'poisson-probability': ['Poisson PD', 'DP Poisson'],
+      'binomial-cumulative': ['Binomial CD', 'DA Binomial'],
+      'binomial-probability': ['Binomial PD', 'DP Binomial'],
+    };
+    if (older) {
+      mode = oldNormal ? paths.statistics[family] : id === 'inverse-normal' ? 'No hay inversa normal directa' : 'MODE → COMP (fórmula manual)';
+    } else {
+      mode = cwModel ? `HOME → Distribución → ${types[id][1]}` : `MENU → Distribución → ${types[id][0]}`;
+    }
+  }
+  let input = older ? 'MthIO (Natural) o LineIO; ambos admitidos.' : cwModel ? 'MathI/DecimalO para resultado decimal.' : 'MthIO (Natural) o LineIO; ambos admitidos.';
+  let note: string | undefined = cwModel ? 'MathI/MathO también sirve; FORMAT → Decimal cambia el resultado.' : 'S↔D cambia a decimal cuando el resultado exacto lo permite.';
+  if (id === 'numerical-integral' || id === 'numerical-derivative') {
+    input = older ? 'SHIFT → MODE (SETUP) → MthIO (Natural).' : cwModel ? 'CONFIG (SETTINGS) → Ajustes de Calc → Entrada/Salida → E Mat/S Decimal (MathI/DecimalO).' : 'SHIFT → MENU (SETUP) → Entrada/Salida → E Mat/S Mat (MathI/MathO).';
+    note = 'Estos pasos usan la plantilla Natural. La función también admite entrada Lineal, con otra sintaxis. Si el resultado aparece como fracción, S↔D (ES/X) o FORMAT → Decimal (CW) muestra el decimal de referencia.';
+  } else if (id === 'numerical-solve') {
+    input = cwModel ? 'Editor de Ecuación → Resolver (Solver).' : 'Ecuación con sintaxis lineal: cerrá los paréntesis.';
+    note = 'En ES PLUS y EX, SOLVE usa procedimientos de entrada lineal; no hace falta cambiar la configuración general de pantalla.';
+  } else if (isDistribution) {
+    input = older ? oldNormal ? 'STAT P/Q/R usa un valor t estandarizado.' : id === 'inverse-normal' ? 'No hay función inversa normal directa.' : 'COMP; evaluá la fórmula del ejemplo.' : 'Editor de parámetros numéricos; MathI/LineI no aplica.';
+    if (older && oldNormal && id === 'normal-right-tail') note = 'Estandarizá z=(x−μ)/σ y usá R(z).';
+  } else if (id === 'complex-arithmetic' || id === 'complex-modulus') {
+    input = 'Formato del resultado: a+bi (rectangular).';
+  } else if (id === 'rectangular-polar') {
+    input = 'Unidad angular: Deg (grados).';
+  } else if (id.startsWith('matrix-') || id.startsWith('vector-') || id === 'linear-system' || id === 'descriptive-statistics') {
+    input = id === 'descriptive-statistics' ? 'Editor de datos 1-Variable.' : 'Editor de matriz, vector o coeficientes; MathI/LineI no aplica.';
+  } else if (id === 'base-conversion') {
+    input = 'Base de entrada: DEC (decimal).';
+  }
+  return { mode, input, note };
+};
+
+export const guides: Guide[] = guideData.map((guide) => ({
+  ...guide,
+  procedures: Object.fromEntries(Object.entries(guide.procedures).map(([family, procedure]) => {
+    const model = family as FamilyId;
+    const explicit = screenStates[guide.id]?.[model] ?? [];
+    const finalScreen = finalScreens[guide.id]?.[model];
+    const steps = procedure.steps.map((guideStep, index) => ({
+      ...guideStep,
+      screen: finalScreen && index === procedure.steps.length - 1
+        ? finalScreen
+        : explicit[index] || guideStep.screen || '',
+    }));
+    if (guide.id === 'numerical-integral' || guide.id === 'numerical-derivative') {
+      const integral = guide.id === 'numerical-integral';
+      steps[0].screenMath = integral
+        ? { kind: 'integral', expression: '□', lower: '□', upper: '□' }
+        : { kind: 'derivative', expression: '□', point: '□' };
+      const screenMath: ScreenMath = integral
+        ? { kind: 'integral', expression: 'x²', lower: '0', upper: '1' }
+        : { kind: 'derivative', expression: 'x³', point: '2' };
+      steps.splice(1, 0, step(
+        integral ? 'Completá x², el límite inferior 0 y el superior 1. Movete entre los campos con las flechas. Todavía no pulsés = ni EXE.' : 'Completá x³ y el punto x = 2. Movete entre los campos con las flechas. Todavía no pulsés = ni EXE.',
+        [...(model === 'es-plus' ? ['key-alpha', 'key-right-paren'] : ['key-x']), integral ? 'key-square' : 'key-power', ...(integral ? ['key-0', 'key-1'] : ['key-3', 'key-2'])],
+        integral ? '∫₀¹ x² dx' : 'd/dx(x³) en x=2',
+        screenMath,
+      ));
+      steps[2].text = (model === 'classwiz-cw' ? 'Pulsá EXE para calcular.' : 'Pulsá = para calcular.') + ' Si aparece una fracción, cambiá a decimal con ' + (model === 'classwiz-cw' ? 'FORMAT → Decimal.' : 'S↔D.');
+    }
+    if (steps.some(({ screen }) => !screen)) throw new Error(`Missing LCD state for ${guide.id} (${model})`);
+    return [model, { ...procedure, setup: setupFor(guide.id, model), steps }];
+  })) as Record<FamilyId, Procedure>,
+}));
