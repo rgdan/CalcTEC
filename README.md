@@ -13,14 +13,16 @@ npm ci
 npm run dev
 ```
 
-React y TypeScript con Vite, CSS, KaTeX y SVG originales. No usa servicios externos durante la navegación. Las preferencias de calculadora y apariencia se guardan en localStorage; si está bloqueado, funcionan durante la visita.
+React y TypeScript con Vite, CSS, KaTeX, Three.js y GSAP. Los modelos 3D tienen carcasas extruidas y teclas individuales con las etiquetas de los SVG originales. Se renderizan cuando cambia la vista, con resolución limitada y recursos liberados al salir. Con movimiento reducido o sin WebGL se muestran los SVG. La fuente Instrument Sans se aloja localmente con su licencia OFL. No usa servicios externos durante la navegación.
 
 ```sh
 npm run build
 npm run preview
 ```
 
-El build verifica TypeScript y genera `dist/`. La notación matemática se carga al abrir una guía. Los enlaces con hash permiten abrir y recargar guías sin reglas de servidor: `#/guia/matrix-determinant`.
+El build verifica TypeScript, convierte las expresiones a HTML y MathML con KaTeX y genera `dist/`. No se descarga el motor de KaTeX al consultar las guías. Three.js se carga aparte de la navegación. Los enlaces con hash permiten abrir y recargar guías sin reglas de servidor: `#/guia/numerical-solve`.
+
+La calculadora y la apariencia se guardan en localStorage; si está bloqueado, funcionan durante la visita. El botón circular del encabezado cambia entre claro y oscuro. Volver al tema que usa el sistema elimina la preferencia manual para seguir los cambios del sistema.
 
 ## Publicación
 
@@ -43,6 +45,6 @@ La configuración sigue la [documentación oficial de workflows de Pages](https:
 
 Antes de publicar una guía, verificá el procedimiento en el manual oficial del modelo, el ejemplo matemático por un método independiente, dimensiones máximas, unidad angular, parámetros y posibles variantes regionales. Registrá enlaces a la sección utilizada. Priorizá los modelos latinoamericanos y distinguí la comprobación documental de una prueba física. Las guías actuales se contrastaron con documentación oficial; no se probaron en equipos físicos.
 
-Probá selección y persistencia, búsqueda con y sin resultados, cambio de modelo desde una guía, enlaces directos sin preferencia guardada, ambos temas y la opción del sistema. Recorré los controles con teclado y comprobá tamaños móviles sin desbordamiento. Verificá que cada `keys` exista en el SVG de su familia y que KaTeX no produzca errores.
+Probá selección y persistencia, búsqueda con y sin resultados, cambio de modelo desde una guía, enlaces directos sin preferencia guardada, ambos temas y el seguimiento de la apariencia del sistema. Recorré los controles con teclado y comprobá tamaños móviles sin desbordamiento. Verificá que cada `keys` exista en el SVG de su familia y que KaTeX no produzca errores.
 
 Mantené cambios pequeños y commits por responsabilidad. Evitá dependencias sin necesidad concreta, contenido duplicado, guías vacías y afirmaciones de compatibilidad sin fuente. No versionés artefactos de compilación, capturas de desarrollo ni scripts temporales de comprobación. Las funciones disponibles y las permitidas en evaluaciones pueden diferir: cada estudiante debe consultar con su docente.
