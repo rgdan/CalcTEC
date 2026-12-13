@@ -48,6 +48,55 @@ const matrixRefs = refs('using_calculation_modes/matrix.html', 'using_calculator
 const vectorRefs = refs('using_calculation_modes/vector_calculations.html', 'using_calculator_apps/vector_calculations.html', 29, 30);
 const distributionRefs = refs('function_calculations/permutation.html', 'using_calculator_apps/distribution_calculations.html', 32, 34);
 
+function classwizMatrix(operation: string, second: boolean): Procedure {
+  const define: ScreenMath = { kind: 'matrix-menu', title: 'Define Matrix', rows: [['1:MatA', '2:MatB'], ['3:MatC', '4:MatD']] };
+  const editorMenu: ScreenMath = { kind: 'matrix-menu', rows: [['1:Define Matrix'], ['2:Edit Matrix'], ['3:Matrix Calc']], page: 1 };
+  const calculateMenu: ScreenMath = { kind: 'matrix-menu', rows: [['1:Define Matrix'], ['2:Edit Matrix'], ['3:MatA', '4:MatB'], ['5:MatC', '6:MatD']], page: 1 };
+  const operations: ScreenMath = { kind: 'matrix-menu', rows: [['1:MatAns'], ['2:Determinant'], ['3:Transposition'], ['4:Identity']], page: 2 };
+  const menuText = (menu: Extract<ScreenMath, { kind: 'matrix-menu' }>) => [menu.title, ...menu.rows.map(row => row.join('  '))].filter(Boolean).join('\n');
+  const menuStep = (text: string, keys: string[], menu: Extract<ScreenMath, { kind: 'matrix-menu' }>) => step(text, keys, menuText(menu), menu);
+  const enterMatrix = (name: string, values: string[][]) => [
+    step(`Elegí ${name === 'MatA' ? '1:MatA' : '2:MatB'}. Primero se pide el número de filas.`, [name === 'MatA' ? 'key-1' : 'key-2'], `${name}\nNumber of Rows?\n\nSelect 1~4`, { kind: 'matrix-dimensions', name, dimension: 'rows' }),
+    step('Pulsá 2 para definir dos filas. Ahora se pide el número de columnas.', ['key-2'], `${name}\nNumber of\nColumns?\nSelect 1~4`, { kind: 'matrix-dimensions', name, dimension: 'columns' }),
+    step('Pulsá 2 para definir dos columnas. Se abre el editor 2×2, con la primera celda seleccionada.', ['key-2'], `${name}=\n[0  0]\n[0  0]\n0`, { kind: 'matrix-editor', name, values: [['0', '0'], ['0', '0']], selected: [0, 0] }),
+    step(`Ingresá ${values.flat().join(', ')} por filas. Pulsá = después de los primeros tres datos; dejá escrito el último, ${values[1][1]}, en la celda inferior derecha.`, values.flat().flatMap((value, index) => index < 3 ? [`key-${value}`, 'key-equals'] : [`key-${value}`]), `${name}=\n[${values[0].join('  ')}]\n[${values[1].join('  ')}]\n${values[1][1]}`, { kind: 'matrix-editor', name, values, selected: [1, 1] }),
+  ];
+  const expression = operation === 'det(MatA)' ? 'Det(MatA)' : operation === 'MatA⁻¹' ? operation : operation === 'Trn(MatA)' ? operation : 'MatA×MatB';
+  const steps: GuideStep[] = [
+    menuStep('MENU → Matriz (Matrix). Se abre Define Matrix para elegir dónde guardar la matriz.', ['key-menu'], define),
+    ...enterMatrix('MatA', [['1', '2'], ['3', '4']]),
+    ...(second ? [
+      menuStep('Pulsá = para guardar el último elemento de MatA. OPTN abre las opciones del editor.', ['key-equals', 'key-optn'], editorMenu),
+      menuStep('Elegí 1:Define Matrix para crear la segunda matriz.', ['key-1'], define),
+      ...enterMatrix('MatB', [['2', '0'], ['1', '2']]),
+    ] : []),
+    menuStep(`Pulsá = para guardar el último elemento de ${second ? 'MatB' : 'MatA'}. Abrí OPTN: estas son las opciones del editor, no las de cálculo.`, ['key-equals', 'key-optn'], editorMenu),
+    step('Elegí 3:Matrix Calc para salir del editor y entrar a la pantalla de cálculo matricial. AC también permite salir del editor.', ['key-3'], 'Pantalla de cálculo matricial vacía.', { kind: 'blank' }),
+    menuStep('Abrí OPTN de nuevo. En la pantalla de cálculo, MatA y MatB aparecen como 3 y 4.', ['key-optn'], calculateMenu),
+  ];
+  if (operation === 'det(MatA)' || operation === 'Trn(MatA)') {
+    steps.push(
+      menuStep('Pulsá ▼ para ver las operaciones matriciales.', ['key-down'], operations),
+      step(`Elegí ${operation === 'det(MatA)' ? '2:Determinant' : '3:Transposition'}. Se inserta ${operation === 'det(MatA)' ? 'Det(' : 'Trn('}; todavía falta indicar la matriz.`, [operation === 'det(MatA)' ? 'key-2' : 'key-3'], operation === 'det(MatA)' ? 'Det(' : 'Trn(', { kind: 'matrix-expression', expression: operation === 'det(MatA)' ? 'Det(' : 'Trn(' }),
+      menuStep('Abrí OPTN para insertar la matriz guardada.', ['key-optn'], calculateMenu),
+      step(`Elegí 3:MatA y cerrá el paréntesis con ). La expresión completa es ${expression}.`, ['key-3', 'key-right-paren'], expression, { kind: 'matrix-expression', expression }),
+    );
+  } else {
+    steps.push(step('Elegí 3:MatA para insertar la matriz guardada.', ['key-3'], 'MatA', { kind: 'matrix-expression', expression: 'MatA' }));
+    if (second) steps.push(
+      menuStep('Pulsá × y abrí OPTN para insertar la segunda matriz.', ['key-multiply', 'key-optn'], calculateMenu),
+      step('Elegí 4:MatB. Revisá que la expresión sea MatA×MatB, en ese orden.', ['key-4'], expression, { kind: 'matrix-expression', expression }),
+    );
+    else steps.push(step('Pulsá x⁻¹ para aplicar la inversa a MatA.', ['key-reciprocal'], expression, { kind: 'matrix-expression', expression }));
+  }
+  if (operation === 'det(MatA)') steps.push(step('Pulsá =. La pantalla conserva Det(MatA) arriba y muestra el determinante −2 a la derecha, en la línea siguiente.', ['key-equals'], 'Det(MatA)\n−2', { kind: 'matrix-expression', expression, result: '−2' }));
+  else {
+    const values = second ? [['4', '4'], ['10', '8']] : operation === 'MatA⁻¹' ? [['−2', '1'], ['1.5', '−0.5']] : [['1', '3'], ['2', '4']];
+    steps.push(step('Pulsá =. Se abre MatAns con la matriz resultado; el valor de la celda seleccionada también se muestra abajo a la derecha.', ['key-equals'], `MatAns=\n[${values[0].join('  ')}]\n[${values[1].join('  ')}]\n${values[0][0]}`, { kind: 'matrix-editor', name: 'MatAns', values, selected: [0, 0] }));
+  }
+  return proc(steps, 'Pantallas de fx-570EX / fx-991EX. OPTN muestra opciones distintas en el editor y en la pantalla de cálculo. MatA y MatB se insertan desde el menú; no se escriben letra por letra. Máximo 4×4; MatA, MatB, MatC y MatD.');
+}
+
 function matrixProcedures(operation: string, second = false): Record<FamilyId, Procedure> {
   return {
     'es-plus': proc([
@@ -56,12 +105,7 @@ function matrixProcedures(operation: string, second = false): Record<FamilyId, P
       ...(second ? [step('SHIFT → 4 (MATRIX) → Dim → MatB → 2×2. Ingresá 2, 0, 1, 2.', ['key-shift', 'key-4', 'key-equals'], 'MatB\n2  0\n1  2')] : []),
       step(`AC. ${operation === 'det(MatA)' ? 'SHIFT → 4 → det; SHIFT → 4 → MatA; cerrá el paréntesis.' : operation === 'Trn(MatA)' ? 'SHIFT → 4 → Trn; SHIFT → 4 → MatA; cerrá el paréntesis.' : operation === 'MatA⁻¹' ? 'SHIFT → 4 → MatA; pulsá x⁻¹.' : 'SHIFT → 4 → MatA; ×; SHIFT → 4 → MatB.'} Pulsá =.`, operation === 'MatA⁻¹' ? ['key-reciprocal', 'key-equals'] : ['key-equals'], operation),
     ], 'Máximo 3×3; MatA, MatB y MatC. ' + regional),
-    'classwiz-x': proc([
-      step('MENU → Matriz (Matrix) → MatA → 2 filas → 2 columnas.', ['key-menu', 'key-equals'], 'MatA\n0  0\n0  0'),
-      step('Ingresá 1, 2, 3, 4 por filas, con = después de cada elemento.', ['key-1', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-4', 'key-equals'], 'MatA\n1  2\n3  4'),
-      ...(second ? [step('OPTN → Definir matriz → MatB → 2 filas → 2 columnas. Ingresá 2, 0, 1, 2.', ['key-optn', 'key-equals'], 'MatB\n2  0\n1  2')] : []),
-      step(`AC. ${operation === 'det(MatA)' ? 'OPTN → Determinante; OPTN → MatA; cerrá el paréntesis.' : operation === 'Trn(MatA)' ? 'OPTN → Transpuesta; OPTN → MatA; cerrá el paréntesis.' : operation === 'MatA⁻¹' ? 'OPTN → MatA; pulsá x⁻¹.' : 'OPTN → MatA; ×; OPTN → MatB.'} Pulsá =.`, operation === 'MatA⁻¹' ? ['key-reciprocal', 'key-equals'] : ['key-equals'], operation),
-    ], 'Máximo 4×4; cuatro variables matriciales. ' + regional),
+    'classwiz-x': classwizMatrix(operation, second),
     'classwiz-cw': proc([
       step('HOME → Matriz → OK. TOOLS → MatA; definí 2 filas y 2 columnas, y Confirmar.', ['key-home', 'key-tools'], 'MatA\n0  0\n0  0'),
       step('Ingresá 1, 2, 3, 4 por filas con EXE.', ['key-1', 'key-exe', 'key-2', 'key-exe', 'key-3', 'key-exe', 'key-4', 'key-exe'], 'MatA\n1  2\n3  4'),
@@ -505,10 +549,10 @@ const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
 };
 
 const finalScreens: Record<string, Partial<Record<FamilyId, string>>> = {
-  'matrix-determinant': { 'es-plus': '−2', 'classwiz-x': '−2', 'classwiz-cw': '−2' },
-  'matrix-inverse': { 'es-plus': '−2   1\n1.5 −0.5', 'classwiz-x': '−2   1\n1.5 −0.5', 'classwiz-cw': '−2   1\n1.5 −0.5' },
-  'matrix-product': { 'es-plus': '4  4\n10  8', 'classwiz-x': '4  4\n10  8', 'classwiz-cw': '4  4\n10  8' },
-  'matrix-transpose': { 'es-plus': '1  3\n2  4', 'classwiz-x': '1  3\n2  4', 'classwiz-cw': '1  3\n2  4' },
+  'matrix-determinant': { 'es-plus': '−2', 'classwiz-cw': '−2' },
+  'matrix-inverse': { 'es-plus': '−2   1\n1.5 −0.5', 'classwiz-cw': '−2   1\n1.5 −0.5' },
+  'matrix-product': { 'es-plus': '4  4\n10  8', 'classwiz-cw': '4  4\n10  8' },
+  'matrix-transpose': { 'es-plus': '1  3\n2  4', 'classwiz-cw': '1  3\n2  4' },
   'vector-magnitude': { 'es-plus': '√14 ≈ 3.741657387', 'classwiz-x': '√14 ≈ 3.741657387', 'classwiz-cw': '√14 ≈ 3.741657387' },
   'vector-dot': { 'es-plus': '32', 'classwiz-x': '32', 'classwiz-cw': '32' },
   'vector-cross': { 'es-plus': '−3, 6, −3', 'classwiz-x': '−3, 6, −3', 'classwiz-cw': '−3, 6, −3' },
