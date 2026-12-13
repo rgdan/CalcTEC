@@ -129,6 +129,15 @@ export type ScreenMath =
       selected: number;
     }
   | { kind: "distribution-result"; label: "P=" | "XInv="; value: string }
+  | { kind: "matrix-menu"; title?: string; rows: string[][]; page?: 1 | 2 | 3 }
+  | { kind: "matrix-dimensions"; name: string; dimension: "rows" | "columns" }
+  | { kind: "matrix-expression"; expression: string; result?: string }
+  | {
+      kind: "matrix-editor";
+      name: string;
+      values: string[][];
+      selected: [number, number];
+    }
   | {
       kind: "integral";
       expression: string;
