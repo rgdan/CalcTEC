@@ -94,7 +94,7 @@ function vectorProcedures(operation: string, both = false): Record<FamilyId, Pro
 function classwizDistribution(type: string, fields: string, value: string): Procedure {
   const firstPage = ['1:Normal PD', '2:Normal CD', '3:Inverse Normal', '4:Binomial PD'];
   const secondPage = ['1:Binomial CD', '2:Poisson PD', '3:Poisson CD'];
-  const pageTwo = type === 'Binomial CD' || type === 'Poisson PD';
+  const pageTwo = secondPage.some(row => row.slice(2) === type);
   const rows = pageTwo ? secondPage : firstPage;
   const choice = rows.findIndex(row => row.slice(2) === type) + 1;
   const variable = !type.includes('Normal');
@@ -122,7 +122,7 @@ function classwizDistribution(type: string, fields: string, value: string): Proc
 function distributionProcedures(type: string, fields: string, alternative?: string): Record<FamilyId, Procedure> {
   const spanishType: Record<string, string> = {
     'Binomial PD': 'DP Binomial', 'Binomial CD': 'DA Binomial',
-    'Normal CD': 'DA Normal', 'Inverse Normal': 'Normal Inversa', 'Poisson PD': 'DP Poisson',
+    'Normal CD': 'DA Normal', 'Inverse Normal': 'Normal Inversa', 'Poisson PD': 'DP Poisson', 'Poisson CD': 'DA Poisson',
   };
   const selection = `${spanishType[type]} (${type} en inglés)`;
   const parameters = fields.replace('Lower', 'Inf. (Lower)').replace('Upper', 'Sup. (Upper)').replace('Area', 'Área (Area)');
@@ -133,7 +133,7 @@ function distributionProcedures(type: string, fields: string, alternative?: stri
       note: `No hay una aplicación de distribuciones ni una función directa ${type}. ${alternative ? 'La siguiente alternativa evalúa la fórmula del ejemplo.' : 'No se publica una secuencia directa para esta operación.'}`,
       steps: alternative ? [step('MODE → COMP.', ['key-mode']), step(`Ingresá ${alternative}. Usá nCr o ! mediante SHIFT y su leyenda cuando corresponda; cerrá los paréntesis y pulsá =.`, ['key-shift', 'key-equals'], alternative)] : [],
     },
-    'classwiz-x': classwizDistribution(type, fields, ({ 'Binomial PD': '0.3125', 'Binomial CD': '0.5', 'Normal CD': '0.6826894921', 'Inverse Normal': '1.959963985', 'Poisson PD': '0.2240418077' } as Record<string, string>)[type]),
+    'classwiz-x': classwizDistribution(type, fields, ({ 'Binomial PD': '0.3125', 'Binomial CD': '0.5', 'Normal CD': '0.6826894921', 'Inverse Normal': '1.959963985', 'Poisson PD': '0.2240418077', 'Poisson CD': '0.4231900811' } as Record<string, string>)[type]),
     'classwiz-cw': proc([
       step(`HOME → Distribución → ${selection}.`, ['key-home']),
       ...(!type.includes('Normal') ? [step('Elegí Variable.', ['key-exe'])] : []),
@@ -141,6 +141,24 @@ function distributionProcedures(type: string, fields: string, alternative?: stri
       step('Seleccioná Ejecutar y confirmá con OK.', ['key-ok']),
     ], 'La precisión documentada de las distribuciones es de hasta 6 cifras significativas. ' + regional),
   };
+}
+
+function countingProcedures(operator: 'C' | 'P', value: string): Record<FamilyId, Procedure> {
+  return Object.fromEntries((['es-plus', 'classwiz-x', 'classwiz-cw'] as FamilyId[]).map(family => {
+    const cwModel = family === 'classwiz-cw';
+    const older = family === 'es-plus';
+    const expression = `10${operator}3`;
+    const open = older ? 'MODE → COMP' : cwModel ? 'HOME → Calcular' : 'MENU → Calcular';
+    const operation = operator === 'C' ? 'combinaciones' : 'permutaciones';
+    const insert = cwModel
+      ? `CATALOG → Probabilidad → ${operator === 'C' ? 'Combinación(C)' : 'Permutación(P)'}`
+      : `SHIFT → ${operator === 'C' ? '÷ (nCr)' : '× (nPr)'}`;
+    return [family, proc([
+      step(`${open}. Ingresá 10. Si ya estás en Complejos (${older ? 'CMPLX' : 'Complex'}), podés seguir ahí con estos enteros reales.`, [older ? 'key-mode' : cwModel ? 'key-home' : 'key-menu', 'key-1', 'key-0'], '10', { kind: 'expression', expression: '10' }),
+      step(`${insert}. Ingresá 3: la pantalla muestra ${expression}.`, cwModel ? ['key-catalog', 'key-3'] : ['key-shift', operator === 'C' ? 'key-divide' : 'key-multiply', 'key-3'], expression, { kind: 'expression', expression }),
+      step(`Pulsá ${cwModel ? 'EXE' : '='}. La operación queda arriba a la izquierda y el resultado ${value} aparece abajo a la derecha.`, [cwModel ? 'key-exe' : 'key-equals'], `${expression}\n${value}`, { kind: 'expression', expression, result: value }),
+    ], `Para ${operation}, n y r son enteros reales con 0 ≤ r ≤ n. ${operator === 'C' ? 'El orden no importa.' : 'El orden importa.'} ` + regional)];
+  })) as Record<FamilyId, Procedure>;
 }
 
 function calculusProcedures(kind: 'integral' | 'derivative'): Record<FamilyId, Procedure> {
@@ -310,7 +328,29 @@ const guideData: Guide[] = [
         step('Sin salir de STAT, ingresá P(1)−P(−1) usando Distr para insertar cada P(. Cerrá los paréntesis y pulsá =.', ['key-shift', 'key-1', 'key-subtract', 'key-equals'], '0.6826894921'),
       ], 'En ES/LA PLUS, P(t) da el área a la izquierda para la normal estándar. No hay una aplicación ClassWiz Normal CD.'),
     }, references: refs('using_calculation_modes/stat.html', 'using_calculator_apps/distribution_calculations.html', 32, 34),
-    limitations: ['σ es la desviación estándar, no la varianza. P/Q/R de ES PLUS son para la normal estándar; convertí cada límite a z=(x−μ)/σ.'], related: ['inverse-normal', 'numerical-integral'],
+    limitations: ['σ es la desviación estándar, no la varianza. P/Q/R de ES PLUS son para la normal estándar; convertí cada límite a z=(x−μ)/σ.', 'Normal CD también sirve para colas: para P(X<a), usá Lower muy por debajo de μ y Upper=a; para P(X>a), Lower=a y Upper muy por encima de μ. Los valores −999 y 999 solo aproximan infinito cuando quedan suficientemente lejos respecto a σ.'], related: ['normal-left-tail', 'normal-right-tail', 'inverse-normal'],
+  },
+  {
+    id: 'normal-left-tail', title: 'Calcular una cola izquierda normal', topic: 'probabilidad', courses: [...probability, 'estadistica'],
+    keywords: ['normal', 'cola izquierda', 'menor que', '-999', 'P(t)', 'Normal CD'], description: 'Usá Normal CD con un límite inferior muy negativo y el valor pedido como límite superior.',
+    expression: 'X\\sim N(2,1.5^2),\\quad P(X<-1)', result: '\\approx0.02275013195',
+    procedures: {
+      'es-plus': proc([
+        step('MODE → STAT → 1-VAR para usar las funciones de normal estándar.', ['key-mode'], 'STAT\n1-VAR'),
+        step('AC. Calculá (−1−2)÷1.5 con =. El límite estandarizado es z=−2.', ['key-ac', 'key-negative', 'key-1', 'key-subtract', 'key-2', 'key-divide', 'key-1', 'key-decimal', 'key-5', 'key-equals'], '(−1−2)÷1.5\n−2', { kind: 'expression', expression: '(−1−2)÷1.5', result: '−2' }),
+        step('SHIFT → 1 (STAT) → Distr → P(. Ingresá −2, cerrá el paréntesis y pulsá = para obtener el área a la izquierda.', ['key-shift', 'key-1', 'key-negative', 'key-2', 'key-right-paren', 'key-equals'], 'P(−2)\n0.02275013195', { kind: 'expression', expression: 'P(−2)', result: '0.02275013195' }),
+      ], 'P(X<−1)=P((−1−μ)/σ)=P(−2). ES/LA PLUS trabaja con la normal estándar: primero estandarizá.'),
+      'classwiz-x': {
+        ...classwizDistribution('Normal CD', 'Lower = −999; Upper = −1; σ = 1.5; μ = 2', '0.02275013195'),
+        note: '−999 aproxima −∞ en este ejemplo porque queda muy por debajo de μ respecto a σ. También podés usar Lower=μ−100σ, siempre que quede por debajo de Upper. Reemplazá todos los parámetros guardados.',
+      },
+      'classwiz-cw': proc([
+        step('HOME → Distribución → DA Normal (Normal CD).', ['key-home'], 'DA Normal\nInf: □\nSup: □\nμ: □\nσ: □'),
+        step('Ingresá Lower=−999, Upper=−1, σ=1.5 y μ=2 por nombre.', ['key-exe'], 'Lower: −999\nUpper: −1\nσ: 1.5\nμ: 2'),
+        step('Seleccioná Ejecutar y confirmá con OK.', ['key-ok'], 'P = 0.02275013195'),
+      ], '−999 aproxima −∞ solo porque queda suficientemente lejos de μ respecto a σ. El límite inferior debe quedar por debajo de Upper.'),
+    }, references: refs('using_calculation_modes/stat.html', 'using_calculator_apps/distribution_calculations.html', 32, 34),
+    limitations: ['La normal es continua: P(X<a)=P(X≤a). No necesitás restar 1 al límite, como sí puede ocurrir con una distribución discreta.', 'El límite −999 no es universal. Revisá μ y σ antes de usarlo; σ es la desviación estándar, no la varianza.'], related: ['normal-interval', 'normal-right-tail', 'inverse-normal'],
   },
   {
     id: 'normal-right-tail', title: 'Calcular una cola derecha normal', topic: 'probabilidad', courses: [...probability, 'estadistica'],
@@ -337,21 +377,28 @@ const guideData: Guide[] = [
       { title: 'CASIO · ClassWiz CW: cálculo de distribuciones', url: cw + 'using_calculator_apps/distribution_calculations.html' },
       { title: 'CASIO · ClassWiz: límite finito para +∞', url: 'https://www.casio.com/content/dam/casio/global/calculator/scientific-calculators/essential-materials/download/files/Real_Life_Problems_with_fx-991CW.pdf#page=169' },
     ],
-    limitations: ['Comprobación independiente: 1−P(X≤5)=1−P(Z≤2)=1−0.9772498681=0.0227501319. σ es la desviación estándar.'], related: ['normal-interval', 'inverse-normal'],
+    limitations: ['Comprobación independiente: 1−P(X≤5)=1−P(Z≤2)=1−0.9772498681=0.0227501319. σ es la desviación estándar.'], related: ['normal-interval', 'normal-left-tail', 'inverse-normal'],
   },
   {
     id: 'inverse-normal', title: 'Encontrar un cuantil de la normal', topic: 'probabilidad', courses: [...probability, 'estadistica'],
-    keywords: ['normal inversa', 'percentil', 'cuantil', 'inverse'], description: 'Buscá el valor cuya probabilidad acumulada a la izquierda sea 0,975.',
+    keywords: ['normal inversa', 'percentil', 'cuantil', 'inverse', 'estandarizar'], description: 'Buscá el valor cuya probabilidad acumulada a la izquierda sea 0,975. Para una normal no estándar, ingresá su μ y σ o usá la normal estándar y después convertí el cuantil.',
     expression: 'Z\\sim N(0,1),\\quad P(Z\\le z)=0.975', result: 'z\\approx1.959963985',
     procedures: distributionProcedures('Inverse Normal', 'Area = 0.975; σ = 1; μ = 0'), references: distributionRefs,
-    limitations: ['La cola es siempre la izquierda en los modelos documentados. ES PLUS no ofrece inversa normal directa; consultá una tabla normal o una herramienta autorizada para el cuantil.'], related: ['normal-interval'],
+    limitations: ['Para X∼N(μ,σ²), podés ingresar μ y σ directamente en Inverse Normal. Si preferís trabajar con Z∼N(0,1), los valores de X se estandarizan con z=(x−μ)/σ; obtené el cuantil z usando μ=0 y σ=1 y volvé a la escala original con x=μ+σz. La probabilidad Area no se estandariza.', 'Ejemplo: para μ=10, σ=2 y Area=0.975, z≈1.959963985 da x=10+2z≈13.91992797. Usá σ=2, no la varianza 4.', 'La cola es siempre la izquierda en los modelos documentados. Si te dan P(X>x)=p, ingresá Area=1−p.', 'ES PLUS no ofrece inversa normal directa; consultá una tabla normal o una herramienta autorizada para el cuantil.'], related: ['normal-interval', 'normal-left-tail', 'normal-right-tail'],
   },
   {
     id: 'poisson-probability', title: 'Calcular una probabilidad de Poisson', topic: 'probabilidad', courses: probability,
     keywords: ['poisson', 'lambda', 'PD', 'eventos'], description: 'Calculá la probabilidad de observar exactamente dos eventos si la media del intervalo es tres.',
     expression: 'X\\sim\\operatorname{Pois}(3),\\quad P(X=2)=\\frac{e^{-3}3^2}{2!}', result: '\\approx0.2240418077',
     procedures: distributionProcedures('Poisson PD', 'x = 2; λ = 3', 'e^(−3) × 3^2 ÷ 2!'), references: distributionRefs,
-    limitations: ['λ es la media para el mismo intervalo que se está contando. x debe ser un entero no negativo. Para la acumulada, ClassWiz ofrece Poisson CD.'], related: ['binomial-probability'],
+    limitations: ['λ es la media para el mismo intervalo que se está contando. x debe ser un entero no negativo. Para la acumulada, ClassWiz ofrece Poisson CD.'], related: ['poisson-cumulative', 'binomial-probability'],
+  },
+  {
+    id: 'poisson-cumulative', title: 'Calcular una Poisson acumulada', topic: 'probabilidad', courses: probability,
+    keywords: ['poisson', 'lambda', 'CD', 'acumulada', 'a lo sumo', 'eventos'], description: 'Calculá la probabilidad de observar a lo sumo dos eventos cuando la media del intervalo es tres.',
+    expression: 'X\\sim\\operatorname{Pois}(3),\\quad P(X\\le2)=\\sum_{k=0}^{2}\\frac{e^{-3}3^k}{k!}', result: '\\approx0.4231900811',
+    procedures: distributionProcedures('Poisson CD', 'x = 2; λ = 3', 'e^(−3) × (1 + 3 + 3^2 ÷ 2!)'), references: distributionRefs,
+    limitations: ['Poisson CD devuelve P(X≤x), incluyendo x. Para P(X>2), calculá 1−CD(2); para P(X≥2), 1−CD(1). Para P(X<2), usá CD(1).', 'λ debe ser positiva y corresponder al mismo intervalo de tiempo, área o volumen que se está contando. x es un entero no negativo. La fórmula ES PLUS suma solo los tres términos de este ejemplo.'], related: ['poisson-probability', 'binomial-cumulative'],
   },
   {
     id: 'descriptive-statistics', title: 'Obtener media y desviaciones estándar', topic: 'estadistica', courses: statistics,
@@ -405,12 +452,15 @@ const guideData: Guide[] = [
     id: 'combinations', title: 'Calcular combinaciones', topic: 'probabilidad', courses: probability,
     keywords: ['combinacion', 'nCr', 'conteo', 'factorial'], description: 'Contá selecciones sin repetición cuando el orden no importa.',
     expression: '\\binom{10}{3}=\\frac{10!}{3!7!}', result: '120',
-    procedures: {
-      'es-plus': proc([step('MODE → COMP. Ingresá 10.', ['key-mode', 'key-1', 'key-0']), step('SHIFT → ÷ (nCr), ingresá 3 y pulsá =.', ['key-shift', 'key-divide', 'key-3', 'key-equals'], '10 nCr 3 = 120')], regional),
-      'classwiz-x': proc([step('MENU → Calcular. Ingresá 10.', ['key-menu', 'key-1', 'key-0']), step('SHIFT → ÷ (nCr), ingresá 3 y pulsá =.', ['key-shift', 'key-divide', 'key-3', 'key-equals'], '120')], regional),
-      'classwiz-cw': proc([step('HOME → Calcular. Ingresá 10.', ['key-home', 'key-1', 'key-0']), step('CATALOG → Probabilidad → Combinación(C). Ingresá 3 y EXE.', ['key-catalog', 'key-3', 'key-exe'], '120')], regional),
-    }, references: refs('function_calculations/permutation.html', 'advanced_calculations/probability.html', 17, 18),
-    limitations: ['Usá enteros 0 ≤ r ≤ n. Si el orden importa, corresponde nPr. Los valores grandes pueden superar el rango de cálculo.'], related: ['binomial-probability'],
+    procedures: countingProcedures('C', '120'), references: refs('function_calculations/permutation.html', 'advanced_calculations/probability.html', 17, 18),
+    limitations: ['Usá enteros 0 ≤ r ≤ n, sin repetición. Si el orden importa, corresponde nPr. Los valores grandes pueden superar el rango de cálculo.'], related: ['permutations', 'binomial-probability'],
+  },
+  {
+    id: 'permutations', title: 'Calcular permutaciones', topic: 'probabilidad', courses: probability,
+    keywords: ['permutacion', 'nPr', 'orden', 'arreglos', 'conteo', 'factorial'], description: 'Contá selecciones sin repetición cuando el orden sí importa.',
+    expression: '{}_{10}P_3=\\frac{10!}{(10-3)!}', result: '720',
+    procedures: countingProcedures('P', '720'), references: refs('function_calculations/permutation.html', 'advanced_calculations/probability.html', 17, 18),
+    limitations: ['Usá enteros 0 ≤ r ≤ n. 10P3 cuenta ternas ordenadas de diez elementos distintos, sin repetir elementos.', 'Si el orden no importa, usá combinaciones: 10C3=120.'], related: ['combinations', 'binomial-probability'],
   },
   {
     id: 'numerical-solve', title: 'Resolver una ecuación con SOLVE', topic: 'ecuaciones', courses: ['matematica-general', ...calculus],
@@ -446,12 +496,12 @@ const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
   'normal-interval': { 'es-plus': ['X\n1\n2\n3', 'P(−1) = 0.158655254', '0.6826894921'], 'classwiz-cw': ['DA Normal\nInf: □\nSup: □\nμ: □\nσ: □', 'Lower=−1 Upper=1\nσ=1  μ=0', 'P = 0.6826894921'] },
   'inverse-normal': { 'es-plus': [], 'classwiz-cw': ['Distribución\nNormal Inversa', 'Área=.975 σ=1\nμ=0', 'xInv = 1.959963985'] },
   'poisson-probability': { 'es-plus': ['▮', '0.2240418077'], 'classwiz-cw': ['Distribución\nDP Poisson', 'x: Variable', 'x=2  λ=3', 'P = 0.2240418077'] },
+  'poisson-cumulative': { 'es-plus': ['▮', '0.4231900811'], 'classwiz-cw': ['Distribución\nDA Poisson', 'x: Variable', 'x=2  λ=3', 'P = 0.4231900811'] },
   'descriptive-statistics': {
     'es-plus': ['X\n1\n2\n3', 'X: 2, 4, 6', 'sx = 2'],
     'classwiz-x': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
     'classwiz-cw': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
   },
-  'combinations': { 'es-plus': ['10', '120'], 'classwiz-x': ['10', '120'], 'classwiz-cw': ['10', '120'] },
 };
 
 const finalScreens: Record<string, Partial<Record<FamilyId, string>>> = {
@@ -469,8 +519,8 @@ const finalScreens: Record<string, Partial<Record<FamilyId, string>>> = {
 const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
   const older = family === 'es-plus';
   const cwModel = family === 'classwiz-cw';
-  const isDistribution = id === 'normal-interval' || id === 'normal-right-tail' || id === 'inverse-normal' || id.startsWith('binomial-') || id === 'poisson-probability';
-  const oldNormal = id === 'normal-interval' || id === 'normal-right-tail';
+  const isDistribution = id === 'normal-interval' || id === 'normal-left-tail' || id === 'normal-right-tail' || id === 'inverse-normal' || id.startsWith('binomial-') || id.startsWith('poisson-');
+  const oldNormal = id === 'normal-interval' || id === 'normal-left-tail' || id === 'normal-right-tail';
   const paths: Record<string, Record<FamilyId, string>> = {
     calculate: { 'es-plus': 'MODE → COMP', 'classwiz-x': 'MENU → Calcular', 'classwiz-cw': 'HOME → Calcular' },
     matrix: { 'es-plus': 'MODE → MATRIX', 'classwiz-x': 'MENU → Matriz', 'classwiz-cw': 'HOME → Matriz' },
@@ -491,9 +541,11 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
   else if (isDistribution) {
     const types: Record<string, [string, string]> = {
       'normal-interval': ['Normal CD', 'DA Normal'],
+      'normal-left-tail': ['Normal CD', 'DA Normal'],
       'normal-right-tail': ['Normal CD', 'DA Normal'],
       'inverse-normal': ['Inverse Normal', 'Normal Inversa'],
       'poisson-probability': ['Poisson PD', 'DP Poisson'],
+      'poisson-cumulative': ['Poisson CD', 'DA Poisson'],
       'binomial-cumulative': ['Binomial CD', 'DA Binomial'],
       'binomial-probability': ['Binomial PD', 'DP Binomial'],
     };
@@ -505,6 +557,10 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
   }
   let input = older ? 'MthIO (Natural) o LineIO; ambos admitidos.' : cwModel ? 'MathI/MathO (E Mat/S Mat).' : 'MathI/MathO (E Mat/S Mat).';
   let note: string | undefined;
+  if (id === 'combinations' || id === 'permutations') {
+    mode = `${paths.calculate[family]} o ${paths.complex[family]}`;
+    note = 'Las operaciones de conteo usan enteros reales, aunque estés en el modo Complejos.';
+  }
   if (id === 'numerical-integral' || id === 'numerical-derivative') {
     input = older ? 'SHIFT → MODE (SETUP) → MthIO (Natural).' : cwModel ? 'CONFIG (SETTINGS) → Ajustes de Calc → Entrada/Salida → E Mat/S Mat (MathI/MathO).' : 'SHIFT → MENU (SETUP) → Entrada/Salida → E Mat/S Mat (MathI/MathO).';
     note = 'Estos pasos usan entrada Natural y salida matemática. La función también admite entrada Lineal, con otra sintaxis.';
@@ -514,6 +570,7 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
   } else if (isDistribution) {
     input = older ? oldNormal ? 'STAT P/Q/R usa un valor t estandarizado.' : id === 'inverse-normal' ? 'No hay función inversa normal directa.' : 'COMP; evaluá la fórmula del ejemplo.' : 'Editor de parámetros numéricos; MathI/LineI no aplica.';
     if (older && oldNormal && id === 'normal-right-tail') note = 'Estandarizá z=(x−μ)/σ y usá R(z).';
+    if (older && oldNormal && id === 'normal-left-tail') note = 'Estandarizá z=(x−μ)/σ y usá P(z).';
   } else if (id === 'complex-arithmetic' || id === 'complex-modulus') {
     input = 'Formato del resultado: a+bi (rectangular).';
   } else if (id === 'rectangular-polar') {
