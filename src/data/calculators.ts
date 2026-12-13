@@ -120,6 +120,15 @@ export type ScreenResult = string | { numerator: string; denominator: string };
 export type ScreenMath =
   | { kind: "blank" }
   | { kind: "expression"; expression: string; result?: ScreenResult }
+  | { kind: "base-n"; base: "DEC"; expression?: string; result?: ScreenResult }
+  | { kind: "distribution-menu"; rows: string[]; page?: 1 | 2 }
+  | {
+      kind: "distribution-editor";
+      title: string;
+      fields: { label: string; value: string }[];
+      selected: number;
+    }
+  | { kind: "distribution-result"; label: "P=" | "XInv="; value: string }
   | {
       kind: "integral";
       expression: string;
