@@ -91,6 +91,34 @@ function vectorProcedures(operation: string, both = false): Record<FamilyId, Pro
   };
 }
 
+function classwizDistribution(type: string, fields: string, value: string): Procedure {
+  const firstPage = ['1:Normal PD', '2:Normal CD', '3:Inverse Normal', '4:Binomial PD'];
+  const secondPage = ['1:Binomial CD', '2:Poisson PD', '3:Poisson CD'];
+  const pageTwo = type === 'Binomial CD' || type === 'Poisson PD';
+  const rows = pageTwo ? secondPage : firstPage;
+  const choice = rows.findIndex(row => row.slice(2) === type) + 1;
+  const variable = !type.includes('Normal');
+  const parameters = fields.split('; ').map(field => {
+    const [label, value] = field.split(' = ');
+    return { label, value };
+  });
+  const editor = (filled: boolean): ScreenMath => ({
+    kind: 'distribution-editor', title: type,
+    fields: parameters.map(({ label, value }) => ({ label, value: filled ? value : '0' })),
+    selected: filled ? parameters.length - 1 : 0,
+  });
+  const editorText = (filled: boolean) => `${type}\n${parameters.map(({ label, value }) => `${label}:${filled ? value : '0'}`).join('\n')}`;
+  const resultLabel = type === 'Inverse Normal' ? 'XInv=' : 'P=';
+  return proc([
+    step('MENU → Distribución (Distribution). Se abre la primera página de funciones.', ['key-menu'], firstPage.join('\n'), { kind: 'distribution-menu', rows: firstPage, page: 1 }),
+    ...(pageTwo ? [step('Pulsá ▼ para ver la segunda página. La numeración vuelve a empezar en 1.', ['key-down'], secondPage.join('\n'), { kind: 'distribution-menu', rows: secondPage, page: 2 })] : []),
+    step(`Elegí ${choice}:${type}.`, [`key-${choice}`], variable ? '1:List\n2:Variable' : editorText(false), variable ? { kind: 'distribution-menu', rows: ['1:List', '2:Variable'] } : editor(false)),
+    ...(variable ? [step('Elegí 2:Variable para calcular con un solo valor de x.', ['key-2'], editorText(false), editor(false))] : []),
+    step(`Ingresá ${fields}. Confirmá con = para avanzar entre campos; dejá escrito el último dato, sin pulsar = todavía.`, ['key-equals'], editorText(true), editor(true)),
+    step(`Confirmá el último dato con =. Pulsá = una vez más para obtener ${type === 'Inverse Normal' ? 'el cuantil' : 'la probabilidad'}.`, ['key-equals', 'key-equals'], `${resultLabel}\n${value}`, { kind: 'distribution-result', label: resultLabel, value }),
+  ], 'Pantallas de fx-570EX / fx-991EX. Los ceros ilustran los datos iniciales; si aparecen valores guardados, reemplazalos todos. En LA X los nombres pueden aparecer en español.');
+}
+
 function distributionProcedures(type: string, fields: string, alternative?: string): Record<FamilyId, Procedure> {
   const spanishType: Record<string, string> = {
     'Binomial PD': 'DP Binomial', 'Binomial CD': 'DA Binomial',
@@ -105,12 +133,7 @@ function distributionProcedures(type: string, fields: string, alternative?: stri
       note: `No hay una aplicación de distribuciones ni una función directa ${type}. ${alternative ? 'La siguiente alternativa evalúa la fórmula del ejemplo.' : 'No se publica una secuencia directa para esta operación.'}`,
       steps: alternative ? [step('MODE → COMP.', ['key-mode']), step(`Ingresá ${alternative}. Usá nCr o ! mediante SHIFT y su leyenda cuando corresponda; cerrá los paréntesis y pulsá =.`, ['key-shift', 'key-equals'], alternative)] : [],
     },
-    'classwiz-x': proc([
-      step(`MENU → Distribución (Distribution) → ${selection}.`, ['key-menu']),
-      ...(!type.includes('Normal') ? [step('Elegí Variable para introducir un solo valor de x.', ['key-equals'])] : []),
-      step(`Completá cada campo por su nombre: ${parameters}. Confirmá cada dato con =.`, ['key-equals'], fields),
-      step('Pulsá = para obtener la probabilidad o el cuantil.', ['key-equals']),
-    ], 'El orden de los parámetros puede variar: seguí sus nombres. ' + regional),
+    'classwiz-x': classwizDistribution(type, fields, ({ 'Binomial PD': '0.3125', 'Binomial CD': '0.5', 'Normal CD': '0.6826894921', 'Inverse Normal': '1.959963985', 'Poisson PD': '0.2240418077' } as Record<string, string>)[type]),
     'classwiz-cw': proc([
       step(`HOME → Distribución → ${selection}.`, ['key-home']),
       ...(!type.includes('Normal') ? [step('Elegí Variable.', ['key-exe'])] : []),
@@ -299,11 +322,10 @@ const guideData: Guide[] = [
         step('AC. Calculá (5−2)÷1.5 y pulsá = para estandarizar el límite. El resultado es z = 2.', ['key-ac', 'key-5', 'key-subtract', 'key-2', 'key-divide', 'key-1', 'key-decimal', 'key-5', 'key-equals'], '2'),
         step('SHIFT → 1 (STAT) → Distr → R(. Ingresá 2, cerrá el paréntesis y pulsá =: es el área a la derecha de z = 2.', ['key-shift', 'key-1', 'key-2', 'key-equals'], 'R(2) = 0.02275013195'),
       ], 'P(X>5)=R((5−μ)/σ)=R(2). ES/LA PLUS dispone de P/Q/R en STAT para la normal estándar.'),
-      'classwiz-x': proc([
-        step('MENU → Distribución → Normal CD.', ['key-menu'], 'Normal CD\nLower: □\nUpper: □\nσ: □\nμ: □'),
-        step('Ingresá Lower=5, Upper=999, σ=1.5 y μ=2 por nombre.', ['key-equals'], 'Lower: 5\nUpper: 999\nσ: 1.5\nμ: 2'),
-        step('Pulsá = para obtener P(X>5).', ['key-equals'], 'P = 0.02275013195'),
-      ], '999 aproxima +∞ en este ejemplo porque queda a muchísimas desviaciones estándar de μ. Podés usar Upper=μ+100σ si queda por encima de Lower. El límite debe estar muy por encima de μ respecto a σ; Casio usa 100 para la normal estándar.'),
+      'classwiz-x': {
+        ...classwizDistribution('Normal CD', 'Lower = 5; Upper = 999; σ = 1.5; μ = 2', '0.02275013195'),
+        note: '999 aproxima +∞ en este ejemplo porque queda a muchísimas desviaciones estándar de μ. Podés usar Upper=μ+100σ si queda por encima de Lower. Reemplazá todos los parámetros guardados.',
+      },
       'classwiz-cw': proc([
         step('HOME → Distribución → DA Normal (Normal CD).', ['key-home'], 'DA Normal\nInf: □\nSup: □\nμ: □\nσ: □'),
         step('Ingresá Lower=5, Upper=999, σ=1.5 y μ=2 por nombre.', ['key-exe'], 'Lower: 5\nUpper: 999\nσ: 1.5\nμ: 2'),
@@ -367,9 +389,9 @@ const guideData: Guide[] = [
         step('Ahora calculá 17 − 5 × 3 con =. El resultado 2 es el residuo de dividir 17 entre 5.', ['key-1', 'key-7', 'key-subtract', 'key-5', 'key-multiply', 'key-3', 'key-equals'], '17−5×3\n2', { kind: 'expression', expression: '17−5×3', result: '2' }),
       ], regional),
       'classwiz-x': proc([
-        step('MENU → Base-N. Seleccioná DEC para trabajar en decimal.', ['key-menu'], 'Base-N, decimal.', { kind: 'blank' }),
-        step('Calculá 17 ÷ 5 con =. Base-N descarta la parte fraccionaria: el cociente entero es 3.', ['key-1', 'key-7', 'key-divide', 'key-5', 'key-equals'], '17÷5\n3', { kind: 'expression', expression: '17÷5', result: '3' }),
-        step('Ahora calculá 17 − 5 × 3 con =. El resultado 2 es el residuo de dividir 17 entre 5.', ['key-1', 'key-7', 'key-subtract', 'key-5', 'key-multiply', 'key-3', 'key-equals'], '17−5×3\n2', { kind: 'expression', expression: '17−5×3', result: '2' }),
+        step('MENU → Base-N. Seleccioná DEC para trabajar en decimal.', ['key-menu'], '[DEC]', { kind: 'base-n', base: 'DEC' }),
+        step('Calculá 17 ÷ 5 con =. Base-N descarta la parte fraccionaria: el cociente entero es 3.', ['key-1', 'key-7', 'key-divide', 'key-5', 'key-equals'], '[DEC]\n17÷5\n3', { kind: 'base-n', base: 'DEC', expression: '17÷5', result: '3' }),
+        step('Ahora calculá 17 − 5 × 3 con =. El resultado 2 es el residuo de dividir 17 entre 5.', ['key-1', 'key-7', 'key-subtract', 'key-5', 'key-multiply', 'key-3', 'key-equals'], '[DEC]\n17−5×3\n2', { kind: 'base-n', base: 'DEC', expression: '17−5×3', result: '2' }),
       ], regional),
       'classwiz-cw': proc([
         step('HOME → Base-N. Usá FORMAT para seleccionar Decimal.', ['key-home', 'key-format'], 'Base-N, decimal.', { kind: 'blank' }),
@@ -415,17 +437,15 @@ const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
   'rectangular-polar': { 'es-plus': ['COMP · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-x': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-cw': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'] },
   'binomial-probability': {
     'es-plus': ['▮', '0.3125'],
-    'classwiz-x': ['Distribution\nBinomial PD', 'x data: Variable', 'x=2  N=5\np=0.5', 'P = 0.3125'],
     'classwiz-cw': ['Distribución\nDP Binomial', 'x: Variable', 'x=2  N=5\np=0.5', 'P = 0.3125'],
   },
   'binomial-cumulative': {
     'es-plus': ['▮', '0.5'],
-    'classwiz-x': ['Distribution\nBinomial CD', 'x data: Variable', 'x=2  N=5\np=0.5', 'P = 0.5'],
     'classwiz-cw': ['Distribución\nDA Binomial', 'x: Variable', 'x=2  N=5\np=0.5', 'P = 0.5'],
   },
-  'normal-interval': { 'es-plus': ['X\n1\n2\n3', 'P(−1) = 0.158655254', '0.6826894921'], 'classwiz-x': ['Normal CD\nLower: □\nUpper: □\nσ: □\nμ: □', 'Lower=−1 Upper=1\nσ=1  μ=0', 'P = 0.6826894921'], 'classwiz-cw': ['DA Normal\nInf: □\nSup: □\nμ: □\nσ: □', 'Lower=−1 Upper=1\nσ=1  μ=0', 'P = 0.6826894921'] },
-  'inverse-normal': { 'es-plus': [], 'classwiz-x': ['Distribution\nInverse Normal', 'Area=.975 σ=1\nμ=0', 'xInv = 1.959963985'], 'classwiz-cw': ['Distribución\nNormal Inversa', 'Área=.975 σ=1\nμ=0', 'xInv = 1.959963985'] },
-  'poisson-probability': { 'es-plus': ['▮', '0.2240418077'], 'classwiz-x': ['Distribution\nPoisson PD', 'x data: Variable', 'x=2  λ=3', 'P = 0.2240418077'], 'classwiz-cw': ['Distribución\nDP Poisson', 'x: Variable', 'x=2  λ=3', 'P = 0.2240418077'] },
+  'normal-interval': { 'es-plus': ['X\n1\n2\n3', 'P(−1) = 0.158655254', '0.6826894921'], 'classwiz-cw': ['DA Normal\nInf: □\nSup: □\nμ: □\nσ: □', 'Lower=−1 Upper=1\nσ=1  μ=0', 'P = 0.6826894921'] },
+  'inverse-normal': { 'es-plus': [], 'classwiz-cw': ['Distribución\nNormal Inversa', 'Área=.975 σ=1\nμ=0', 'xInv = 1.959963985'] },
+  'poisson-probability': { 'es-plus': ['▮', '0.2240418077'], 'classwiz-cw': ['Distribución\nDP Poisson', 'x: Variable', 'x=2  λ=3', 'P = 0.2240418077'] },
   'descriptive-statistics': {
     'es-plus': ['X\n1\n2\n3', 'X: 2, 4, 6', 'sx = 2'],
     'classwiz-x': ['X\n1  2\n2  4\n3  6', 'x̄ = 4\nσx = 1.632993162\nsx = 2'],
@@ -442,8 +462,8 @@ const finalScreens: Record<string, Partial<Record<FamilyId, string>>> = {
   'vector-magnitude': { 'es-plus': '√14 ≈ 3.741657387', 'classwiz-x': '√14 ≈ 3.741657387', 'classwiz-cw': '√14 ≈ 3.741657387' },
   'vector-dot': { 'es-plus': '32', 'classwiz-x': '32', 'classwiz-cw': '32' },
   'vector-cross': { 'es-plus': '−3, 6, −3', 'classwiz-x': '−3, 6, −3', 'classwiz-cw': '−3, 6, −3' },
-  'normal-interval': { 'es-plus': '0.6826894921', 'classwiz-x': 'P = 0.6826894921', 'classwiz-cw': 'P = 0.6826894921' },
-  'normal-right-tail': { 'es-plus': '0.02275013195', 'classwiz-x': '0.02275013195', 'classwiz-cw': '0.02275013195' },
+  'normal-interval': { 'es-plus': '0.6826894921', 'classwiz-cw': 'P = 0.6826894921' },
+  'normal-right-tail': { 'es-plus': '0.02275013195', 'classwiz-cw': '0.02275013195' },
 };
 
 const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
@@ -514,7 +534,7 @@ export const guides: Guide[] = guideData.map((guide) => ({
     const finalScreen = finalScreens[guide.id]?.[model];
     const steps = procedure.steps.map((guideStep, index) => ({
       ...guideStep,
-      screen: finalScreen && index === procedure.steps.length - 1
+      screen: guideStep.screenMath ? guideStep.screen : finalScreen && index === procedure.steps.length - 1
         ? finalScreen
         : explicit[index] || guideStep.screen || '',
     }));
