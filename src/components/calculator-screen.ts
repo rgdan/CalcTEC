@@ -32,6 +32,24 @@ function field(value: string, x: number, y: number, size: number) {
     : text(value, x, y, size);
 }
 
+function complexText(
+  value: string,
+  x: number,
+  y: number,
+  size = 20,
+  anchor = "start",
+) {
+  const content = value
+    .split("i")
+    .map(escapeXml)
+    .join('<tspan font-style="italic">i</tspan>');
+  return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${ink}">${content}</text>`;
+}
+
+function complexResult(value?: string) {
+  return value ? complexText(value, 251, 184, 20, "end") : "";
+}
+
 function result(value?: ScreenResult) {
   if (!value) return "";
   if (typeof value === "string") return text(value, 251, 184, 18, "end");
@@ -51,6 +69,36 @@ function mathContent(screen: ScreenMath, background: string, family: string) {
       return "";
     case "expression":
       return text(screen.expression, 49, 130, 20) + result(screen.result);
+    case "complex-expression":
+      return (
+        complexText(screen.expression, 43, 125) + complexResult(screen.result)
+      );
+    case "complex-absolute": {
+      const width =
+        screen.expression === "□" ? 20 : screen.expression.length * 12;
+      return (
+        `<path d="M49 108v30M${61 + width} 108v30" fill="none" stroke="${ink}" stroke-width="1.25"/>` +
+        (screen.expression === "□"
+          ? field("□", 57, 130, 20)
+          : complexText(screen.expression, 57, 130)) +
+        complexResult(screen.result)
+      );
+    }
+    case "complex-power":
+      return (
+        complexText("i", 43, 130) +
+        text(screen.exponent, 56, 118, 12) +
+        complexResult(screen.result)
+      );
+    case "imaginary-root": {
+      const width = screen.radicand === "□" ? 20 : screen.radicand.length * 12;
+      return (
+        `<path d="M49 124l5-3 5 13 7-26h${width + 6}" fill="none" stroke="${ink}" stroke-width="1.25"/>` +
+        field(screen.radicand, 69, 130, 20) +
+        (screen.multiplyByI ? complexText("×i", 77 + width, 130) : "") +
+        complexResult(screen.result)
+      );
+    }
     case "base-n":
       return (
         text(`[${screen.base}]`, 49, 125, 20) +

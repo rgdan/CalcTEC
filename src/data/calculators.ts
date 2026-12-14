@@ -74,7 +74,7 @@ export const keyLabels: Record<string, string> = {
   "key-tan": "tan",
   "key-rcl": "RCL",
   "key-sto": "STO",
-  "key-eng": "ENG",
+  "key-eng": "ENG (i)",
   "key-left-paren": "(",
   "key-right-paren": ")",
   "key-sd": "S⇔D",
@@ -120,6 +120,15 @@ export type ScreenResult = string | { numerator: string; denominator: string };
 export type ScreenMath =
   | { kind: "blank" }
   | { kind: "expression"; expression: string; result?: ScreenResult }
+  | { kind: "complex-expression"; expression: string; result?: string }
+  | { kind: "complex-absolute"; expression: string; result?: string }
+  | { kind: "complex-power"; exponent: string; result?: string }
+  | {
+      kind: "imaginary-root";
+      radicand: string;
+      multiplyByI?: boolean;
+      result?: string;
+    }
   | { kind: "base-n"; base: "DEC"; expression?: string; result?: ScreenResult }
   | { kind: "distribution-menu"; rows: string[]; page?: 1 | 2 }
   | {
