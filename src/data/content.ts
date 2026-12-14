@@ -48,6 +48,30 @@ const matrixRefs = refs('using_calculation_modes/matrix.html', 'using_calculator
 const vectorRefs = refs('using_calculation_modes/vector_calculations.html', 'using_calculator_apps/vector_calculations.html', 29, 30);
 const distributionRefs = refs('function_calculations/permutation.html', 'using_calculator_apps/distribution_calculations.html', 32, 34);
 
+function complexProcedures(kind: 'multiply' | 'modulus' | 'power' | 'root'): Record<FamilyId, Procedure> {
+  return Object.fromEntries((['es-plus', 'classwiz-x', 'classwiz-cw'] as FamilyId[]).map(family => {
+    const cw = family === 'classwiz-cw';
+    const older = family === 'es-plus';
+    const imaginary = cw ? ['key-shift', 'key-9'] : ['key-eng'];
+    const iText = cw ? 'SHIFT → 9 introduce i.' : 'ENG introduce i directamente, sin SHIFT.';
+    const evaluate = cw ? 'key-exe' : 'key-equals';
+    const confirm = cw ? 'EXE' : '=';
+    const steps = [step(cw ? 'HOME → Complejos → OK. Pulsá AC para empezar una expresión.' : older ? 'MODE → CMPLX. Pulsá AC para empezar una expresión.' : 'MENU → Complejos. Pulsá AC para empezar una expresión.', cw ? ['key-home', 'key-ok', 'key-ac'] : [older ? 'key-mode' : 'key-menu', 'key-2', 'key-ac'], 'Pantalla de Complejos vacía.', { kind: 'blank' })];
+    if (kind === 'multiply') {
+      const expression = '(2+3i)×(1−2i)';
+      steps.push(step(`Ingresá ${expression}, incluyendo los paréntesis. ${iText} Usá la resta entre 1 y 2i.`, ['key-left-paren', 'key-2', 'key-add', 'key-3', ...imaginary, 'key-right-paren', 'key-multiply', 'key-left-paren', 'key-1', 'key-subtract', 'key-2', ...imaginary, 'key-right-paren'], expression, { kind: 'complex-expression', expression }), step(`Pulsá ${confirm}. La expresión queda arriba y el resultado 8−i aparece abajo a la derecha.`, [evaluate], `${expression}\n8−i`, { kind: 'complex-expression', expression, result: '8−i' }));
+    } else if (kind === 'modulus') {
+      steps.push(step(cw ? 'CATALOG → Cálculo Numérico → Valor Absoluto. Aparece la plantilla con barras.' : older ? 'Pulsá SHIFT → hyp (Abs). En entrada Natural aparece la plantilla con barras.' : 'Pulsá SHIFT → ( (Abs). En entrada Natural aparece la plantilla con barras.', cw ? ['key-catalog'] : ['key-shift', older ? 'key-hyp' : 'key-left-paren'], '|□|', { kind: 'complex-absolute', expression: '□' }), step(`Dentro de las barras ingresá 3+4i. ${iText} Pulsá ▶ para salir de la plantilla.`, ['key-3', 'key-add', 'key-4', ...imaginary, 'key-right'], '|3+4i|', { kind: 'complex-absolute', expression: '3+4i' }), step(`Pulsá ${confirm}. Conservá |3+4i| arriba; el módulo 5 aparece abajo a la derecha.`, [evaluate], '|3+4i|\n5', { kind: 'complex-absolute', expression: '3+4i', result: '5' }));
+    } else if (kind === 'power') {
+      const screenMath: ScreenMath = older ? { kind: 'complex-expression', expression: 'i' } : { kind: 'complex-power', exponent: '25' };
+      steps.push(step(older ? 'ES PLUS no admite una potencia compleja general con esta tecla. Reducí el exponente: 25=4×6+1, por lo que i²⁵=i. Ingresá i con ENG para comprobar el valor reducido.' : `Ingresá i y pulsá x^□. Escribí 25 y pulsá ▶ para salir del exponente. ${iText}`, older ? imaginary : [...imaginary, 'key-power', 'key-2', 'key-5', 'key-right'], older ? 'i' : 'i²⁵', screenMath), step(`Pulsá ${confirm}. El resultado es i.`, [evaluate], older ? 'i\ni' : 'i²⁵\ni', { ...screenMath, result: 'i' }));
+    } else {
+      steps.push(step('Para √(−4), usá la identidad √(−a)=√a×i, con a>0. Pulsá √ para abrir la raíz de la parte positiva.', ['key-sqrt'], '√□', { kind: 'imaginary-root', radicand: '□' }), step(`Ingresá 4, pulsá ▶ para salir de la raíz y luego × e i. ${iText} La multiplicación por i debe quedar fuera de la raíz.`, ['key-4', 'key-right', 'key-multiply', ...imaginary], '√4×i', { kind: 'imaginary-root', radicand: '4', multiplyByI: true }), step(`Pulsá ${confirm}. La raíz principal es 2i; la expresión queda arriba y el resultado abajo a la derecha.`, [evaluate], '√4×i\n2i', { kind: 'imaginary-root', radicand: '4', multiplyByI: true, result: '2i' }));
+    }
+    return [family, proc(steps, regional)];
+  })) as Record<FamilyId, Procedure>;
+}
+
 function classwizEquation(polynomial: boolean): Procedure {
   const equation = polynomial ? 'quadratic' : 'system';
   const empty = polynomial ? [['0', '0', '0']] : [['0', '0', '0'], ['0', '0', '0']];
@@ -343,21 +367,29 @@ const guideData: Guide[] = [
     id: 'complex-arithmetic', title: 'Multiplicar números complejos', topic: 'complejos', courses: linear,
     keywords: ['complejos', 'imaginario', 'i'], description: 'Trabajá en el modo de números complejos para introducir la unidad imaginaria.',
     expression: '(2+3i)(1-2i)', result: '8-i',
-    procedures: {
-      'es-plus': proc([step('MODE → CMPLX. Elegí formato a+bi en la configuración si querés el resultado rectangular.', ['key-mode']), step('Ingresá (2+3i)×(1−2i). En CMPLX, la tecla ENG introduce i. Pulsá =.', ['key-eng', 'key-multiply', 'key-equals'], '8 − i')], regional),
-      'classwiz-x': proc([step('MENU → Complejos. Configurá a+bi si necesitás formato rectangular.', ['key-menu']), step('Ingresá (2+3i)×(1−2i). En este modo, ENG introduce i. Pulsá =.', ['key-eng', 'key-multiply', 'key-equals'], '8 − i')], regional),
-      'classwiz-cw': proc([step('HOME → Complejos.', ['key-home']), step('Ingresá (2+3i)×(1−2i). Para i usá SHIFT y la tecla 9 (leyenda i). EXE; si hace falta, FORMAT → Coord rectangular.', ['key-shift', 'key-9', 'key-multiply', 'key-exe', 'key-format'], '8 − i')], regional),
-    }, references: refs('using_calculation_modes/cmplx.html', 'using_calculator_apps/complex_number_calculations.html', 19, 20), related: ['complex-modulus', 'rectangular-polar'],
+    procedures: complexProcedures('multiply'), references: refs('using_calculation_modes/cmplx.html', 'using_calculator_apps/complex_number_calculations.html', 19, 20), related: ['complex-modulus', 'complex-i-power', 'complex-square-root', 'rectangular-polar'],
   },
   {
     id: 'complex-modulus', title: 'Obtener el módulo de un complejo', topic: 'complejos', courses: linear,
     keywords: ['modulo', 'magnitud', 'Abs', 'complejo'], description: 'El módulo mide la distancia del número complejo al origen.',
     expression: '|3+4i|=\\sqrt{3^2+4^2}', result: '5',
-    procedures: {
-      'es-plus': proc([step('MODE → CMPLX.', ['key-mode']), step('SHIFT y la tecla con Abs. Ingresá 3+4i dentro de Abs; ENG introduce i. Cerrá y pulsá =.', ['key-shift', 'key-eng', 'key-equals'], 'Abs(3+4i) = 5')], regional),
-      'classwiz-x': proc([step('MENU → Complejos.', ['key-menu']), step('SHIFT y la tecla con Abs. Ingresá 3+4i; ENG introduce i. Cerrá y pulsá =.', ['key-shift', 'key-eng', 'key-equals'], 'Abs(3+4i) = 5')], regional),
-      'classwiz-cw': proc([step('HOME → Complejos. CATALOG → Cálculo Numérico → Valor Absoluto.', ['key-home', 'key-catalog']), step('Ingresá 3+4i; SHIFT → 9 introduce i. Cerrá el paréntesis y EXE.', ['key-shift', 'key-9', 'key-exe'], '5')], regional),
-    }, references: refs('function_calculations/absolute.html', 'advanced_calculations/numeric_calculations.html', 19, 20), related: ['complex-arithmetic', 'vector-magnitude'],
+    procedures: complexProcedures('modulus'), references: refs('function_calculations/absolute.html', 'advanced_calculations/numeric_calculations.html', 19, 20), related: ['complex-arithmetic', 'vector-magnitude'],
+  },
+  {
+    id: 'complex-i-power', title: 'Elevar i a una potencia entera', topic: 'complejos', courses: linear,
+    keywords: ['i', 'potencias', 'exponente', 'ciclo', 'imaginario'], description: 'Usá la potencia directa en ClassWiz o reducí el exponente con el ciclo de i en ES PLUS.',
+    expression: 'i^{25}=i^{4\\cdot6+1}', result: 'i',
+    procedures: complexProcedures('power'),
+    limitations: ['Para n entero no negativo, escribí n=4q+r. Si r es 0, 1, 2 o 3, el resultado es 1, i, −1 o −i, respectivamente.', 'ES PLUS admite cuadrados, cubos y recíprocos complejos; para otras potencias usá el ciclo. ClassWiz admite potencias complejas enteras dentro de su rango de cálculo.'],
+    references: [{ title: 'CASIO · ES PLUS: potencias complejas admitidas', url: 'https://support.casio.com/global/en/calc/manual/fx-570ESPLUS_991ESPLUS_en/function_calculations/power_functions.html' }, ...refs('using_calculation_modes/cmplx.html', 'using_calculator_apps/complex_number_calculations.html', 19, 20)], related: ['complex-arithmetic', 'complex-square-root'],
+  },
+  {
+    id: 'complex-square-root', title: 'Calcular una raíz cuadrada imaginaria', topic: 'complejos', courses: linear,
+    keywords: ['raiz', 'imaginaria', 'negativo', 'sqrt', 'i'], description: 'Calculá la raíz de un número negativo como la raíz de su valor positivo multiplicada por i.',
+    expression: '\\sqrt{-4}=\\sqrt{4}\\,i', result: '2i',
+    procedures: complexProcedures('root'),
+    limitations: ['Para a>0, √(−a)=√a·i da la raíz principal. La ecuación x²=−a tiene dos soluciones: ±√a·i.'],
+    references: refs('using_calculation_modes/cmplx.html', 'using_calculator_apps/complex_number_calculations.html', 19, 20), related: ['complex-arithmetic', 'complex-i-power'],
   },
   {
     id: 'rectangular-polar', title: 'Pasar de coordenadas rectangulares a polares', topic: 'coordenadas', courses: vectors,
@@ -568,8 +600,6 @@ const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
     'es-plus': ['EQN\n2×2: aX+bY=c', '1  2  3\n2  3  4', 'Y = 2'],
     'classwiz-cw': ['Ecuación\nSistema 2×2', '1  2  3\n2  3  4', 'x = −1\ny = 2'],
   },
-  'complex-arithmetic': { 'es-plus': ['▮', '8 − i'], 'classwiz-x': ['▮', '8 − i'], 'classwiz-cw': ['▮', '8 − i'] },
-  'complex-modulus': { 'es-plus': ['▮', '5'], 'classwiz-x': ['▮', '5'], 'classwiz-cw': ['▮', '5'] },
   'rectangular-polar': { 'es-plus': ['COMP · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-x': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-cw': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'] },
   'binomial-probability': {
     'es-plus': ['▮', '0.3125'],
@@ -657,8 +687,9 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
     input = older ? oldNormal ? 'STAT P/Q/R usa un valor t estandarizado.' : id === 'inverse-normal' ? 'No hay función inversa normal directa.' : 'COMP; evaluá la fórmula del ejemplo.' : 'Editor de parámetros numéricos; MathI/LineI no aplica.';
     if (older && oldNormal && id === 'normal-right-tail') note = 'Estandarizá z=(x−μ)/σ y usá R(z).';
     if (older && oldNormal && id === 'normal-left-tail') note = 'Estandarizá z=(x−μ)/σ y usá P(z).';
-  } else if (id === 'complex-arithmetic' || id === 'complex-modulus') {
-    input = 'Formato del resultado: a+bi (rectangular).';
+  } else if (id.startsWith('complex-')) {
+    input = older ? 'SHIFT → MODE (SETUP) → MthIO (Natural). Formato complejo: a+bi.' : cwModel ? 'CONFIG → Ajustes de Calc → Entrada/Salida → E Mat/S Mat (MathI/MathO). Resultado complejo: a+bi.' : 'SHIFT → MENU (SETUP) → Entrada/Salida → MathI/MathO. Resultado complejo: a+bi.';
+    note = cwModel ? 'Para i: SHIFT → 9. Valor Absoluto está en CATALOG → Cálculo Numérico.' : older ? 'Para i: ENG, sin SHIFT. Para Abs: SHIFT → hyp.' : 'Para i: ENG, sin SHIFT. Para Abs: SHIFT → (.';
   } else if (id === 'rectangular-polar') {
     input = 'Unidad angular: Deg (grados).';
   } else if (id === 'linear-system' || id === 'polynomial-equation') {
