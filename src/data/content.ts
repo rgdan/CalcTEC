@@ -48,6 +48,42 @@ const matrixRefs = refs('using_calculation_modes/matrix.html', 'using_calculator
 const vectorRefs = refs('using_calculation_modes/vector_calculations.html', 'using_calculator_apps/vector_calculations.html', 29, 30);
 const distributionRefs = refs('function_calculations/permutation.html', 'using_calculator_apps/distribution_calculations.html', 32, 34);
 
+function classwizEquation(polynomial: boolean): Procedure {
+  const equation = polynomial ? 'quadratic' : 'system';
+  const empty = polynomial ? [['0', '0', '0']] : [['0', '0', '0'], ['0', '0', '0']];
+  const coefficients = polynomial ? [['1', '−5', '6']] : [['1', '2', '3'], ['2', '3', '4']];
+  const editor = (filled: boolean): ScreenMath => ({ kind: 'equation-editor', equation, coefficients: filled ? coefficients : empty, selected: filled ? [coefficients.length - 1, 2] : [0, 0] });
+  const editorText = (filled: boolean) => polynomial
+    ? filled ? '1x²+−5x+6\nCelda c: 6' : '0x²+0x+0\nCelda a: 0'
+    : filled ? '{1x+2y=3\n{2x+3y=4\nCelda c₂: 4' : '{0x+0y=0\n{0x+0y=0\nCelda a₁: 0';
+  return proc([
+    step('MENU → Ecuación/Func (Equation/Func).', ['key-menu'], '1:Simul Equation\n2:Polynomial', { kind: 'equation-menu' }),
+    step(polynomial ? 'Elegí 2:Polynomial. Se pide el grado del polinomio.' : 'Elegí 1:Simul Equation. Se pide el número de incógnitas.', [polynomial ? 'key-2' : 'key-1'], polynomial ? 'Polynomial\nDegree?\n\nSelect 2~4' : 'Simul Equation\nNumber of\nUnknowns?\nSelect 2~4', { kind: 'equation-prompt', equation: polynomial ? 'polynomial' : 'system' }),
+    step(polynomial ? 'Pulsá 2 para una ecuación cuadrática. El editor pide a, b y c de ax²+bx+c=0.' : 'Pulsá 2 para dos incógnitas. Cada fila del editor tiene la forma ax+by=c.', ['key-2'], editorText(false), editor(false)),
+    step(polynomial ? 'Ingresá a=1, b=−5 y c=6. Pulsá = después de 1 y de −5; dejá 6 escrito en el último campo. Usá (−) para el signo de −5. No escribás x ni =0: solo los coeficientes.' : 'Ingresá 1, 2, 3 en la primera fila y 2, 3, 4 en la segunda. Pulsá = entre datos; dejá el último 4 escrito, sin confirmarlo todavía.', polynomial ? ['key-1', 'key-equals', 'key-negative', 'key-5', 'key-equals', 'key-6'] : ['key-1', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-2', 'key-equals', 'key-3', 'key-equals', 'key-4'], editorText(true), editor(true)),
+    step(`Confirmá el último coeficiente con =. Pulsá = una vez más para calcular: aparece ${polynomial ? 'x₁=3' : 'x=−1'} en su propia pantalla.`, ['key-equals', 'key-equals'], polynomial ? 'x₁=\n3' : 'x=\n−1', { kind: 'equation-result', label: polynomial ? 'x₁=' : 'x=', value: polynomial ? '3' : '−1' }),
+    step(`Pulsá ▼ para ver ${polynomial ? 'la segunda raíz, x₂=2' : 'la siguiente incógnita, y=2'}. Cada solución se muestra por separado.`, ['key-down'], polynomial ? 'x₂=\n2' : 'y=\n2', { kind: 'equation-result', label: polynomial ? 'x₂=' : 'y=', value: '2' }),
+  ], 'Pantallas de fx-570EX / fx-991EX. El campo seleccionado se invierte y su valor se muestra abajo a la derecha. AC vuelve al editor de coeficientes; las flechas recorren las soluciones.');
+}
+
+function polynomialProcedures(): Record<FamilyId, Procedure> {
+  return {
+    'es-plus': proc([
+      step('MODE → EQN. Elegí la opción ax²+bx+c=0 (cuadrática).', ['key-mode'], 'a     b     c\n0     0     0'),
+      step('Ingresá 1, −5 y 6 en a, b y c. Confirmá los dos primeros con = y dejá 6 escrito. Usá (−) para −5.', ['key-1', 'key-equals', 'key-negative', 'key-5', 'key-equals', 'key-6'], 'a     b     c\n1    −5     6'),
+      step('Confirmá 6 con = y pulsá = una vez más para calcular la primera raíz.', ['key-equals', 'key-equals'], 'X₁=\n3', { kind: 'equation-result', label: 'X₁=', value: '3' }),
+      step('Pulsá ▼ para ver la segunda raíz.', ['key-down'], 'X₂=\n2', { kind: 'equation-result', label: 'X₂=', value: '2' }),
+    ], 'EQN admite ecuaciones de grado 2 y 3. Elegí el tipo de ecuación por su fórmula.'),
+    'classwiz-x': classwizEquation(true),
+    'classwiz-cw': proc([
+      step('HOME → Ecuación → Polinómica → grado 2 (ax²+bx+c=0).', ['key-home'], '0x²+0x+0=0\nCelda a: 0', { kind: 'equation-editor', equation: 'quadratic', coefficients: [['0', '0', '0']], selected: [0, 0] }),
+      step('Ingresá a=1, b=−5 y c=6. Confirmá los dos primeros con EXE y dejá 6 escrito. SHIFT → − introduce el signo negativo (−) de −5.', ['key-1', 'key-exe', 'key-shift', 'key-subtract', 'key-5', 'key-exe', 'key-6'], '1x²+−5x+6=0\nCelda c: 6', { kind: 'equation-editor', equation: 'quadratic', coefficients: [['1', '−5', '6']], selected: [0, 2] }),
+      step('Confirmá 6 con EXE. Pulsá EXE una vez más para calcular la primera raíz.', ['key-exe', 'key-exe'], 'x₁=\n3', { kind: 'equation-result', label: 'x₁=', value: '3' }),
+      step('Pulsá ▼ para ver la segunda raíz.', ['key-down'], 'x₂=\n2', { kind: 'equation-result', label: 'x₂=', value: '2' }),
+    ], 'La aplicación Ecuación admite polinomios de grado 2, 3 y 4.'),
+  };
+}
+
 function classwizMatrix(operation: string, second: boolean): Procedure {
   const define: ScreenMath = { kind: 'matrix-menu', title: 'Define Matrix', rows: [['1:MatA', '2:MatB'], ['3:MatC', '4:MatD']] };
   const editorMenu: ScreenMath = { kind: 'matrix-menu', rows: [['1:Define Matrix'], ['2:Edit Matrix'], ['3:Matrix Calc']], page: 1 };
@@ -286,15 +322,22 @@ const guideData: Guide[] = [
     procedures: matrixProcedures('Trn(MatA)'), references: matrixRefs, related: ['matrix-product', 'matrix-determinant'],
   },
   {
-    id: 'linear-system', title: 'Resolver un sistema de dos incógnitas', topic: 'ecuaciones', courses: linear,
+    id: 'linear-system', title: 'Resolver un sistema de dos incógnitas', topic: 'ecuaciones', courses: ['matematica-general', ...linear],
     keywords: ['sistema', 'ecuaciones', 'simultaneas', '2x2'], description: 'Ingresá los coeficientes de dos ecuaciones lineales, incluidos sus términos independientes.',
     expression: '\\begin{cases}x+2y=3\\\\2x+3y=4\\end{cases}', result: 'x=-1,\\quad y=2',
     procedures: {
       'es-plus': proc([step('MODE → ECUAC (EQN) → aₙX + bₙY = cₙ.', ['key-mode']), step('Ingresá por filas 1, 2, 3 y 2, 3, 4. Confirmá cada número con =.', ['key-equals']), step('Pulsá = para ver x y otra vez = para ver y.', ['key-equals'], 'X = −1; Y = 2')], 'ES PLUS admite sistemas de 2 o 3 incógnitas. ' + regional),
-      'classwiz-x': proc([step('MENU → Ecuación/Func → Sistema ec lineales → 2 incógnitas.', ['key-menu']), step('Ingresá 1, 2, 3 y 2, 3, 4 por filas, con =.', ['key-equals']), step('Pulsá = y recorré las soluciones con las flechas.', ['key-equals'], 'x = −1; y = 2')], regional),
+      'classwiz-x': classwizEquation(false),
       'classwiz-cw': proc([step('HOME → Ecuación → Sistema ec lineales → 2 incógnitas.', ['key-home']), step('Ingresá 1, 2, 3 y 2, 3, 4 por filas con EXE.', ['key-exe']), step('Confirmá el sistema y recorré x e y con las flechas.', ['key-exe'], 'x = −1; y = 2')], regional),
     }, references: refs('using_calculation_modes/equation_calculations.html', 'using_calculator_apps/equation_calculations.html', 26, 26),
-    limitations: ['Este ejemplo tiene solución única. No confundás el editor de sistemas con SOLVE, que resuelve una ecuación numéricamente.'], related: ['matrix-determinant'],
+    limitations: ['Si una variable no aparece en una ecuación, ingresá 0 en su coeficiente. Conservá el orden de las columnas y pasá las constantes al lado derecho.', 'Este ejemplo tiene solución única. No confundás el editor de sistemas con SOLVE, que resuelve una ecuación numéricamente.'], related: ['polynomial-equation', 'matrix-determinant', 'numerical-solve'],
+  },
+  {
+    id: 'polynomial-equation', title: 'Resolver una ecuación polinómica', topic: 'ecuaciones', courses: ['matematica-general'],
+    keywords: ['polinomio', 'polinomial', 'polinómica', 'cuadratica', 'cuadrática', 'segundo grado', 'cubica', 'cuartica', 'raíces', 'Polynomial'], description: 'Resolvé una cuadrática ingresando sus coeficientes. El mismo procedimiento sirve para polinomios de mayor grado, según el modelo.',
+    expression: 'x^2-5x+6=0,\\qquad a=1,\\ b=-5,\\ c=6', result: 'x_1=3,\\qquad x_2=2',
+    procedures: polynomialProcedures(), references: refs('using_calculation_modes/equation_calculations.html', 'using_calculator_apps/equation_calculations.html', 25, 26),
+    limitations: ['Primero dejá la ecuación igualada a 0. Ingresá todos los coeficientes en orden descendente; usá 0 si falta una potencia y conservá sus signos. El coeficiente del término de mayor grado debe ser distinto de 0.', 'En ClassWiz, para una cúbica ax³+bx²+cx+d=0, elegí grado 3 e ingresá a, b, c, d. Para una cuártica ax⁴+bx³+cx²+dx+e=0, elegí grado 4 e ingresá a, b, c, d, e. En ES PLUS, elegí la fórmula cuadrática o cúbica en EQN: admite grados 2 y 3, sin cuárticas.', 'Las raíces se muestran en pantallas separadas. En ClassWiz también pueden aparecer coordenadas de extremos después de las raíces; no son soluciones adicionales de la ecuación.'], related: ['linear-system', 'numerical-solve', 'complex-arithmetic'],
   },
   {
     id: 'complex-arithmetic', title: 'Multiplicar números complejos', topic: 'complejos', courses: linear,
@@ -523,7 +566,6 @@ const guideData: Guide[] = [
 const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
   'linear-system': {
     'es-plus': ['EQN\n2×2: aX+bY=c', '1  2  3\n2  3  4', 'Y = 2'],
-    'classwiz-x': ['Equation/Func\nSimultaneous', '1  2  3\n2  3  4', 'x = −1\ny = 2'],
     'classwiz-cw': ['Ecuación\nSistema 2×2', '1  2  3\n2  3  4', 'x = −1\ny = 2'],
   },
   'complex-arithmetic': { 'es-plus': ['▮', '8 − i'], 'classwiz-x': ['▮', '8 − i'], 'classwiz-cw': ['▮', '8 − i'] },
@@ -577,7 +619,7 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
   let mode = paths.calculate[family];
   if (id.startsWith('matrix-')) mode = paths.matrix[family];
   else if (id.startsWith('vector-')) mode = paths.vector[family];
-  else if (id === 'linear-system') mode = paths.equation[family];
+  else if (id === 'linear-system' || id === 'polynomial-equation') mode = paths.equation[family];
   else if (id.startsWith('complex-')) mode = paths.complex[family];
   else if (id === 'descriptive-statistics') mode = paths.statistics[family];
   else if (id === 'integer-remainder') mode = paths.base[family];
@@ -619,7 +661,9 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
     input = 'Formato del resultado: a+bi (rectangular).';
   } else if (id === 'rectangular-polar') {
     input = 'Unidad angular: Deg (grados).';
-  } else if (id.startsWith('matrix-') || id.startsWith('vector-') || id === 'linear-system' || id === 'descriptive-statistics') {
+  } else if (id === 'linear-system' || id === 'polynomial-equation') {
+    input = 'Editor de coeficientes de Ecuación; MathI/LineI no aplica.';
+  } else if (id.startsWith('matrix-') || id.startsWith('vector-') || id === 'descriptive-statistics') {
     input = id === 'descriptive-statistics' ? 'Editor de datos 1-Variable.' : 'Editor de matriz, vector o coeficientes; MathI/LineI no aplica.';
   } else if (id === 'integer-remainder') {
     input = 'Base de entrada: DEC (decimal).';
