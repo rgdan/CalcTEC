@@ -72,6 +72,24 @@ function complexProcedures(kind: 'multiply' | 'modulus' | 'power' | 'root'): Rec
   })) as Record<FamilyId, Procedure>;
 }
 
+function polarProcedures(): Record<FamilyId, Procedure> {
+  return Object.fromEntries((['es-plus', 'classwiz-x', 'classwiz-cw'] as FamilyId[]).map(family => {
+    const older = family === 'es-plus';
+    const cwModel = family === 'classwiz-cw';
+    const separator = older ? ',' : ';';
+    const expression = `Pol(3${separator}4)`;
+    const steps = [step(older ? 'MODE → 1:COMP. La conversión se hace en el modo de cálculo normal.' : cwModel ? 'HOME → Calcular → OK. Usá la aplicación Calcular, con Verificación desactivada.' : 'MENU → 1:Calcular (Calculate). La conversión se hace en Calcular.', cwModel ? ['key-home', 'key-ok', 'key-ac'] : [older ? 'key-mode' : 'key-menu', 'key-1', 'key-ac'], 'Pantalla de Calcular vacía.', { kind: 'blank' })];
+    if (family === 'classwiz-x') {
+      const rows = ['1:Input/Output', '2:Angle Unit', '3:Number Format', '4:Engineer Symbol'];
+      steps.push(step('Pulsá SHIFT → MENU (SETUP). Buscá 2:Angle Unit (Unidad angular).', ['key-shift', 'key-menu'], rows.join('\n'), { kind: 'setup-menu', rows, scroll: true }), step('Pulsá 2:Angle Unit. El menú permite elegir grados, radianes o gradianes.', ['key-2'], '1:Degree\n2:Radian\n3:Gradian', { kind: 'setup-menu', rows: ['1:Degree', '2:Radian', '3:Gradian'] }), step('Pulsá 1:Degree para que θ salga en grados. Quedás de vuelta en Calcular; pulsá AC para limpiar la entrada.', ['key-1', 'key-ac'], 'Pantalla de Calcular vacía. Unidad angular: Degree.', { kind: 'blank' }));
+    } else {
+      steps.push(step(older ? 'SHIFT → MODE (SETUP) → 3:Deg. Volvé a COMP y pulsá AC. Usá MthIO (Natural) para el formato mostrado.' : 'CONFIG → Ajustes de Calc → Unidad angular → Grado sexag (D). Volvé a Calcular y pulsá AC.', older ? ['key-shift', 'key-mode', 'key-3', 'key-ac'] : ['key-config', 'key-back', 'key-ac'], 'Pantalla de Calcular vacía. Unidad angular: grados.', { kind: 'blank' }));
+    }
+    steps.push(step(cwModel ? 'CATALOG → Áng/Coord/Sexag → Rectang a Polar. Se inserta Pol(. Ingresá 3, el separador ; con SHIFT → ), luego 4 y cerrá con ).' : `Pulsá SHIFT → + (Pol): se inserta Pol(. Ingresá 3, el separador ${separator} con SHIFT → ), luego 4 y cerrá con ).`, cwModel ? ['key-catalog', 'key-3', 'key-shift', 'key-right-paren', 'key-4', 'key-right-paren'] : ['key-shift', 'key-add', 'key-3', 'key-shift', 'key-right-paren', 'key-4', 'key-right-paren'], expression, { kind: 'polar', separator }), step(`Pulsá ${cwModel ? 'EXE' : '='}. La expresión queda arriba; abajo aparecen r=5 y θ=53.13010235. El ángulo está en grados.`, [cwModel ? 'key-exe' : 'key-equals'], `${expression}\nr=5${separator}θ=53.13010235`, { kind: 'polar', separator, solved: true }));
+    return [family, proc(steps, 'El separador de argumentos puede ser ; o , según la versión regional. Usá la leyenda sobre la tecla ). No es la tecla de coma decimal.')];
+  })) as Record<FamilyId, Procedure>;
+}
+
 function classwizEquation(polynomial: boolean): Procedure {
   const equation = polynomial ? 'quadratic' : 'system';
   const empty = polynomial ? [['0', '0', '0']] : [['0', '0', '0'], ['0', '0', '0']];
@@ -395,11 +413,7 @@ const guideData: Guide[] = [
     id: 'rectangular-polar', title: 'Pasar de coordenadas rectangulares a polares', topic: 'coordenadas', courses: vectors,
     keywords: ['polar', 'rectangular', 'Pol', 'coordenadas', 'angulo'], description: 'Convertí el punto (x,y) a un radio r y un ángulo θ.',
     expression: '(x,y)=(3,4),\\quad r=\\sqrt{x^2+y^2}', result: 'r=5,\\quad \\theta\\approx53.13010235^\\circ',
-    procedures: {
-      'es-plus': proc([step('MODE → COMP. SHIFT → MODE (CONFIG) → Deg.', ['key-mode', 'key-shift']), step('SHIFT y la tecla con Pol. Ingresá Pol(3,4), cerrá y pulsá =. Leé r y θ.', ['key-shift', 'key-equals'], 'r = 5; θ = 53.13010235')], regional),
-      'classwiz-x': proc([step('MENU → Calcular. SHIFT → MENU (SETUP) → Unidad angular → Grados.', ['key-menu', 'key-shift']), step('SHIFT y la tecla con Pol. Ingresá Pol(3,4), cerrá y pulsá =. Si tu versión usa coma decimal, ingresá Pol(3;4): el separador ; se introduce con SHIFT → ).', ['key-shift', 'key-right-paren', 'key-equals'], 'r = 5; θ = 53.13010235')], regional),
-      'classwiz-cw': proc([step('HOME → Calcular. CONFIG → Ajustes cálculo → Unidad angular → Grado sexag (D).', ['key-home', 'key-config']), step('CATALOG → Áng/Coord/Sexag → Rectang a Polar. Ingresá 3 y 4 separados por ; (SHIFT y la tecla con ;), cerrá y EXE.', ['key-catalog', 'key-shift', 'key-exe'], 'r = 5; θ = 53.13010235')], regional),
-    },
+    procedures: polarProcedures(),
     references: refs('function_calculations/coordinate_conversion.html', 'advanced_calculations/angle_unit.html', 17, 17),
     limitations: ['El ángulo depende de la unidad angular seleccionada. El origen no determina un ángulo único.'], related: ['complex-modulus'],
   },
@@ -600,7 +614,6 @@ const screenStates: Record<string, Partial<Record<FamilyId, string[]>>> = {
     'es-plus': ['EQN\n2×2: aX+bY=c', '1  2  3\n2  3  4', 'Y = 2'],
     'classwiz-cw': ['Ecuación\nSistema 2×2', '1  2  3\n2  3  4', 'x = −1\ny = 2'],
   },
-  'rectangular-polar': { 'es-plus': ['COMP · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-x': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'], 'classwiz-cw': ['Calculate · Deg', 'r = 5\nθ = 53.13010235°'] },
   'binomial-probability': {
     'es-plus': ['▮', '0.3125'],
     'classwiz-cw': ['Distribución\nDP Binomial', 'x: Variable', 'x=2  N=5\np=0.5', 'P = 0.3125'],
@@ -691,7 +704,8 @@ const setupFor = (id: string, family: FamilyId): Procedure['setup'] => {
     input = older ? 'SHIFT → MODE (SETUP) → MthIO (Natural). Formato complejo: a+bi.' : cwModel ? 'CONFIG → Ajustes de Calc → Entrada/Salida → E Mat/S Mat (MathI/MathO). Resultado complejo: a+bi.' : 'SHIFT → MENU (SETUP) → Entrada/Salida → MathI/MathO. Resultado complejo: a+bi.';
     note = cwModel ? 'Para i: SHIFT → 9. Valor Absoluto está en CATALOG → Cálculo Numérico.' : older ? 'Para i: ENG, sin SHIFT. Para Abs: SHIFT → hyp.' : 'Para i: ENG, sin SHIFT. Para Abs: SHIFT → (.';
   } else if (id === 'rectangular-polar') {
-    input = 'Unidad angular: Deg (grados).';
+    input = 'Unidad angular: Degree / Deg / Grado sexag (D). Entrada y salida Natural (MathI/MathO).';
+    note = 'Esta guía usa Calcular (COMP en ES PLUS). Elegí grados antes de ejecutar Pol; con radianes, el ángulo del ejemplo sería ≈0.927295218 rad.';
   } else if (id === 'linear-system' || id === 'polynomial-equation') {
     input = 'Editor de coeficientes de Ecuación; MathI/LineI no aplica.';
   } else if (id.startsWith('matrix-') || id.startsWith('vector-') || id === 'descriptive-statistics') {
