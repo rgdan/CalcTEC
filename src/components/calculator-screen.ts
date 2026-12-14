@@ -42,7 +42,7 @@ function complexText(
   const content = value
     .split("i")
     .map(escapeXml)
-    .join('<tspan font-style="italic">i</tspan>');
+    .join('<tspan font-family="Georgia, serif" font-style="italic">i</tspan>');
   return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${ink}">${content}</text>`;
 }
 
