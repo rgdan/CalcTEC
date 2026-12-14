@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 import { calculatorArtwork, type CalculatorProps } from "../Calculator";
+import { calculatorModels } from "../calculator-models";
 
 function roundedShape(width: number, height: number, radius: number) {
   const x = -width / 2,
@@ -51,6 +52,7 @@ export function createCalculatorMeshes(
   onReady: () => void,
 ) {
   const { family, highlighted = [] } = props;
+  const definition = calculatorModels[family];
   const geometries: THREE.BufferGeometry[] = [];
   const materials: THREE.Material[] = [];
   const textures: THREE.Texture[] = [];
@@ -80,14 +82,14 @@ export function createCalculatorMeshes(
       return path.toShapes().map((shape) => ({
         shape: instrumentShape(shape),
         depth:
-          node.getAttribute("data-part") === "navigation-base" ? 0.025 : 0.055,
+          node.getAttribute("data-part") === "navigation-base"
+            ? definition.keys.navigationDepth
+            : definition.keys.depth,
         color:
           key && highlighted.includes(key)
             ? "#f2c14b"
             : fill.startsWith("url")
-              ? family === "es-plus"
-                ? "#8b85a6"
-                : "#a5aaa5"
+              ? definition.keys.gradientColor
               : fill,
       }));
     });
@@ -129,27 +131,22 @@ export function createCalculatorMeshes(
     materials.push(faceMaterial);
 
     const bodyMaterial = new THREE.MeshStandardMaterial({
-      color:
-        family === "es-plus"
-          ? "#4a4569"
-          : family === "classwiz-x"
-            ? "#c6c8c9"
-            : "#25272e",
+      color: definition.body.color,
       roughness: 0.4,
       metalness: 0.15,
     });
     materials.push(bodyMaterial);
     const bodyGeometry = new THREE.ExtrudeGeometry(outline, {
-      depth: 0.3,
+      depth: definition.body.depth,
       bevelEnabled: true,
-      bevelSize: 0.055,
-      bevelThickness: 0.055,
+      bevelSize: definition.body.bevel,
+      bevelThickness: definition.body.bevel,
       bevelSegments: 4,
       curveSegments: 16,
     });
     geometries.push(bodyGeometry);
     const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-    body.position.z = -0.3;
+    body.position.z = -definition.body.depth;
     model.add(body);
     const front = outline.clone();
     if (displayShape)

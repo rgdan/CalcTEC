@@ -1,7 +1,5 @@
 import { useId } from "react";
-import esPlus from "../../public/calculators/es-plus.svg?raw";
-import classwizX from "../../public/calculators/classwiz-x.svg?raw";
-import classwizCW from "../../public/calculators/classwiz-cw.svg?raw";
+import { calculatorModels } from "./calculator-models";
 import { getKeyLabel, type ScreenMath } from "../data/calculators";
 import { screenMarkup } from "./calculator-screen";
 
@@ -17,12 +15,6 @@ export type CalculatorProps = {
   modelLabel?: string;
 };
 
-const artwork = {
-  "es-plus": esPlus,
-  "classwiz-x": classwizX,
-  "classwiz-cw": classwizCW,
-};
-
 export function calculatorArtwork(
   { family, highlighted = [], screen, screenMath }: CalculatorProps,
   instance: string,
@@ -31,7 +23,7 @@ export function calculatorArtwork(
     highlighted.map((key) => (key.startsWith("key-") ? key : `key-${key}`)),
   );
   // Artwork is repository-owned static SVG; only escaped display text enters its markup.
-  let svg = artwork[family].replace(
+  let svg = calculatorModels[family].artwork.replace(
     /<g id="(key-[^"]+)"/g,
     (match, key: string) =>
       `${match}${active.has(key) ? ' class="highlighted-key"' : ""}`,

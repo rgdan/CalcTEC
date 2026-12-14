@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import type { CalculatorProps } from "../Calculator";
 import { createCalculatorMeshes } from "./mesh";
+import { calculatorModels } from "../calculator-models";
 
 export function mountCalculatorScene(
   host: HTMLDivElement,
@@ -10,6 +11,7 @@ export function mountCalculatorScene(
   textureId: string,
 ) {
   const { family, view } = props;
+  const definition = calculatorModels[family];
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -50,25 +52,7 @@ export function mountCalculatorScene(
   rimLight.position.set(6, 2, -3);
   scene.add(keyLight, rimLight);
 
-  const base = {
-    x: view === "screen" ? 0 : -0.1,
-    y:
-      view === "screen"
-        ? 0
-        : family === "es-plus"
-          ? -0.3
-          : family === "classwiz-cw"
-            ? 0.3
-            : -0.08,
-    z:
-      view === "screen"
-        ? 0
-        : family === "es-plus"
-          ? -0.1
-          : family === "classwiz-cw"
-            ? 0.1
-            : 0.025,
-  };
+  const base = view === "screen" ? { x: 0, y: 0, z: 0 } : definition.rotation;
   const aim = { x: base.x, y: base.y };
   model.rotation.set(base.x, base.y, base.z);
   const render = () => {
@@ -102,13 +86,13 @@ export function mountCalculatorScene(
     if (view === "screen") {
       const fovScale = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const padding = 1.25;
-      const screenY = 1.715;
+      const screenY = definition.display.centerY;
       camera.position.set(
         0,
         screenY,
         Math.max(
-          (0.94 * padding) / fovScale,
-          (2.28 * padding) / (fovScale * camera.aspect),
+          (definition.display.height * padding) / fovScale,
+          (definition.display.width * padding) / (fovScale * camera.aspect),
         ),
       );
       camera.lookAt(0, screenY, 0);

@@ -69,7 +69,16 @@ src/
     ├── CourseBrowser.tsx       Búsqueda de cursos y operaciones
     ├── GuidePage.tsx           Recorrido, pantalla y teclas de cada paso
     ├── Calculator.tsx          SVG y contenido de la pantalla
-    ├── calculator-screen.ts   Plantillas, campos y resultados de la pantalla
+    ├── calculator-screen.ts    Selección del renderizador de pantalla
+    ├── calculator-screen/
+    │   ├── es-plus.ts          Pantallas propias de Azulita
+    │   ├── classwiz-x.ts       Pantallas propias de Blanquita
+    │   ├── classwiz-cw.ts      Pantallas propias de Negrita
+    │   └── …                  Dibujos compartidos y menús exclusivos de EX
+    ├── calculator-models/
+    │   ├── es-plus.ts          SVG, carcasa y posición 3D de Azulita
+    │   ├── classwiz-x.ts       SVG, carcasa y posición 3D de Blanquita
+    │   └── classwiz-cw.ts      SVG, carcasa y posición 3D de Negrita
     ├── Calculator3D.tsx        Ciclo de vida y alternativa sin WebGL
     └── calculator3d/
         ├── scene.ts           Cámara, interacción y renderizado
@@ -109,6 +118,10 @@ Si una familia no tiene la función, usá `supported: false`, explicá el motivo
 Los archivos de [`public/calculators/`](public/calculators/) son la fuente común para la ilustración y la geometría 3D. Conservá los grupos `data-key`, los identificadores `key-*`, la región `display` y el grupo `display-content`.
 
 Cada superficie de tecla lleva `class="key-cap"`; admite rectángulos, círculos y trazados. El contorno de la carcasa usa `data-case="outline"`. Así, los cambios de silueta y controles se reflejan en ambos modos de renderizado.
+
+Para cambiar colores de materiales, profundidad de carcasa o teclas, orientación y encuadre 3D, editá el archivo de la familia en [`src/components/calculator-models/`](src/components/calculator-models/). La cámara, los controles y la liberación de recursos siguen en el motor común `calculator3d/`.
+
+Para corregir una pantalla, empezá por el archivo de esa familia en [`src/components/calculator-screen/`](src/components/calculator-screen/). Los menús de distribución y matrices fotografiados en EX pertenecen a Blanquita y no se reutilizan automáticamente en las otras dos. Los archivos de dibujo compartidos sirven para expresiones y plantillas con el mismo formato; una diferencia de modelo se resuelve en su renderizador, sin agregar condiciones de familia al dibujo común. Los pasos, teclas y datos del ejemplo siguen en `content.ts`.
 
 </details>
 
