@@ -92,6 +92,74 @@ function mathContent(screen: ScreenMath, background: string, family: string) {
     }
     case "distribution-result":
       return text(screen.label, 43, 125, 20) + result(screen.value);
+    case "equation-menu":
+      return (
+        text("1:Simul Equation", 43, 123, 18) +
+        text("2:Polynomial", 43, 144, 18)
+      );
+    case "equation-prompt":
+      return (
+        text(
+          screen.equation === "system" ? "Simul Equation" : "Polynomial",
+          43,
+          123,
+          18,
+        ) +
+        text(
+          screen.equation === "system" ? "Number of" : "Degree?",
+          43,
+          144,
+          18,
+        ) +
+        (screen.equation === "system" ? text("Unknowns?", 99, 165, 18) : "") +
+        text("Select 2~4", 43, 186, 18)
+      );
+    case "equation-editor": {
+      const system = screen.equation === "system";
+      const columns = system ? [51, 129, 207] : [48, 112, 176];
+      const width = system ? 40 : 32;
+      const [selectedRow, selectedColumn] = screen.selected;
+      return (
+        (system
+          ? `<path d="M49 115q-5 0-5 7v8q0 4-4 4q4 0 4 4v8q0 7 5 7" fill="none" stroke="${ink}" stroke-width="1.2"/>`
+          : "") +
+        screen.coefficients
+          .map((row, rowIndex) =>
+            row
+              .map((value, columnIndex) => {
+                const x = columns[columnIndex];
+                const y = 132 + rowIndex * 18;
+                const active =
+                  rowIndex === selectedRow && columnIndex === selectedColumn;
+                const suffix = system
+                  ? ["x +", "y =", ""][columnIndex]
+                  : ["x²+", "x +", family === "classwiz-cw" ? "=0" : ""][
+                      columnIndex
+                    ];
+                const size = system ? 12 : 13;
+                return (
+                  (active
+                    ? `<rect x="${x}" y="${y - (system ? 13 : 14.5)}" width="${width}" height="${system ? 17 : 20}" fill="${ink}"/>`
+                    : "") +
+                  text(
+                    value,
+                    x + width - 2,
+                    y,
+                    size,
+                    "end",
+                    active ? background : ink,
+                  ) +
+                  (suffix ? text(suffix, x + width + 1, y, size) : "")
+                );
+              })
+              .join(""),
+          )
+          .join("") +
+        result(screen.coefficients[selectedRow][selectedColumn])
+      );
+    }
+    case "equation-result":
+      return text(screen.label, 43, 125, 20) + result(screen.value);
     case "matrix-menu":
       return (
         (screen.title ? text(screen.title, 43, 123, 18) : "") +
