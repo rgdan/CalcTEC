@@ -69,6 +69,28 @@ function mathContent(screen: ScreenMath, background: string, family: string) {
       return "";
     case "expression":
       return text(screen.expression, 49, 130, 20) + result(screen.result);
+    case "setup-menu":
+      return (
+        screen.rows
+          .map((row, index) => text(row, 43, 122 + index * 21, 18))
+          .join("") +
+        (screen.scroll
+          ? `<rect x="253" y="110" width="3" height="17" rx="1.5" fill="${ink}"/>`
+          : "")
+      );
+    case "polar":
+      return (
+        text(`Pol(3${screen.separator}4)`, 43, 125, 20) +
+        (screen.solved
+          ? text(
+              `r=5${screen.separator}θ=53.13010235`,
+              family === "classwiz-cw" ? 251 : 43,
+              184,
+              20,
+              family === "classwiz-cw" ? "end" : "start",
+            )
+          : "")
+      );
     case "complex-expression":
       return (
         complexText(screen.expression, 43, 125) + complexResult(screen.result)

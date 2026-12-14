@@ -120,6 +120,8 @@ export type ScreenResult = string | { numerator: string; denominator: string };
 export type ScreenMath =
   | { kind: "blank" }
   | { kind: "expression"; expression: string; result?: ScreenResult }
+  | { kind: "setup-menu"; rows: string[]; scroll?: boolean }
+  | { kind: "polar"; separator: "," | ";"; solved?: boolean }
   | { kind: "complex-expression"; expression: string; result?: string }
   | { kind: "complex-absolute"; expression: string; result?: string }
   | { kind: "complex-power"; exponent: string; result?: string }
